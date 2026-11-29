@@ -1160,6 +1160,10 @@ tbody tr:last-child td { border-bottom: 0; }
 .region-name { font-size: 1.1rem; margin: 0 0 2px; }
 .region-capital { margin: 0 0 8px; color: var(--muted); font-size: .78rem; }
 .region-note { margin: 0; color: var(--ink); font-size: .88rem; line-height: 1.85; }
+.region-words { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.region-words-label { font-size: .85rem; color: var(--muted); }
+.region-word { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; color: var(--ink); text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
+.region-word:hover { border-color: var(--accent); color: var(--accent); }
 
 .map-canvas { min-width: 0; }
 #map {

@@ -13,6 +13,22 @@
   let markers = {};
   let activeId = null;
 
+  function sampleWordsHtml(region) {
+    const words = Array.isArray(region.sampleWords)
+      ? region.sampleWords.filter(function (word) {
+          return typeof word === 'string' && word.trim();
+        })
+      : [];
+    if (!words.length) return '';
+    return `
+      <div class="region-words">
+        <span class="region-words-label">من مفرداتها</span>
+        ${words.map(function (word) {
+          return `<a class="region-word" href="dialect.html?q=${encodeURIComponent(word)}">${escapeHtml(word)}</a>`;
+        }).join('')}
+      </div>`;
+  }
+
   function detailHtml(region) {
     if (!region) {
       return '<p class="muted">اختر منطقة من القائمة أو من الخريطة لعرض توصيفها.</p>';
@@ -20,7 +36,7 @@
     return `
       <h2 class="region-name">${escapeHtml(region.name)}</h2>
       <p class="region-capital">المركز: ${escapeHtml(region.capital)}</p>
-      <p class="region-note">${escapeHtml(region.note)}</p>`;
+      <p class="region-note">${escapeHtml(region.note)}</p>${sampleWordsHtml(region)}`;
   }
 
   function select(id) {
