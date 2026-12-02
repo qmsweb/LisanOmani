@@ -104,7 +104,7 @@
     }
 
     if (wordLink && entry.word) {
-      wordLink.href = 'dialect.html?q=' + encodeURIComponent(entry.word);
+      wordLink.href = 'word/' + encodeURIComponent(entry.id) + '/';
     }
 
     wordBlock.hidden = false;

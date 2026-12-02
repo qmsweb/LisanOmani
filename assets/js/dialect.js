@@ -44,10 +44,12 @@
     }
 
     results.innerHTML = filtered.map(function (entry) {
+      const href = 'word/' + encodeURIComponent(entry.id) + '/';
       return `
         <article class="entry">
+          <a class="entry-cover" href="${href}" tabindex="-1" aria-hidden="true"></a>
           <div class="entry-top">
-            <h2 class="entry-word">${escapeHtml(entry.word)}</h2>
+            <h2 class="entry-word"><a href="${href}">${escapeHtml(entry.word)}</a></h2>
             <span class="badge badge-soft">${escapeHtml(entry.region)}</span>
           </div>
           <p class="entry-meaning">${escapeHtml(entry.meaning)}</p>

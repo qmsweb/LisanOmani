@@ -6,6 +6,16 @@
 (function () {
   'use strict';
 
+  /* صفحات word/<id>/ تبعد مستويين عن جذر الموقع، وبقية الصفحات في الجذر. */
+  function rootPrefix() {
+    const path = window.location.pathname.replace(/index\.html$/, '');
+    const segments = path.split('/').filter(Boolean);
+    if (segments.length >= 2 && segments[segments.length - 2] === 'word') {
+      return '../../';
+    }
+    return '';
+  }
+
   const NAV = [
     { href: 'index.html', label: 'الرئيسة', nav: 'home' },
     { href: 'dialect.html', label: 'المعجم اللهجي', nav: 'dialect' },
@@ -16,10 +26,10 @@
     { href: 'contact.html', label: 'اتصل بنا', nav: 'contact' }
   ];
 
-  function navHtml(current) {
+  function navHtml(current, prefix) {
     return NAV.map(function (item) {
       const currentAttr = item.nav === current ? ' aria-current="page"' : '';
-      return `<a href="${item.href}"${currentAttr}>${item.label}</a>`;
+      return `<a href="${prefix}${item.href}"${currentAttr}>${item.label}</a>`;
     }).join('');
   }
 
@@ -56,12 +66,12 @@
     }
   ];
 
-  function bottomNavHtml(current) {
+  function bottomNavHtml(current, prefix) {
     return `
       <nav class="bottom-nav" aria-label="التنقل السريع">
         ${BOTTOM_NAV.map(function (item) {
           const currentAttr = item.nav === current ? ' aria-current="page"' : '';
-          return `<a href="${item.href}"${currentAttr}>
+          return `<a href="${prefix}${item.href}"${currentAttr}>
             <span class="bottom-nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
             </span>
@@ -71,13 +81,13 @@
       </nav>`;
   }
 
-  function headerHtml(current) {
+  function headerHtml(current, prefix) {
     return `
       <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
       <header class="site-header">
         <div class="header-inner">
-          <a class="brand" href="index.html" aria-label="اللسان العماني — الصفحة الرئيسة">
-            <img class="brand-logo" src="assets/img/logo-wordmark.png" alt="اللسان العماني" width="1036" height="219">
+          <a class="brand" href="${prefix}index.html" aria-label="اللسان العماني — الصفحة الرئيسة">
+            <img class="brand-logo" src="${prefix}assets/img/logo-wordmark.png" alt="اللسان العماني" width="1036" height="219">
           </a>
 
           <button class="menu-btn" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-menu">
@@ -86,16 +96,16 @@
         </div>
 
         <nav class="site-menu" id="site-menu" aria-label="التنقل الرئيسي" hidden>
-          ${navHtml(current)}
+          ${navHtml(current, prefix)}
         </nav>
       </header>`;
   }
 
-  function footerHtml() {
+  function footerHtml(prefix) {
     return `
       <footer class="site-footer">
         <div class="container footer-inner">
-          <nav class="footer-nav" aria-label="روابط التذييل">${navHtml('')}</nav>
+          <nav class="footer-nav" aria-label="روابط التذييل">${navHtml('', prefix)}</nav>
           <p class="footer-note">© <span id="year">2026</span> اللسان العماني · نسخة مراجعة</p>
         </div>
       </footer>`;
@@ -103,11 +113,12 @@
 
   function mountLayout() {
     const current = document.body.dataset.nav || 'home';
+    const prefix = rootPrefix();
     const headerMount = document.getElementById('site-header');
     const footerMount = document.getElementById('site-footer');
 
-    if (headerMount) headerMount.innerHTML = headerHtml(current);
-    if (footerMount) footerMount.innerHTML = footerHtml();
+    if (headerMount) headerMount.innerHTML = headerHtml(current, prefix);
+    if (footerMount) footerMount.innerHTML = footerHtml(prefix);
 
     let bottomMount = document.getElementById('site-bottom');
     if (!bottomMount) {
@@ -115,7 +126,7 @@
       bottomMount.id = 'site-bottom';
       document.body.appendChild(bottomMount);
     }
-    bottomMount.innerHTML = bottomNavHtml(current);
+    bottomMount.innerHTML = bottomNavHtml(current, prefix);
 
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
@@ -207,6 +218,7 @@
     fetchJSON: fetchJSON,
     getParam: getParam,
     debounce: debounce,
+    rootPrefix: rootPrefix,
     bottomNavHtml: bottomNavHtml
   };
 

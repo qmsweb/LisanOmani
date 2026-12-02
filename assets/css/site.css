@@ -1059,12 +1059,19 @@ tbody tr:last-child td { border-bottom: 0; }
   margin-top: 18px;
 }
 .entry {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--line-soft);
   border-radius: 16px;
   box-shadow: var(--shadow);
   padding: 20px;
   animation: rise .4s var(--ease) backwards;
+}
+.entry-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
 }
 .entry-top {
   display: flex;
@@ -1073,7 +1080,9 @@ tbody tr:last-child td { border-bottom: 0; }
   gap: 10px;
   margin-bottom: 6px;
 }
-.entry-word { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.entry-word { position: relative; z-index: 2; margin: 0; font-size: 1.3rem; font-weight: 600; }
+.entry-word a { color: inherit; text-decoration: none; }
+.entry-word a:hover { color: var(--accent); }
 .entry-meaning { margin: 0 0 8px; color: var(--ink); font-size: .95rem; }
 .entry-example {
   margin: 0 0 8px;
@@ -1083,6 +1092,137 @@ tbody tr:last-child td { border-bottom: 0; }
   font-size: .9rem;
 }
 .entry-note { margin: 0; color: #9a9e94; font-size: .78rem; }
+
+/* ============================================================
+   صفحة المفردة
+   ============================================================ */
+
+.word-card {
+  max-width: 820px;
+  margin-inline: auto;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(24px, 4vw, 40px);
+}
+.word-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.word-title {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.35;
+  font-weight: 700;
+}
+.word-block { margin-bottom: 20px; }
+.word-label {
+  margin: 0 0 4px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.word-meaning { margin: 0; font-size: 1.05rem; }
+.word-example {
+  margin: 0;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--accent-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: .98rem;
+}
+.word-note { margin: 0; color: var(--muted); font-size: .9rem; }
+.word-source {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  color: #9a9e94;
+  font-size: .82rem;
+}
+.word-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
+}
+.word-share .btn { min-height: 44px; }
+.word-share-status {
+  min-height: 1.5em;
+  font-size: .82rem;
+  color: var(--success);
+}
+.word-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: stretch;
+  max-width: 820px;
+  margin: 18px auto 0;
+}
+.word-nav-link,
+.word-nav-all {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .85rem;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.word-nav-link:hover,
+.word-nav-all:hover {
+  background: var(--bg);
+  border-color: #d8d5ca;
+  color: var(--accent);
+}
+.word-nav-link { min-width: 0; }
+.word-nav-link[rel="prev"] { align-items: flex-start; text-align: start; }
+.word-nav-link[rel="next"] { align-items: flex-end; text-align: end; }
+.word-nav-all {
+  align-items: center;
+  padding-inline: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+.word-nav-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-weight: 600;
+  color: var(--accent);
+}
+.word-nav-text { overflow-wrap: anywhere; }
+.word-nav-arrow { font-size: 1.05em; line-height: 1; color: var(--muted); }
+.word-nav-label { color: #9a9e94; font-size: .72rem; }
+.word-nav-spacer { visibility: hidden; min-height: 56px; }
+
+@media (max-width: 560px) {
+  .word-nav { grid-template-columns: 1fr 1fr; }
+  .word-nav-link[rel="prev"] { grid-column: 1; grid-row: 1; }
+  .word-nav-link[rel="next"] { grid-column: 2; grid-row: 1; }
+  .word-nav-all { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .word-nav-spacer { display: none; }
+}
+
+@media (max-width: 640px) {
+  .word-share .btn { flex: 1 1 auto; }
+}
 
 /* ============================================================
    الأمثال
