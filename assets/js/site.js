@@ -94,11 +94,25 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
-
-        <nav class="site-menu" id="site-menu" aria-label="التنقل الرئيسي" hidden>
-          ${navHtml(current, prefix)}
-        </nav>
       </header>`;
+  }
+
+  /* القائمة تُضاف إلى body لا إلى الترويسة، لأن backdrop-filter في
+     .site-header يجعل position: fixed للأبناء محسوبًا نسبةً إليها. */
+  function menuHtml(current, prefix) {
+    return `
+      <div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+      <nav class="site-menu" id="site-menu" aria-label="التنقل الرئيسي">
+        <div class="menu-head">
+          <a class="brand menu-brand" href="${prefix}index.html" aria-label="اللسان العماني — الصفحة الرئيسة">
+            <img class="brand-logo" src="${prefix}assets/img/logo-wordmark.png" alt="اللسان العماني" width="1036" height="219">
+          </a>
+          <button class="menu-close" id="menu-close" type="button" aria-label="إغلاق القائمة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="menu-links">${navHtml(current, prefix)}</div>
+      </nav>`;
   }
 
   function footerHtml(prefix) {
@@ -120,6 +134,9 @@
     if (headerMount) headerMount.innerHTML = headerHtml(current, prefix);
     if (footerMount) footerMount.innerHTML = footerHtml(prefix);
 
+    /* القائمة خارج الترويسة (fixed نسبةً للشاشة لا للترويسة). */
+    document.body.insertAdjacentHTML('beforeend', menuHtml(current, prefix));
+
     let bottomMount = document.getElementById('site-bottom');
     if (!bottomMount) {
       bottomMount = document.createElement('div');
@@ -133,16 +150,64 @@
 
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('site-menu');
-    if (!btn || !menu) return;
+    const scrim = document.getElementById('menu-scrim');
+    const closeBtn = document.getElementById('menu-close');
+    if (!btn || !menu || !scrim || !closeBtn) return;
 
-    function setMenu(open) {
+    const mobileQuery = window.matchMedia('(max-width: 899.98px)');
+    let isOpen = false;
+    let scrollbarComp = '';
+
+    function lockScroll() {
+      if (!mobileQuery.matches) return;
+      const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarW > 0) {
+        scrollbarComp = scrollbarW + 'px';
+        document.body.style.setProperty('--scrollbar-w', scrollbarComp);
+      }
+      document.body.classList.add('menu-open');
+    }
+
+    function unlockScroll() {
+      document.body.classList.remove('menu-open');
+      if (scrollbarComp) {
+        document.body.style.removeProperty('--scrollbar-w');
+        scrollbarComp = '';
+      }
+    }
+
+    function setMenu(open, options) {
+      open = !!open;
+      const restoreFocus = !options || options.restoreFocus !== false;
+      if (open === isOpen) return;
+      isOpen = open;
+
       btn.setAttribute('aria-expanded', String(open));
-      menu.hidden = !open;
-      document.body.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+      menu.classList.toggle('is-open', open);
+      scrim.classList.toggle('is-open', open);
+
+      if (open) {
+        lockScroll();
+        window.requestAnimationFrame(function () {
+          closeBtn.focus();
+        });
+      } else {
+        unlockScroll();
+        if (restoreFocus) btn.focus();
+      }
     }
 
     btn.addEventListener('click', function () {
-      setMenu(menu.hidden);
+      setMenu(!isOpen);
+    });
+
+    closeBtn.addEventListener('click', function () {
+      setMenu(false);
+    });
+
+    scrim.addEventListener('click', function () {
+      setMenu(false);
     });
 
     menu.addEventListener('click', function (event) {
@@ -150,17 +215,25 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !menu.hidden) {
+      if (event.key === 'Escape' && isOpen) {
         setMenu(false);
-        btn.focus();
       }
     });
 
+    /* على سطح المكتب فقط: الإغلاق بالنقر خارج القائمة (السلوك السابق). */
     document.addEventListener('click', function (event) {
-      if (menu.hidden) return;
-      if (event.target.closest('.site-header')) return;
-      setMenu(false);
+      if (!isOpen || mobileQuery.matches) return;
+      if (event.target.closest('#site-menu') || event.target.closest('#menu-btn')) return;
+      setMenu(false, { restoreFocus: false });
     });
+
+    /* عند تغيير المقاس بين الهاتف وسطح المكتب نغلق القائمة ونحرّر التمرير. */
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', function () {
+        if (isOpen) setMenu(false, { restoreFocus: false });
+        else unlockScroll();
+      });
+    }
   }
 
   /* ---------- أدوات مشتركة للصفحات ---------- */
