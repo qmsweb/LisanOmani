@@ -7,7 +7,7 @@
   'use strict';
 
   const NAV = [
-    { href: 'index.html', label: 'الرئيسية', nav: 'home' },
+    { href: 'index.html', label: 'الرئيسة', nav: 'home' },
     { href: 'dialect.html', label: 'المعجم اللهجي', nav: 'dialect' },
     { href: 'map.html', label: 'الخريطة', nav: 'map' },
     { href: 'proverbs.html', label: 'الأمثال', nav: 'proverbs' },
@@ -26,7 +26,7 @@
   const BOTTOM_NAV = [
     {
       href: 'index.html',
-      label: 'الرئيسية',
+      label: 'الرئيسة',
       nav: 'home',
       icon: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'
     },
@@ -76,7 +76,7 @@
       <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
       <header class="site-header">
         <div class="header-inner">
-          <a class="brand" href="index.html" aria-label="اللسان العماني — الصفحة الرئيسية">
+          <a class="brand" href="index.html" aria-label="اللسان العماني — الصفحة الرئيسة">
             <img class="brand-logo" src="assets/img/logo-wordmark.png" alt="اللسان العماني" width="1036" height="219">
           </a>
 

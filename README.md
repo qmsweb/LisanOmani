@@ -29,7 +29,7 @@
 
 ```text
 LisanOmani/
-├── index.html               الرئيسية (أربع بطاقات)
+├── index.html               الرئيسة (أربع بطاقات)
 ├── dialect.html             المعجم اللهجي
 ├── map.html                 الخريطة
 ├── proverbs.html            الأمثال
@@ -118,7 +118,7 @@ python -m http.server 8080
 
 - HTML5 / CSS3 / JavaScript (Vanilla)
 - [Leaflet](https://leafletjs.com/) لخريطة المناطق، مع بلاطات OpenStreetMap
-- [IBM Plex Sans Arabic](https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic) لكل النصوص
+- [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) لكل النصوص
 
 ## الفريق
 
