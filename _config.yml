@@ -7,6 +7,9 @@ timezone: Asia/Muscat
 encoding: utf-8
 markdown: kramdown
 
+# تجربة «الزجاج السائل»: true يفعّل glass.css/glass.js، وfalse يعيد الواجهة الأصلية بلا حذف.
+glass_proto: true
+
 exclude:
   - README.md
   - DESIGN.md

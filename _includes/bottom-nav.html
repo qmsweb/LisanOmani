@@ -1,3 +1,16 @@
+{%- if site.glass_proto %}
+<nav class="bottom-nav bottom-nav--glass" aria-label="التنقل السريع">
+  <span class="glass-thumb" aria-hidden="true"></span>
+  {%- for item in site.data.bottom_nav %}
+  <a href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>
+    <span class="bottom-nav-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{{ item.icon }}</svg>
+    </span>
+    <span class="bottom-nav-label">{{ item.label }}</span>
+  </a>
+  {%- endfor %}
+</nav>
+{%- else %}
 <nav class="bottom-nav" aria-label="التنقل السريع">
   {%- for item in site.data.bottom_nav %}
   <a href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>
@@ -8,3 +21,4 @@
   </a>
   {%- endfor %}
 </nav>
+{%- endif %}

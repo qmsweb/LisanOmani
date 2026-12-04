@@ -21,6 +21,19 @@
 | التصميم | `assets/css/site.css` و`assets/css/home.css` |
 | الترويسة/القائمة/التذييل | `_includes/` |
 | هيكل الصفحات | `_layouts/` |
+| مادة الزجاج التجريبية | `assets/css/glass.css` و`assets/js/glass.js` |
+
+## تجربة «الزجاج السائل» (glass_proto)
+
+مادة زجاجية مقتبسة من أسلوب iOS 26 على سطحين فقط: شريط التنقل السفلي
+(كبسولة عائمة بقرص منزلق) وحقل البحث في الرئيسة. لا مكتبة خارجية ولا React؛
+تمويه `backdrop-filter` + حافة مضيئة بـ `mask-composite`، والحركة بـ 60 سطر JS.
+
+- **الإيقاف بلا حذف:** اجعل `glass_proto: false` في `_config.yml`، فيعود الشريط والحقل إلى تصميمهما الأصلي.
+- **التراجع الكامل:** `git checkout main` (التجربة كلها في فرع `glass-proto`).
+- **الارتدادات:** بلا `backdrop-filter` أو مع `prefers-reduced-transparency` يصبح السطح أبيض صلبًا؛ ومع `prefers-reduced-motion` تُلغى الحركات.
+- **حدود معروفة:** لا انكسار حقيقي (SVG/WebGL) — التمويه والحافة فقط؛ وفي Firefox يظهر «صقيع» بلا انكسار.
+
 
 ## تشغيل الموقع محليًا
 
