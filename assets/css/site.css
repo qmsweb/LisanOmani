@@ -647,7 +647,7 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(68, 96, 63, .12);
 }
-select { cursor: pointer; }
+select { cursor: pointer; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
 textarea { min-height: 140px; resize: vertical; }
 
 .suggestions {
