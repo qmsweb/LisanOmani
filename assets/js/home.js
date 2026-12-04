@@ -53,6 +53,14 @@
     const hasSkeleton = !!document.getElementById('home-word-skeleton') ||
       !!document.getElementById('home-proverb-skeleton');
     todaySection.hidden = !(hasWord || hasProverb || hasSkeleton);
+
+    if (todayGrid) {
+      const visible = Array.prototype.filter.call(
+        todayGrid.querySelectorAll('.home-pick'),
+        function (el) { return !el.hidden && !el.classList.contains('skeleton-card'); }
+      ).length;
+      todayGrid.classList.toggle('single', visible === 1);
+    }
   }
 
   function clearSkeleton(id) {

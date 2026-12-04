@@ -27,8 +27,8 @@
     { href: 'contact.html', label: 'اتصل بنا', nav: 'contact' }
   ];
 
-  function navHtml(current, prefix) {
-    return NAV.map(function (item) {
+  function navHtml(current, prefix, exclude) {
+    return NAV.filter(function (item) { return item.nav !== exclude; }).map(function (item) {
       const currentAttr = item.nav === current ? ' aria-current="page"' : '';
       return `<a href="${prefix}${item.href}"${currentAttr}>${item.label}</a>`;
     }).join('');
@@ -120,7 +120,7 @@
     return `
       <footer class="site-footer">
         <div class="container footer-inner">
-          <nav class="footer-nav" aria-label="روابط التذييل">${navHtml('', prefix)}</nav>
+          <nav class="footer-nav" aria-label="روابط التذييل">${navHtml('', prefix, 'sources')}</nav>
           <p class="footer-note">© <span id="year">2026</span> محكي عُمان</p>
         </div>
       </footer>`;

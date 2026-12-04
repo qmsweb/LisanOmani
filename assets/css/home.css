@@ -379,3 +379,8 @@
     transition: none !important;
   }
 }
+
+.home-today-grid.single {
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
+}

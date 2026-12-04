@@ -57,7 +57,7 @@
         ? `<p class="entry-example">${escapeHtml(entry.example)}</p>`
         : '';
       const source = entry.source === 'samarrai' && entry.page
-        ? `<p class="entry-note">السمرائي، ص ${escapeHtml(entry.page)}</p>`
+        ? `<p class="entry-note">السمرائي، إبراهيم، ص ${escapeHtml(entry.page)}</p>`
         : (entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : '');
 
       return `
