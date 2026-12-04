@@ -27,6 +27,7 @@ jobs:
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+          BUNDLE_FROZEN: "false"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
