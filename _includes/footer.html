@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <nav class="footer-nav" aria-label="روابط التذييل">
+      {%- for item in site.data.nav %}{% unless item.nav == 'sources' %}
+      <a href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endunless %}{% endfor %}
+    </nav>
+    <p class="footer-note">© <span id="year">{{ site.time | date: "%Y" }}</span> {{ site.title }}</p>
+  </div>
+</footer>

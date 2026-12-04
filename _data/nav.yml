@@ -1,0 +1,24 @@
+- label: الرئيسة
+  href: /
+  nav: home
+- label: المعجم اللهجي
+  href: /dialect.html
+  nav: dialect
+- label: الخريطة
+  href: /map.html
+  nav: map
+- label: الأمثال
+  href: /proverbs.html
+  nav: proverbs
+- label: المساعد الذكي
+  href: /assistant.html
+  nav: assistant
+- label: المصادر
+  href: /sources.html
+  nav: sources
+- label: عن المشروع
+  href: /about.html
+  nav: about
+- label: اتصل بنا
+  href: /contact.html
+  nav: contact
