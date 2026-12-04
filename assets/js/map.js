@@ -74,7 +74,7 @@
         : '';
       const status = region.coverage === 'documented'
         ? ''
-        : '<span class="region-btn-status">لم تُجمع</span>';
+        : '<span class="region-btn-status">بلا بيانات</span>';
       return `<button type="button" class="region-btn" data-id="${region.id}">
         <span class="region-btn-name">${escapeHtml(region.name)}</span>
         ${capital}${status}
