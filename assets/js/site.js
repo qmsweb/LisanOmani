@@ -1,5 +1,5 @@
 /* ============================================================
-   اللسان العماني — السكربت المشترك
+   محكي عُمان — السكربت المشترك
    ترويسة + قائمة منسدلة + تذييل
    ============================================================ */
 
@@ -87,8 +87,8 @@
       <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
       <header class="site-header">
         <div class="header-inner">
-          <a class="brand" href="${prefix}index.html" aria-label="اللسان العماني — الصفحة الرئيسة">
-            <img class="brand-logo" src="${prefix}assets/img/logo-wordmark.png" alt="اللسان العماني" width="1036" height="219">
+          <a class="brand" href="${prefix}index.html" aria-label="محكي عُمان — الصفحة الرئيسة">
+            <img class="brand-logo" src="${prefix}assets/img/logo-wordmark.png" alt="محكي عُمان" width="1832" height="396">
           </a>
 
           <button class="menu-btn" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-menu">
@@ -105,8 +105,8 @@
       <div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
       <nav class="site-menu" id="site-menu" aria-label="التنقل الرئيسي">
         <div class="menu-head">
-          <a class="brand menu-brand" href="${prefix}index.html" aria-label="اللسان العماني — الصفحة الرئيسة">
-            <img class="brand-logo" src="${prefix}assets/img/logo-wordmark.png" alt="اللسان العماني" width="1036" height="219">
+          <a class="brand menu-brand" href="${prefix}index.html" aria-label="محكي عُمان — الصفحة الرئيسة">
+            <img class="brand-logo" src="${prefix}assets/img/logo-wordmark.png" alt="محكي عُمان" width="1832" height="396">
           </a>
           <button class="menu-close" id="menu-close" type="button" aria-label="إغلاق القائمة">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -121,7 +121,7 @@
       <footer class="site-footer">
         <div class="container footer-inner">
           <nav class="footer-nav" aria-label="روابط التذييل">${navHtml('', prefix)}</nav>
-          <p class="footer-note">© <span id="year">2026</span> اللسان العماني</p>
+          <p class="footer-note">© <span id="year">2026</span> محكي عُمان</p>
         </div>
       </footer>`;
   }

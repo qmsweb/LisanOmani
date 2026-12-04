@@ -22,7 +22,7 @@ DATA_FILE = ROOT / "data" / "dialect.json"
 WORDS_DIR = ROOT / "word"
 
 SITE_URL = "https://lisanomani.basirah.me"
-SITE_NAME = "اللسان العماني"
+SITE_NAME = "محكي عُمان"
 
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
@@ -132,7 +132,7 @@ def render_page(entry: dict, previous: dict | None, following: dict | None) -> s
         "url": canonical,
         "inDefinedTermSet": {
             "@type": "DefinedTermSet",
-            "name": "المعجم اللهجي — اللسان العماني",
+            "name": "المعجم اللهجي — محكي عُمان",
             "url": f"{SITE_URL}/dialect.html",
         },
     }
