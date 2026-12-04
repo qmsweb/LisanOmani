@@ -133,7 +133,11 @@
     const footerMount = document.getElementById('site-footer');
 
     if (headerMount) headerMount.innerHTML = headerHtml(current, prefix);
-    if (footerMount) footerMount.innerHTML = footerHtml(prefix);
+    /* التذييل مقصور على الصفحات التعريفية. */
+    const FOOTER_PAGES = ['about', 'contact', 'sources'];
+    if (footerMount && FOOTER_PAGES.indexOf(current) !== -1) {
+      footerMount.innerHTML = footerHtml(prefix);
+    }
 
     /* القائمة خارج الترويسة (fixed نسبةً للشاشة لا للترويسة). */
     document.body.insertAdjacentHTML('beforeend', menuHtml(current, prefix));
