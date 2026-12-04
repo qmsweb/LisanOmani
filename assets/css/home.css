@@ -384,3 +384,8 @@
   grid-template-columns: minmax(0, 640px);
   justify-content: center;
 }
+
+.home-today.is-single .home-band-head {
+  max-width: 640px;
+  margin-inline: auto;
+}

@@ -1175,7 +1175,7 @@ tbody tr:last-child td { border-bottom: 0; }
   gap: 14px;
 }
 .filter-bar .field { flex: 1 1 260px; }
-.filter-bar .filter-region { flex: 0 1 220px; }
+.filter-bar .filter-region { flex: 1 1 200px; min-width: 170px; }
 
 .entry-grid {
   display: grid;

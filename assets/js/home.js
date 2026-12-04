@@ -60,6 +60,7 @@
         function (el) { return !el.hidden && !el.classList.contains('skeleton-card'); }
       ).length;
       todayGrid.classList.toggle('single', visible === 1);
+      todaySection.classList.toggle('is-single', visible === 1);
     }
   }
 
