@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "dialect.json"
 WORDS_DIR = ROOT / "word"
 
-SITE_URL = "https://lisanomani.basirah.me"
+SITE_URL = "https://mahkioman.basirah.me"
 SITE_NAME = "محكي عُمان"
 
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")

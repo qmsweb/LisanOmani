@@ -7,7 +7,7 @@
 
 ## الموقع
 
-- **الرابط:** https://lisanomani.basirah.me/
+- **الرابط:** https://mahkioman.basirah.me/
 - **المستودع:** https://github.com/qmsweb/LisanOmani
 
 ## حالة الفهرسة
