@@ -33,13 +33,10 @@
     if (!region) {
       return '<p class="muted">اختر منطقة من القائمة أو من الخريطة لعرض توصيفها.</p>';
     }
-    const source = region.coverage === 'documented'
-      ? '<p class="small muted">المصدر: المخينية، اللهجة الصورية</p>'
-      : '';
+    const note = region.note ? `<p class="region-note">${escapeHtml(region.note)}</p>` : '';
     return `
       <h2 class="region-name">${escapeHtml(region.name)}</h2>
-      <p class="region-capital">المركز: ${escapeHtml(region.capital)}</p>
-      <p class="region-note">${escapeHtml(region.note)}</p>${source}${sampleWordsHtml(region)}`;
+      <p class="region-capital">المركز: ${escapeHtml(region.capital)}</p>${note}${sampleWordsHtml(region)}`;
   }
 
   function select(id) {
