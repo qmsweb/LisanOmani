@@ -9,34 +9,41 @@
   const mapEl = document.getElementById('map');
 
   let regions = [];
+  let entries = [];
   let map = null;
   let markers = {};
   let activeId = null;
 
-  function sampleWordsHtml(region) {
-    const words = Array.isArray(region.sampleWords)
-      ? region.sampleWords.filter(function (word) {
-          return typeof word === 'string' && word.trim();
-        })
-      : [];
+  function wordsHtml(region) {
+    const words = entries.filter(function (entry) {
+      return entry.region === region.name;
+    });
     if (!words.length) return '';
+
+    const shown = words.slice(0, 12);
+    const rest = words.length - shown.length;
+    const more = rest > 0
+      ? `<a class="region-word region-word-all" href="dialect.html?region=${encodeURIComponent(region.name)}">اعرض الكل في المعجم (${words.length})</a>`
+      : '';
+
     return `
       <div class="region-words">
-        <span class="region-words-label">من مفرداتها</span>
-        ${words.map(function (word) {
-          return `<a class="region-word" href="dialect.html?q=${encodeURIComponent(word)}">${escapeHtml(word)}</a>`;
+        <span class="region-words-label">مفرداتها في المعجم: ${words.length}</span>
+        ${shown.map(function (entry) {
+          return `<a class="region-word" href="word/${encodeURIComponent(entry.id)}/">${escapeHtml(entry.word)}</a>`;
         }).join('')}
+        ${more}
       </div>`;
   }
 
   function detailHtml(region) {
     if (!region) {
-      return '<p class="muted">اختر منطقة من القائمة أو من الخريطة لعرض توصيفها.</p>';
+      return '<p class="muted">اختر منطقة من القائمة أو من الخريطة لعرض مفرداتها.</p>';
     }
     const note = region.note ? `<p class="region-note">${escapeHtml(region.note)}</p>` : '';
     return `
       <h2 class="region-name">${escapeHtml(region.name)}</h2>
-      <p class="region-capital">المركز: ${escapeHtml(region.capital)}</p>${note}${sampleWordsHtml(region)}`;
+      <p class="region-capital">المركز: ${escapeHtml(region.capital)}</p>${note}${wordsHtml(region)}`;
   }
 
   function select(id) {
@@ -144,10 +151,12 @@
 
   function init() {
     showSkeletons();
-    fetchJSON('data/regions.json').then(function (data) {
-      regions = data.regions || [];
-      const noteEl = document.getElementById('map-note');
-      if (noteEl && data.note) noteEl.textContent = data.note;
+    Promise.all([
+      fetchJSON('data/regions.json'),
+      fetchJSON('data/dialect.json')
+    ]).then(function (data) {
+      regions = data[0].regions || [];
+      entries = data[1].entries || [];
       renderList();
       detail.innerHTML = detailHtml(null);
       initMap();

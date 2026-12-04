@@ -112,8 +112,10 @@
 
       const q = getParam('q');
       const lang = getParam('origin');
+      const region = getParam('region');
       if (q) input.value = q;
       if (lang) originSelect.value = lang;
+      if (region) regionSelect.value = region;
       render();
     }).catch(function (error) {
       results.innerHTML = '<div class="error-state">' + escapeHtml(error.message) + '</div>';
