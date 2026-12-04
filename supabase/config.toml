@@ -1,0 +1,9 @@
+# إعدادات مشروع Supabase (روافد).
+# لا يحتوي هذا الملف أسرارًا؛ الأسرار تُضبط من لوحة Supabase أو من CLI.
+
+project_id = "veydmfljebzqwrolvuhe"
+
+[functions.mahki-chat]
+# مفاتيح النشر (sb_publishable_...) ليست JWT، فلا يفيد verify_jwt.
+# تُتحقق ترويسة apikey داخل الدالة نفسها.
+verify_jwt = false

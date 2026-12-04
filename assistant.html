@@ -1,17 +1,18 @@
 ---
 layout: default
 nav: assistant
-title: "المساعد الذكي — محكي عُمان"
-description: "مساعد يجيب عن معاني المفردات اللهجية وأصولها اللغوية ومناطقها من بيانات المعجم."
+title: "المساعد — محكي عُمان"
+description: "اسأل عن مفردة عمانية: معناها وأصلها اللغوي والمنطقة التي وُثّقت فيها، من بيانات المعجم."
 scripts:
+  - /assets/js/assistant-config.js
   - /assets/js/assistant.js
 ---
 <section class="page-head">
       <div class="container">
         <nav class="breadcrumbs" aria-label="مسار التصفح">
-          <a href="index.html">الرئيسة</a><span>›</span><span>المساعد الذكي</span>
+          <a href="index.html">الرئيسة</a><span>›</span><span>المساعد</span>
         </nav>
-        <h1>المساعد الذكي</h1>
+        <h1>المساعد</h1>
         <p>اسأل عن معنى مفردة لهجية، أو أصلها اللغوي، أو المنطقة التي وُثّقت فيها.</p>
       </div>
     </section>
@@ -24,20 +25,18 @@ scripts:
           <div class="chat-suggestions" id="chat-suggestions">
             <button type="button">ما معنى باوره؟</button>
             <button type="button">من أي لغة جاءت خرده؟</button>
-            <button type="button">ما لهجة صور؟</button>
             <button type="button">معنى نوط</button>
+            <button type="button">كم مفردة فارسية في المعجم؟</button>
           </div>
 
           <form id="chat-form" class="chat-form">
             <label class="sr-only" for="chat-input">اكتب سؤالك</label>
-            <input id="chat-input" type="text" placeholder="اكتب سؤالك…" autocomplete="off">
-            <button class="btn" type="submit">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-              إرسال
-            </button>
+            <input id="chat-input" type="text" placeholder="اكتب سؤالك…" autocomplete="off" enterkeyhint="send">
+            <button class="btn" type="submit" id="chat-send">إرسال</button>
+            <button class="btn btn-ghost" type="button" id="chat-stop" hidden>إيقاف</button>
           </form>
 
-          <p class="small muted chat-note">المساعد يطابق سؤالك مع بيانات المعجم داخل المتصفح، ولا يتصل بخدمة خارجية.</p>
+          <p class="small muted chat-note" id="chat-status" role="status" aria-live="polite">يجيب من معجم محكي عُمان، ويذكر مصدر كل مفردة.</p>
         </div>
       </div>
     </section>

@@ -1,168 +1,202 @@
-/* المساعد الذكي — إجابة محلية من بيانات المنصة */
+/* المساعد — محادثة مع وسيط Supabase (بثّ SSE) */
 (function () {
   'use strict';
 
-  const { fetchJSON, normalizeArabic, escapeHtml } = window.Lisan;
+  const CONFIG = window.MAHKI_ASSISTANT || {};
+  const ENDPOINT = CONFIG.endpoint || '';
+  const API_KEY = CONFIG.apiKey || '';
+  const MAX_HISTORY = CONFIG.maxHistory || 10;
+
+  const { escapeHtml } = window.Lisan;
 
   const log = document.getElementById('chat-log');
   const form = document.getElementById('chat-form');
   const input = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send');
+  const stopBtn = document.getElementById('chat-stop');
+  const statusEl = document.getElementById('chat-status');
   const suggestions = document.getElementById('chat-suggestions');
 
-  let words = [];
-  let proverbs = [];
-  let regions = [];
-  let loaded = false;
+  if (!log || !form || !input) return;
 
-  const STOP = ['ما', 'شو', 'ايش', 'وش', 'ويش', 'معني', 'معنى', 'هو', 'هي', 'من', 'في', 'عن', 'على', 'الى', 'ال', 'اي', 'أي', 'كلمه', 'كلمة', 'مثل', 'امثال', 'أمثال', 'قال', 'يقال', 'تقال', 'تريد', 'اعرف', 'أعرف', 'اشرح', 'فسر', 'اللهجه', 'لهجه', 'منطقه', 'منطقة', 'عن'];
+  const state = { messages: [], streaming: false, controller: null };
 
-  function tokens(text) {
-    return normalizeArabic(text)
-      .replace(/[؟?.,،!:؛"«»'’]/g, ' ')
-      .split(/\s+/)
-      .filter(function (token) { return token && !STOP.includes(token); });
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
   }
 
-  function findWord(query) {
-    const q = normalizeArabic(query).replace(/[؟?.,،!:؛"«»]/g, ' ').trim();
-    const qTokens = tokens(query);
-    const sorted = words.slice().sort(function (a, b) { return b.word.length - a.word.length; });
-
-    for (const entry of sorted) {
-      const word = normalizeArabic(entry.word);
-      if (qTokens.includes(word)) return entry;
-      if (q === word) return entry;
-    }
-    for (const entry of sorted) {
-      const word = normalizeArabic(entry.word);
-      if (word.length > 2 && q.includes(word)) return entry;
-    }
-    return null;
+  function render(text) {
+    const safe = escapeHtml(text)
+      .replace(/\n{2,}/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+    return '<p>' + safe + '</p>';
   }
 
-  function findProverbs(query) {
-    const qTokens = tokens(query);
-    if (!qTokens.length) return [];
-
-    return proverbs.map(function (entry) {
-      const hay = normalizeArabic(entry.text + ' ' + entry.meaning + ' ' + entry.theme);
-      let score = 0;
-      qTokens.forEach(function (token) {
-        if (hay.includes(token)) score += token.length > 3 ? 2 : 1;
-      });
-      return { entry: entry, score: score };
-    }).filter(function (item) { return item.score > 0; })
-      .sort(function (a, b) { return b.score - a.score; })
-      .slice(0, 2)
-      .map(function (item) { return item.entry; });
-  }
-
-  function findRegion(query) {
-    const q = normalizeArabic(query);
-    return regions.find(function (region) {
-      return q.includes(normalizeArabic(region.name)) || q.includes(normalizeArabic(region.capital));
-    }) || null;
-  }
-
-  function wordCard(entry) {
-    return `
-      <p class="msg-title">${escapeHtml(entry.word)}</p>
-      <p>${escapeHtml(entry.meaning)}</p>
-      ${entry.example ? `<p class="msg-ex">${escapeHtml(entry.example)}</p>` : ''}
-      <p class="msg-meta">الأصل: ${escapeHtml(entry.origin || 'غير محدد')}${entry.page ? ' · ص ' + escapeHtml(entry.page) : ''}</p>
-      <p class="msg-link"><a href="word/${encodeURIComponent(entry.id)}/">افتح صفحة المفردة</a></p>`;
-  }
-
-  function proverbCard(entry) {
-    return `
-      <p class="msg-title">${escapeHtml(entry.text)}</p>
-      <p>${escapeHtml(entry.meaning)}</p>
-      <p class="msg-link"><a href="proverbs.html?q=${encodeURIComponent(entry.theme)}">أمثال في «${escapeHtml(entry.theme)}»</a></p>`;
-  }
-
-  function regionCard(region) {
-    return `
-      <p class="msg-title">${escapeHtml(region.name)}</p>
-      <p>${escapeHtml(region.note)}</p>
-      <p class="msg-meta">المركز: ${escapeHtml(region.capital)}</p>
-      <p class="msg-link"><a href="map.html">اعرض على الخريطة</a></p>`;
-  }
-
-  function answer(query) {
-    const asksProverb = /مثل|امثال|أمثال/.test(normalizeArabic(query));
-    const region = findRegion(query);
-
-    if (region) return regionCard(region);
-
-    if (asksProverb) {
-      const found = findProverbs(query);
-      if (found.length) return found.map(proverbCard).join('<hr class="msg-sep">');
-    }
-
-    const word = findWord(query);
-    if (word) return wordCard(word);
-
-    const found = findProverbs(query);
-    if (found.length) return found.map(proverbCard).join('<hr class="msg-sep">');
-
-    return `
-      <p>لم أجد هذه المفردة في المعجم الحالي.</p>
-      <p class="msg-meta">جرّب: «ما معنى باوره؟» أو «من أي لغة جاءت خرده؟» أو «ما لهجة صور؟».</p>`;
-  }
-
-  function addMessage(role, html) {
+  function addBubble(role, text) {
     const bubble = document.createElement('div');
     bubble.className = 'msg ' + role;
-    bubble.innerHTML = html;
+    bubble.innerHTML = text
+      ? render(text)
+      : '<span class="typing"><i></i><i></i><i></i></span>';
     log.appendChild(bubble);
     log.scrollTop = log.scrollHeight;
     return bubble;
   }
 
-  function ask(query) {
-    if (!query.trim()) return;
-    addMessage('user', '<p>' + escapeHtml(query.trim()) + '</p>');
+  function updateBubble(bubble, text) {
+    bubble.innerHTML = render(text);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setBusy(busy) {
+    state.streaming = busy;
+    input.disabled = busy;
+    if (sendBtn) sendBtn.disabled = busy;
+    if (stopBtn) stopBtn.hidden = !busy;
+    if (!busy) input.focus();
+  }
+
+  function buildHistory() {
+    return state.messages.slice(-MAX_HISTORY).map(function (message) {
+      return { role: message.role, content: message.content };
+    });
+  }
+
+  function parseEvents(buffer, onEvent) {
+    const parts = buffer.split('\n\n');
+    const rest = parts.pop() || '';
+    parts.forEach(function (block) {
+      let event = 'message';
+      let data = '';
+      block.split('\n').forEach(function (line) {
+        if (line.startsWith('event:')) event = line.slice(6).trim();
+        else if (line.startsWith('data:')) data += line.slice(5).trim();
+      });
+      if (!data) return;
+      try {
+        onEvent(event, JSON.parse(data));
+      } catch (error) {
+        /* سطر غير مكتمل */
+      }
+    });
+    return rest;
+  }
+
+  async function send(text) {
+    const question = String(text || '').trim();
+    if (!question || state.streaming) return;
+
+    if (!ENDPOINT || !API_KEY) {
+      addBubble('bot', 'لم تُضبط خدمة المساعد بعد.');
+      return;
+    }
+
+    addBubble('user', question);
+    state.messages.push({ role: 'user', content: question });
     input.value = '';
+    setBusy(true);
+    setStatus('جارٍ البحث في المعجم…');
 
-    const typing = addMessage('bot', '<span class="typing"><i></i><i></i><i></i></span>');
+    const bubble = addBubble('bot', '');
+    let answer = '';
+    let started = false;
+    let failure = '';
 
-    setTimeout(function () {
-      typing.innerHTML = loaded ? answer(query) : '<p>تعذر تحميل بيانات المنصة. أعد تحميل الصفحة.</p>';
-      log.scrollTop = log.scrollHeight;
-    }, 420);
+    const controller = new AbortController();
+    state.controller = controller;
+
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: API_KEY
+        },
+        body: JSON.stringify({ messages: buildHistory() }),
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        let detail = '';
+        try {
+          const data = await response.json();
+          detail = data && data.error ? String(data.error) : '';
+        } catch (error) {
+          /* ليس JSON */
+        }
+        throw new Error(detail || 'تعذّر إرسال الطلب (' + response.status + ')');
+      }
+
+      if (!response.body) throw new Error('تعذّر قراءة الرد.');
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        buffer += decoder.decode(chunk.value, { stream: true });
+
+        buffer = parseEvents(buffer, function (event, payload) {
+          if (event === 'answer' && payload.delta) {
+            if (!started) {
+              started = true;
+              setStatus('يكتب…');
+            }
+            answer += payload.delta;
+            updateBubble(bubble, answer);
+          } else if (event === 'error') {
+            failure = payload.message || 'تعذّر توليد الرد.';
+          } else if (event === 'done') {
+            setStatus('يجيب من معجم محكي عُمان، ويذكر مصدر كل مفردة.');
+          }
+        });
+      }
+
+      if (failure) throw new Error(failure);
+
+      if (!answer.trim()) {
+        updateBubble(bubble, 'لم يصل رد. حاول مرة أخرى.');
+      } else {
+        state.messages.push({ role: 'assistant', content: answer });
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        if (answer.trim()) {
+          state.messages.push({ role: 'assistant', content: answer });
+          setStatus('أوقفت الرد.');
+        } else {
+          bubble.remove();
+          setStatus('أوقفت الطلب.');
+        }
+      } else {
+        updateBubble(bubble, (error && error.message) || 'تعذّر إكمال الطلب.');
+        setStatus('تعذّر الاتصال بالمساعد. حاول مرة أخرى.');
+      }
+    } finally {
+      setBusy(false);
+      state.controller = null;
+    }
   }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    ask(input.value);
+    send(input.value);
   });
 
-  suggestions.addEventListener('click', function (event) {
-    const btn = event.target.closest('button');
-    if (!btn) return;
-    ask(btn.textContent.trim());
-  });
+  if (stopBtn) {
+    stopBtn.addEventListener('click', function () {
+      if (state.controller) state.controller.abort();
+    });
+  }
 
-  Promise.all([
-    fetchJSON('data/dialect.json'),
-    fetchJSON('data/proverbs.json'),
-    fetchJSON('data/regions.json')
-  ]).then(function (data) {
-    words = data[0].entries || [];
-    proverbs = data[1].entries || [];
-    regions = data[2].regions || [];
-    loaded = true;
-    if (!log.querySelector('[data-welcome]')) {
-      const welcome = document.createElement('div');
-      welcome.className = 'msg bot';
-      welcome.setAttribute('data-welcome', '');
-      welcome.innerHTML = `
-        <p>مرحبًا. أستطيع شرح مفردة من المعجم، وبيان أصلها اللغوي، والتعريف بالمنطقة التي وُثّقت فيها.</p>
-        <p class="msg-meta">أجيب من بيانات المنصة فقط، ولست متصلًا بخدمة خارجية. قسم الأمثال قيد الإعداد.</p>`;
-      log.insertBefore(welcome, log.firstChild);
-      log.scrollTop = log.scrollHeight;
-    }
-  }).catch(function (error) {
-    addMessage('bot', '<p>' + escapeHtml(error.message) + '</p>');
-  });
+  if (suggestions) {
+    suggestions.addEventListener('click', function (event) {
+      const btn = event.target.closest('button');
+      if (btn) send(btn.textContent.trim());
+    });
+  }
+
+  addBubble('bot', 'مرحبًا. اسألني عن مفردة عمانية: معناها، وأصلها اللغوي، والمنطقة التي وُثّقت فيها. أجيب من معجم محكي عُمان وأذكر المصدر.');
 })();
