@@ -121,7 +121,7 @@
       <footer class="site-footer">
         <div class="container footer-inner">
           <nav class="footer-nav" aria-label="روابط التذييل">${navHtml('', prefix)}</nav>
-          <p class="footer-note">© <span id="year">2026</span> اللسان العماني · نسخة مراجعة</p>
+          <p class="footer-note">© <span id="year">2026</span> اللسان العماني</p>
         </div>
       </footer>`;
   }
