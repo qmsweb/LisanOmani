@@ -7,7 +7,7 @@
 
 ## الموقع
 
-- **الرابط:** https://qmsweb.github.io/LisanOmani/
+- **الرابط:** https://lisanomani.basirah.me/
 - **المستودع:** https://github.com/qmsweb/LisanOmani
 
 ## حالة الإصدار
