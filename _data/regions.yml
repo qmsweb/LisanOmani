@@ -1,0 +1,90 @@
+updated: 2026-12
+regions:
+- id: sur
+  name: صور
+  capital: صور
+  lat: 22.567
+  lng: 59.529
+  coverage: documented
+  note: ''
+  source: mukhaini
+- id: muscat
+  name: مسقط
+  capital: مسقط
+  lat: 23.588
+  lng: 58.382
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: dhofar
+  name: ظفار
+  capital: صلالة
+  lat: 17.015
+  lng: 54.092
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: musandam
+  name: مسندم
+  capital: خصب
+  lat: 26.179
+  lng: 56.247
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: buraimi
+  name: البريمي
+  capital: البريمي
+  lat: 24.25
+  lng: 55.793
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: dakhiliyah
+  name: الداخلية
+  capital: نزوى
+  lat: 22.933
+  lng: 57.533
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: north-batinah
+  name: شمال الباطنة
+  capital: صحار
+  lat: 24.35
+  lng: 56.73
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: south-batinah
+  name: جنوب الباطنة
+  capital: الرستاق
+  lat: 23.39
+  lng: 57.42
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: north-sharqiyah
+  name: شمال الشرقية
+  capital: إبراء
+  lat: 22.69
+  lng: 58.54
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: dhahirah
+  name: الظاهرة
+  capital: عبري
+  lat: 23.23
+  lng: 56.5
+  coverage: pending
+  note: بلا بيانات.
+  source: ''
+- id: wusta
+  name: الوسطى
+  capital: هيما
+  lat: 19.95
+  lng: 56.28
+  coverage: pending
+  note: بلا بيانات.
+  source: ''

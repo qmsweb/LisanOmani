@@ -1,0 +1,16 @@
+<div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+<nav class="site-menu" id="site-menu" aria-label="التنقل الرئيسي">
+  <div class="menu-head">
+    <a class="brand menu-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — الصفحة الرئيسة">
+      <img class="brand-logo" src="{{ '/assets/img/logo-wordmark.png' | relative_url }}" alt="{{ site.title }}" width="1832" height="396">
+    </a>
+    <button class="menu-close" id="menu-close" type="button" aria-label="إغلاق القائمة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="menu-links">
+    {%- for item in site.data.nav %}
+    <a href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {%- endfor %}
+  </div>
+</nav>

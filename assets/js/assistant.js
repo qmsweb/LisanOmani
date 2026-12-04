@@ -157,8 +157,8 @@
       welcome.className = 'msg bot';
       welcome.setAttribute('data-welcome', '');
       welcome.innerHTML = `
-        <p>مرحبًا. أستطيع شرح مفردة من المعجم اللهجي، أو ذكر أمثال في موضوع، أو التعريف بمنطقة.</p>
-        <p class="msg-meta">أجيب من بيانات المنصة فقط، ولست متصلًا بخدمة خارجية.</p>`;
+        <p>مرحبًا. أستطيع شرح مفردة من المعجم، وبيان أصلها اللغوي، والتعريف بالمنطقة التي وُثّقت فيها.</p>
+        <p class="msg-meta">أجيب من بيانات المنصة فقط، ولست متصلًا بخدمة خارجية. قسم الأمثال قيد الإعداد.</p>`;
       log.insertBefore(welcome, log.firstChild);
       log.scrollTop = log.scrollHeight;
     }

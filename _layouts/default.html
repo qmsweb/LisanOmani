@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+{%- include head.html %}
+</head>
+<body data-nav="{{ page.nav | default: 'home' }}">
+{%- include header.html %}
+{%- include menu.html %}
+
+<main id="main"{% if page.main_class %} class="{{ page.main_class }}"{% endif %}>
+{{ content }}
+</main>
+
+{%- if page.footer %}
+{% include footer.html %}
+{%- endif %}
+{%- include bottom-nav.html %}
+{%- include scripts.html %}
+</body>
+</html>

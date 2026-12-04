@@ -1,5 +1,4 @@
-{
-  "note": "لم تُدخل الأمثال بعد؛ ستُضاف في مرحلة لاحقة من المصادر نفسها.",
-  "updated": "2026-12",
-  "entries": []
-}
+---
+permalink: /data/proverbs.json
+---
+{"note":{{ site.data.proverbs.note | jsonify }},"entries":[]}
