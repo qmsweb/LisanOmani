@@ -68,9 +68,9 @@
     return `
       <p class="msg-title">${escapeHtml(entry.word)}</p>
       <p>${escapeHtml(entry.meaning)}</p>
-      <p class="msg-ex">${escapeHtml(entry.example)}</p>
-      <p class="msg-meta">المنطقة: ${escapeHtml(entry.region)}${entry.note ? ' · ' + escapeHtml(entry.note) : ''}</p>
-      <p class="msg-link"><a href="dialect.html?q=${encodeURIComponent(entry.word)}">افتح في المعجم</a></p>`;
+      ${entry.example ? `<p class="msg-ex">${escapeHtml(entry.example)}</p>` : ''}
+      <p class="msg-meta">الأصل: ${escapeHtml(entry.origin || 'غير محدد')}${entry.page ? ' · ص ' + escapeHtml(entry.page) : ''}</p>
+      <p class="msg-link"><a href="word/${encodeURIComponent(entry.id)}/">افتح صفحة المفردة</a></p>`;
   }
 
   function proverbCard(entry) {
@@ -106,8 +106,8 @@
     if (found.length) return found.map(proverbCard).join('<hr class="msg-sep">');
 
     return `
-      <p>لم أجد إجابة في بيانات المنصة الحالية.</p>
-      <p class="msg-meta">جرّب: «ما معنى تو؟» أو «أمثال عن التعاون» أو «ما لهجة ظفار؟».</p>`;
+      <p>لم أجد هذه المفردة في المعجم الحالي.</p>
+      <p class="msg-meta">جرّب: «ما معنى باوره؟» أو «من أي لغة جاءت خرده؟» أو «ما لهجة صور؟».</p>`;
   }
 
   function addMessage(role, html) {

@@ -33,10 +33,13 @@
     if (!region) {
       return '<p class="muted">اختر منطقة من القائمة أو من الخريطة لعرض توصيفها.</p>';
     }
+    const source = region.coverage === 'documented'
+      ? '<p class="small muted">المصدر: المخينية، اللهجة الصورية</p>'
+      : '';
     return `
       <h2 class="region-name">${escapeHtml(region.name)}</h2>
       <p class="region-capital">المركز: ${escapeHtml(region.capital)}</p>
-      <p class="region-note">${escapeHtml(region.note)}</p>${sampleWordsHtml(region)}`;
+      <p class="region-note">${escapeHtml(region.note)}</p>${source}${sampleWordsHtml(region)}`;
   }
 
   function select(id) {
@@ -50,9 +53,11 @@
 
     Object.keys(markers).forEach(function (key) {
       const isActive = key === id;
+      const item = regions.find(function (region) { return region.id === key; });
+      const documented = item && item.coverage === 'documented';
       markers[key].setStyle({
         radius: isActive ? 11 : 8,
-        fillColor: isActive ? '#33482f' : '#44603f',
+        fillColor: isActive ? '#33482f' : (documented ? '#44603f' : '#b3b8ad'),
         color: isActive ? '#33482f' : '#ffffff',
         weight: isActive ? 3 : 2
       });
@@ -67,9 +72,12 @@
       const capital = region.capital && region.capital !== region.name
         ? `<span class="region-btn-capital">${escapeHtml(region.capital)}</span>`
         : '';
+      const status = region.coverage === 'documented'
+        ? ''
+        : '<span class="region-btn-status">لم تُجمع</span>';
       return `<button type="button" class="region-btn" data-id="${region.id}">
         <span class="region-btn-name">${escapeHtml(region.name)}</span>
-        ${capital}
+        ${capital}${status}
       </button>`;
     }).join('');
 
@@ -121,7 +129,7 @@
         radius: 8,
         color: '#ffffff',
         weight: 2,
-        fillColor: '#44603f',
+        fillColor: region.coverage === 'documented' ? '#44603f' : '#b3b8ad',
         fillOpacity: .92
       }).addTo(map);
 

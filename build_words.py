@@ -26,6 +26,8 @@ SITE_NAME = "اللسان العماني"
 
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
+SOURCES: dict = {}
+
 
 def esc(value: object) -> str:
     """تهريب نص للاستخدام في HTML (نصًا أو داخل سمة)."""
@@ -54,13 +56,19 @@ def render_page(entry: dict, previous: dict | None, following: dict | None) -> s
     meaning = one_line(entry.get("meaning"))
     example = one_line(entry.get("example"))
     region = one_line(entry.get("region"))
+    origin = one_line(entry.get("origin"))
+    page = one_line(entry.get("page"))
     note = one_line(entry.get("note"))
-    source = one_line(entry.get("source"))
+    source_key = one_line(entry.get("source"))
+    source_info = SOURCES.get(source_key, {})
+    source_text = one_line(source_info.get("short") or source_info.get("author") or source_key)
+    if source_text and page:
+        source_text = f"{source_text}، ص {page}"
     entry_id = str(entry["id"])
 
     canonical = f"{SITE_URL}/word/{quote(entry_id)}/"
     page_title = f"«{word}» — {SITE_NAME}"
-    description = meaning or f"مفردة من {SITE_NAME}."
+    description = f"{meaning} — {origin}" if origin and meaning else (meaning or f"مفردة من {SITE_NAME}.")
     og_title = page_title
 
     note_html = ""
@@ -71,10 +79,18 @@ def render_page(entry: dict, previous: dict | None, following: dict | None) -> s
             <p class="word-note">{esc(note)}</p>
           </div>"""
 
+    example_html = ""
+    if example:
+        example_html = f"""
+          <div class="word-block">
+            <h2 class="word-label">الشاهد</h2>
+            <blockquote class="word-example">{esc(example)}</blockquote>
+          </div>"""
+
     source_html = ""
-    if source:
+    if source_text:
         source_html = (
-            f'\n\n          <p class="word-source">المصدر: {esc(source)}</p>'
+            f'\n\n          <p class="word-source">المصدر: {esc(source_text)}</p>'
         )
 
     share_text = f"«{word}» — {SITE_NAME}\n{canonical}"
@@ -107,22 +123,22 @@ def render_page(entry: dict, previous: dict | None, following: dict | None) -> s
     prev_html = nav_link(previous, "prev")
     next_html = nav_link(following, "next")
 
-    json_ld = json_ld_script(
-        {
-            "@context": "https://schema.org",
-            "@type": "DefinedTerm",
-            "name": word,
-            "description": meaning,
-            "example": example,
-            "termCode": entry_id,
-            "url": canonical,
-            "inDefinedTermSet": {
-                "@type": "DefinedTermSet",
-                "name": "المعجم اللهجي — اللسان العماني",
-                "url": f"{SITE_URL}/dialect.html",
-            },
-        }
-    )
+    json_ld_payload = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTerm",
+        "name": word,
+        "description": description,
+        "termCode": entry_id,
+        "url": canonical,
+        "inDefinedTermSet": {
+            "@type": "DefinedTermSet",
+            "name": "المعجم اللهجي — اللسان العماني",
+            "url": f"{SITE_URL}/dialect.html",
+        },
+    }
+    if example:
+        json_ld_payload["example"] = example
+    json_ld = json_ld_script(json_ld_payload)
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -171,17 +187,13 @@ def render_page(entry: dict, previous: dict | None, following: dict | None) -> s
           <header class="word-head">
             <h1 class="word-title">{esc(word)}</h1>
             <span class="badge badge-soft">{esc(region)}</span>
+            <span class="badge">{esc(origin)}</span>
           </header>
 
           <div class="word-block">
             <h2 class="word-label">المعنى</h2>
             <p class="word-meaning">{esc(meaning)}</p>
-          </div>
-
-          <div class="word-block">
-            <h2 class="word-label">الشاهد</h2>
-            <blockquote class="word-example">{esc(example)}</blockquote>
-          </div>{note_html}{source_html}
+          </div>{example_html}{note_html}{source_html}
 
           <div class="word-share" aria-label="مشاركة المفردة">
             <button type="button" class="btn word-share-btn" data-copy-link>نسخ الرابط</button>
@@ -218,6 +230,9 @@ def load_entries() -> list[dict]:
             data = json.load(handle)
     except (OSError, json.JSONDecodeError) as error:
         sys.exit(f"تعذر قراءة data/dialect.json: {error}")
+
+    global SOURCES
+    SOURCES = data.get("sources", {}) if isinstance(data, dict) else {}
 
     raw_entries = data.get("entries", []) if isinstance(data, dict) else []
     if not isinstance(raw_entries, list):

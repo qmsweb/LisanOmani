@@ -96,8 +96,9 @@
       wordExample.hidden = true;
     }
 
-    if (entry.region) {
-      wordRegion.textContent = entry.region;
+    const labels = [entry.region, entry.origin].filter(Boolean);
+    if (labels.length) {
+      wordRegion.textContent = labels.join(' · ');
       wordRegion.hidden = false;
     } else {
       wordRegion.hidden = true;
@@ -151,7 +152,7 @@
     for (let i = 0; i < dialectEntries.length && matches.length < 5; i += 1) {
       const entry = dialectEntries[i];
       const haystack = Lisan.normalizeArabic(
-        [entry.word, entry.meaning, entry.example, entry.note].join(' ')
+        [entry.word, entry.meaning, entry.example, entry.origin, entry.note].join(' ')
       );
       if (haystack.includes(query)) matches.push(entry);
     }

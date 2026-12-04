@@ -1216,6 +1216,8 @@ tbody tr:last-child td { border-bottom: 0; }
   color: var(--muted);
   font-size: .9rem;
 }
+.entry-meta { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.entry-meta:empty { display: none; }
 .entry-note { margin: 0; color: #9a9e94; font-size: .78rem; }
 
 /* ============================================================
@@ -1691,3 +1693,5 @@ tbody tr:last-child td { border-bottom: 0; }
   .site-header, .site-footer { display: none !important; }
   body { background: #fff; }
 }
+
+.region-btn-status { margin-inline-start: auto; font-size: .7rem; color: #9a9e94; }

@@ -31,6 +31,12 @@
 
     count.textContent = filtered.length;
 
+    if (!entries.length) {
+      list.innerHTML = '<div class="empty-state"><b>لم تُدخل الأمثال بعد</b>يُضاف قسم الأمثال في مرحلة لاحقة، بعد توثيق المادة من مصادرها.</div>';
+      list.classList.add('is-ready');
+      return;
+    }
+
     if (!filtered.length) {
       list.innerHTML = '<div class="empty-state"><b>لا توجد نتائج</b>جرّب كلمة من المثل أو موضوعه.</div>';
       list.classList.add('is-ready');

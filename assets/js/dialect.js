@@ -1,4 +1,4 @@
-/* المعجم اللهجي — بحث وتصفية */
+/* المعجم اللهجي — بحث وتصفية بحسب الأصل اللغوي والمنطقة */
 (function () {
   'use strict';
 
@@ -6,6 +6,7 @@
 
   const input = document.getElementById('dialect-q');
   const regionSelect = document.getElementById('dialect-region');
+  const originSelect = document.getElementById('dialect-origin');
   const results = document.getElementById('dialect-results');
   const count = document.getElementById('dialect-count');
 
@@ -27,11 +28,15 @@
   function render() {
     const query = normalizeArabic(input.value);
     const region = regionSelect.value;
+    const origin = originSelect.value;
 
     const filtered = entries.filter(function (entry) {
       if (region && entry.region !== region) return false;
+      if (origin && entry.originLang !== origin) return false;
       if (!query) return true;
-      const haystack = normalizeArabic([entry.word, entry.meaning, entry.example, entry.note].join(' '));
+      const haystack = normalizeArabic(
+        [entry.word, entry.meaning, entry.origin, entry.note].join(' ')
+      );
       return haystack.includes(query);
     });
 
@@ -45,6 +50,16 @@
 
     results.innerHTML = filtered.map(function (entry) {
       const href = 'word/' + encodeURIComponent(entry.id) + '/';
+      const originBadge = entry.origin
+        ? `<span class="badge">${escapeHtml(entry.origin)}</span>`
+        : '';
+      const example = entry.example
+        ? `<p class="entry-example">${escapeHtml(entry.example)}</p>`
+        : '';
+      const source = entry.source === 'samarrai' && entry.page
+        ? `<p class="entry-note">السمرائي، ص ${escapeHtml(entry.page)}</p>`
+        : (entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : '');
+
       return `
         <article class="entry">
           <a class="entry-cover" href="${href}" tabindex="-1" aria-hidden="true"></a>
@@ -53,8 +68,9 @@
             <span class="badge badge-soft">${escapeHtml(entry.region)}</span>
           </div>
           <p class="entry-meaning">${escapeHtml(entry.meaning)}</p>
-          <p class="entry-example">${escapeHtml(entry.example)}</p>
-          ${entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : ''}
+          ${example}
+          <div class="entry-meta">${originBadge}</div>
+          ${source}
         </article>`;
     }).join('');
     results.classList.add('is-ready');
@@ -68,6 +84,22 @@
       }).join('');
   }
 
+  function fillOrigins() {
+    const order = ['فصيح', 'فارسية', 'هندية', 'إنجليزية', 'تركية', 'سريانية', 'إيطالية',
+      'سواحيلية', 'آرامية', 'عبرانية', 'قبطية', 'مصرية قديمة', 'هيروغليفية', 'مغولية',
+      'إفريقية', 'بربرية', 'لارستانية'];
+    const present = Array.from(new Set(entries.map(function (entry) { return entry.originLang; })))
+      .filter(Boolean);
+    present.sort(function (a, b) {
+      const ia = order.indexOf(a); const ib = order.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    originSelect.innerHTML = '<option value="">كل الأصول</option>' +
+      present.map(function (origin) {
+        return `<option value="${escapeHtml(origin)}">${escapeHtml(origin)}</option>`;
+      }).join('');
+  }
+
   function init() {
     showSkeletons();
     fetchJSON('data/dialect.json').then(function (data) {
@@ -76,9 +108,12 @@
       const noteEl = document.getElementById('dialect-note');
       if (noteEl && note) noteEl.textContent = note;
       fillRegions();
+      fillOrigins();
 
       const q = getParam('q');
+      const lang = getParam('origin');
       if (q) input.value = q;
+      if (lang) originSelect.value = lang;
       render();
     }).catch(function (error) {
       results.innerHTML = '<div class="error-state">' + escapeHtml(error.message) + '</div>';
@@ -87,5 +122,6 @@
 
   input.addEventListener('input', debounce(render, 120));
   regionSelect.addEventListener('change', render);
+  originSelect.addEventListener('change', render);
   init();
 })();
