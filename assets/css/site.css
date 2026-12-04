@@ -1695,3 +1695,9 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 
 .region-btn-status { margin-inline-start: auto; font-size: .7rem; color: #9a9e94; }
+
+.source-item { padding: 18px 0; border-top: 1px solid var(--line-soft); }
+.source-item:first-of-type { border-top: 0; padding-top: 8px; }
+.source-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; line-height: 1.7; }
+.source-meta { margin: 0 0 8px; font-size: .85rem; }
+.source-count { margin: 10px 0 0; }

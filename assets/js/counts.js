@@ -1,10 +1,12 @@
-/* عن المشروع — تحديث أعداد المفردات والمناطق الموثّقة من البيانات */
+/* أعداد الأقسام والمصادر — تُقرأ من ملفات البيانات لا من الصفحة */
 
 (function () {
   'use strict';
 
   const wordsCount = document.getElementById('about-words-count');
   const regionsCount = document.getElementById('about-regions-count');
+  const loanCount = document.getElementById('sources-loan-count');
+  const classicalCount = document.getElementById('sources-classical-count');
 
   async function updateCounts() {
     try {
@@ -15,10 +17,20 @@
         window.Lisan.fetchJSON('data/regions.json')
       ]);
 
-      const words = (data[0].entries || []).length;
+      const entries = data[0].entries || [];
+      const words = entries.length;
       const documented = (data[1].regions || []).filter(function (region) {
         return region.coverage === 'documented';
       }).length;
+
+      if (loanCount) {
+        const loan = entries.filter(function (entry) { return entry.type === 'دخيل'; }).length;
+        loanCount.textContent = loan + ' مفردة';
+      }
+      if (classicalCount) {
+        const classical = entries.filter(function (entry) { return entry.type === 'فصيح'; }).length;
+        classicalCount.textContent = classical + ' مفردة';
+      }
 
       if (wordsCount) wordsCount.textContent = words + ' مفردة';
       if (regionsCount) {

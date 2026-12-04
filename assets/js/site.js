@@ -22,6 +22,7 @@
     { href: 'map.html', label: 'الخريطة', nav: 'map' },
     { href: 'proverbs.html', label: 'الأمثال', nav: 'proverbs' },
     { href: 'assistant.html', label: 'المساعد الذكي', nav: 'assistant' },
+    { href: 'sources.html', label: 'المصادر', nav: 'sources' },
     { href: 'about.html', label: 'عن المشروع', nav: 'about' },
     { href: 'contact.html', label: 'اتصل بنا', nav: 'contact' }
   ];
