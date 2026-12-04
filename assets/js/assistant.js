@@ -152,9 +152,16 @@
     proverbs = data[1].entries || [];
     regions = data[2].regions || [];
     loaded = true;
-    addMessage('bot', `
-      <p>مرحبًا. أستطيع شرح مفردة من المعجم اللهجي، أو ذكر أمثال في موضوع، أو التعريف بمنطقة.</p>
-      <p class="msg-meta">أجيب من بيانات المنصة فقط، ولست متصلًا بخدمة خارجية.</p>`);
+    if (!log.querySelector('[data-welcome]')) {
+      const welcome = document.createElement('div');
+      welcome.className = 'msg bot';
+      welcome.setAttribute('data-welcome', '');
+      welcome.innerHTML = `
+        <p>مرحبًا. أستطيع شرح مفردة من المعجم اللهجي، أو ذكر أمثال في موضوع، أو التعريف بمنطقة.</p>
+        <p class="msg-meta">أجيب من بيانات المنصة فقط، ولست متصلًا بخدمة خارجية.</p>`;
+      log.insertBefore(welcome, log.firstChild);
+      log.scrollTop = log.scrollHeight;
+    }
   }).catch(function (error) {
     addMessage('bot', '<p>' + escapeHtml(error.message) + '</p>');
   });

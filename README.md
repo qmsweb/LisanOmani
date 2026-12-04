@@ -48,6 +48,7 @@ LisanOmani/
 │   ├── js/map.js            الخريطة والمناطق
 │   ├── js/proverbs.js       بحث الأمثال
 │   ├── js/assistant.js      المساعد المحلي
+│   ├── js/counts.js         أعداد الأقسام في صفحة عن المشروع
 │   └── img/                 الشعار والأيقونة وصورة المشاركة
 ├── data/
 │   ├── dialect.json         المفردات
