@@ -25,6 +25,7 @@
 
   const state = { messages: [], streaming: false, controller: null };
   const DEFAULT_NOTE = quotaNote ? quotaNote.textContent : '';
+  const STORE_KEY = 'mahki.assistant.thread.v1';
 
   function escapeHtml(text) {
     return String(text)
@@ -35,12 +36,67 @@
       .replace(/'/g, '&#39;');
   }
 
+  function inline(text) {
+    return escapeHtml(text)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function cells(line) {
+    return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) {
+      return c.trim();
+    });
+  }
+
+  // يعرض جدول Markdown وحده؛ ما سواه فقرات. السطر الفاصل (|---|) شرط الجدول.
   function render(text) {
-    const safe = escapeHtml(text)
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n{2,}/g, '</p><p>')
-      .replace(/\n/g, '<br>');
-    return '<div class="mk-md"><p>' + safe + '</p></div>';
+    const lines = String(text || '').split(/\r?\n/);
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i] || '';
+      const next = lines[i + 1] || '';
+      const isRow = /^\s*\|.*\|\s*$/.test(line);
+      const isSep = /^\s*\|[\s:|-]+\|\s*$/.test(next) && /-/.test(next);
+
+      if (isRow && isSep) {
+        const head = cells(line);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+          rows.push(cells(lines[i]));
+          i += 1;
+        }
+        // شبكة div بدل <table> حتى لا تفرض عرضًا أدنى يتجاوز الشاشة.
+        const headRow = '<div class="mk-tr mk-thead" role="row">' +
+          head.map(function (c) {
+            return '<span class="mk-th" role="columnheader">' + inline(c) + '</span>';
+          }).join('') + '</div>';
+
+        const bodyRows = rows.map(function (r) {
+          return '<div class="mk-tr" role="row">' + r.map(function (c, idx) {
+            const label = (head[idx] || '').replace(/"/g, '');
+            return '<span class="mk-td" role="cell" data-label="' + label + '">' + inline(c) + '</span>';
+          }).join('') + '</div>';
+        }).join('');
+
+        out.push('<div class="mk-table-wrap" role="table">' + headRow + bodyRows + '</div>');
+        continue;
+      }
+
+      if (!line.trim()) { i += 1; continue; }
+
+      // أي سطر آخر — حتى لو بدأ بأنبوب بلا سطر فاصل — يُعرض نصًّا.
+      const buf = [];
+      while (i < lines.length && (lines[i] || '').trim()) {
+        buf.push(lines[i]);
+        i += 1;
+      }
+      if (!buf.length) { i += 1; continue; }
+      out.push('<p>' + buf.map(inline).join('<br>') + '</p>');
+    }
+
+    return '<div class="mk-md">' + out.join('') + '</div>';
   }
 
   // نلتصق بأسفل الصفحة فقط إن كان المستخدم قريبًا منها، حتى لا نخطف تمريره.
@@ -121,6 +177,45 @@
     if (live) live.textContent = text;
   }
 
+  // حفظ صامت لآخر محادثة على الجهاز، واستعادتها عند العودة.
+  function saveThread() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        v: 1,
+        at: Date.now(),
+        messages: state.messages.slice(-24)
+      }));
+    } catch (error) {
+      /* التخزين ممتلئ أو محجوب */
+    }
+  }
+
+  function clearThread() {
+    try { localStorage.removeItem(STORE_KEY); } catch (error) { /* تجاهل */ }
+  }
+
+  function restoreThread() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    } catch (error) {
+      return;
+    }
+    if (!saved || !Array.isArray(saved.messages) || !saved.messages.length) return;
+
+    state.messages = saved.messages
+      .filter(function (m) { return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; })
+      .slice(-24);
+    if (!state.messages.length) return;
+
+    hideEmpty();
+    state.messages.forEach(function (message) {
+      const node = createMessage(message.role, message.content);
+      if (message.role === 'assistant') updateMessage(node, message.content, false);
+    });
+    atBottom(true);
+  }
+
   function buildHistory() {
     return state.messages.slice(-MAX_HISTORY).map(function (message) {
       return { role: message.role, content: message.content };
@@ -182,6 +277,7 @@
     createMessage('user', question);
     atBottom(true);
     state.messages.push({ role: 'user', content: question });
+    saveThread();
 
     input.value = '';
     autosize();
@@ -253,6 +349,7 @@
 
       updateMessage(node, answer, false);
       state.messages.push({ role: 'assistant', content: answer });
+      saveThread();
       announce('انتهت الإجابة.');
     } catch (error) {
       if (error && error.name === 'AbortError') {
@@ -269,6 +366,7 @@
           // نُبقي ما وصل من الرد بدل إخفائه كله.
           updateMessage(node, answer, false);
           state.messages.push({ role: 'assistant', content: answer });
+          saveThread();
           showAlert('انقطع الرد: ' + failureInfo.text, failureInfo.quota);
         } else {
           node.el.remove();
@@ -319,6 +417,7 @@
     newBtn.addEventListener('click', function () {
       if (state.controller) state.controller.abort();
       state.messages = [];
+      clearThread();
       log.innerHTML = '';
       hideAlert();
       if (quotaNote) quotaNote.textContent = DEFAULT_NOTE;
@@ -330,5 +429,6 @@
   }
 
   autosize();
+  restoreThread();
   announce('المساعد جاهز.');
 })();

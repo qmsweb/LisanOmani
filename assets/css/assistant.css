@@ -43,13 +43,10 @@
 
 /* ---------- الإطار ---------- */
 
+/* بلا إطار أبيض حول المحادثة؛ الخلفية خلفية الصفحة نفسها */
 .mk-shell {
   position: relative;
-  padding: clamp(20px, 4vw, 32px) clamp(16px, 4vw, 40px) 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow);
+  padding: 4px 0 0;
 }
 
 .mk-thread {
@@ -151,6 +148,84 @@
 }
 
 .mk-md p { margin: 0 0 12px; }
+
+/* جدول الإجابة (شبكة div: جدول على الشاشات الواسعة، بطاقات على الضيقة) */
+.mk-table-wrap {
+  margin: 2px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.mk-tr {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.mk-thead { background: #f4f6f1; }
+
+.mk-th {
+  padding: 8px 10px;
+  color: var(--accent-ink);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.mk-td {
+  min-width: 0;
+  padding: 9px 10px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.mk-tr:nth-child(even) .mk-td { background: #fbfbf9; }
+
+/* على الشاشات الضيقة يصير كل صف بطاقةً بأسماء أعمدة */
+@media (max-width: 620px) {
+  .mk-table-wrap {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .mk-thead { display: none; }
+
+  .mk-tr {
+    grid-auto-flow: row;
+    margin-bottom: 8px;
+    padding: 4px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+
+  .mk-td {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 10px;
+    padding: 5px 12px;
+    border-top: 0;
+    font-size: .86rem;
+    background: transparent;
+  }
+
+  .mk-td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: .74rem;
+    line-height: 1.9;
+  }
+
+  .mk-td:first-child { font-weight: 600; }
+  .mk-tr:nth-child(even) .mk-td { background: transparent; }
+}
+
 .mk-md p:last-child { margin-bottom: 0; }
 .mk-md strong { font-weight: 600; }
 .mk-md ul { margin: 0 0 12px; padding-inline-start: 20px; }
