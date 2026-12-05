@@ -43,8 +43,15 @@
     return '<div class="mk-md"><p>' + safe + '</p></div>';
   }
 
-  function atBottom() {
-    main.scrollTop = main.scrollHeight;
+  // نلتصق بأسفل الصفحة فقط إن كان المستخدم قريبًا منها، حتى لا نخطف تمريره.
+  function nearBottom() {
+    const gap = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+    return gap < 220;
+  }
+
+  function atBottom(force) {
+    if (!force && !nearBottom()) return;
+    window.scrollTo(0, document.documentElement.scrollHeight);
   }
 
   function hideEmpty() {
@@ -169,6 +176,7 @@
 
     hideEmpty();
     createMessage('user', question);
+    atBottom(true);
     state.messages.push({ role: 'user', content: question });
 
     input.value = '';
