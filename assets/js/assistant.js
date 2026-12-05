@@ -149,19 +149,23 @@
 
   function errorMessage(raw) {
     const text = String(raw || '');
-    if (text.indexOf('quota') !== -1) {
-      return 'انتهت حصة اليوم من الأسئلة (30 سؤالًا). تُفتح الحصة من جديد غدًا.';
+    const quota = /quota|حصت|سقف/i.test(text);
+    if (quota) {
+      return { text: 'انتهت حصة اليوم من الأسئلة. تتجدد غدًا.', quota: true };
     }
-    if (text.indexOf('origin') !== -1) {
-      return 'هذا النطاق غير مسموح له باستخدام المساعد.';
+    if (/origin/i.test(text)) {
+      return { text: 'هذا النطاق غير مسموح له باستخدام المساعد.', quota: false };
     }
-    if (text.indexOf('rate') !== -1 || text.indexOf('busy') !== -1) {
-      return 'الخدمة مزدحمة الآن؛ أعد المحاولة بعد لحظات.';
+    if (/upstream/i.test(text)) {
+      return { text: 'خدمة النموذج لم تستجب الآن؛ أعد المحاولة بعد لحظات.', quota: false };
     }
-    if (text.indexOf('fetch') !== -1 || text.indexOf('network') !== -1) {
-      return 'تعذّر الوصول إلى الخدمة؛ تحقّق من اتصالك وأعد المحاولة.';
+    if (/rate|busy/i.test(text)) {
+      return { text: 'الخدمة مزدحمة الآن؛ أعد المحاولة بعد لحظات.', quota: false };
     }
-    return 'تعذّر إكمال الطلب. أعد المحاولة بعد لحظات.';
+    if (/fetch|network/i.test(text)) {
+      return { text: 'تعذّر الوصول إلى الخدمة؛ تحقّق من اتصالك وأعد المحاولة.', quota: false };
+    }
+    return { text: 'تعذّر إكمال الطلب. أعد المحاولة بعد لحظات.', quota: false };
   }
 
   async function send(text) {
@@ -260,12 +264,20 @@
         }
         announce('أُوقف الطلب.');
       } else {
-        node.el.remove();
-        if (state.messages.length && state.messages[state.messages.length - 1].role === 'user') {
-          state.messages.pop();
+        const failureInfo = errorMessage(error && error.message);
+        if (answer) {
+          // نُبقي ما وصل من الرد بدل إخفائه كله.
+          updateMessage(node, answer, false);
+          state.messages.push({ role: 'assistant', content: answer });
+          showAlert('انقطع الرد: ' + failureInfo.text, failureInfo.quota);
+        } else {
+          node.el.remove();
+          if (state.messages.length && state.messages[state.messages.length - 1].role === 'user') {
+            state.messages.pop();
+          }
+          showAlert(failureInfo.text, failureInfo.quota);
+          if (!log.children.length) showEmpty();
         }
-        showAlert(errorMessage(error && error.message));
-        if (!log.children.length) showEmpty();
       }
     } finally {
       state.controller = null;
