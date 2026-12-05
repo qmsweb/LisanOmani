@@ -1,4 +1,4 @@
-/* المساعد — محادثة مع وسيط Supabase (بثّ SSE) */
+/* المساعد — محادثة مع وسيط Supabase (بثّ SSE) على نمط واجهة ابن فارس */
 (function () {
   'use strict';
 
@@ -7,45 +7,83 @@
   const API_KEY = CONFIG.apiKey || '';
   const MAX_HISTORY = CONFIG.maxHistory || 10;
 
-  const { escapeHtml } = window.Lisan;
-
-  const log = document.getElementById('chat-log');
-  const form = document.getElementById('chat-form');
-  const input = document.getElementById('chat-input');
-  const sendBtn = document.getElementById('chat-send');
-  const stopBtn = document.getElementById('chat-stop');
-  const statusEl = document.getElementById('chat-status');
-  const suggestions = document.getElementById('chat-suggestions');
+  const main = document.getElementById('mk-main');
+  const log = document.getElementById('mk-messages');
+  const empty = document.getElementById('mk-empty');
+  const form = document.getElementById('mk-form');
+  const input = document.getElementById('mk-input');
+  const sendBtn = document.getElementById('mk-send');
+  const stopBtn = document.getElementById('mk-stop');
+  const alertBox = document.getElementById('mk-alert');
+  const alertText = document.getElementById('mk-alert-text');
+  const suggestions = document.getElementById('mk-suggestions');
+  const newBtn = document.getElementById('mk-new');
+  const live = document.getElementById('mk-live');
+  const quotaNote = document.getElementById('mk-disclaimer-sub');
 
   if (!log || !form || !input) return;
 
   const state = { messages: [], streaming: false, controller: null };
+  const DEFAULT_NOTE = quotaNote ? quotaNote.textContent : '';
 
-  function setStatus(text) {
-    if (statusEl) statusEl.textContent = text;
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function render(text) {
     const safe = escapeHtml(text)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\n{2,}/g, '</p><p>')
       .replace(/\n/g, '<br>');
-    return '<p>' + safe + '</p>';
+    return '<div class="mk-md"><p>' + safe + '</p></div>';
   }
 
-  function addBubble(role, text) {
-    const bubble = document.createElement('div');
-    bubble.className = 'msg ' + role;
-    bubble.innerHTML = text
-      ? render(text)
-      : '<span class="typing"><i></i><i></i><i></i></span>';
-    log.appendChild(bubble);
-    log.scrollTop = log.scrollHeight;
-    return bubble;
+  function atBottom() {
+    main.scrollTop = main.scrollHeight;
   }
 
-  function updateBubble(bubble, text) {
-    bubble.innerHTML = render(text);
-    log.scrollTop = log.scrollHeight;
+  function hideEmpty() {
+    if (empty && !empty.hidden) empty.hidden = true;
+  }
+
+  function showEmpty() {
+    if (empty) empty.hidden = false;
+  }
+
+  function createMessage(role, text) {
+    const article = document.createElement('article');
+    article.className = 'mk-msg mk-msg-' + role;
+
+    const body = document.createElement('div');
+    body.className = 'mk-msg-body';
+
+    if (role === 'assistant') {
+      const label = document.createElement('div');
+      label.className = 'mk-answer-label';
+      label.textContent = 'الإجابة';
+      body.appendChild(label);
+    }
+
+    const content = document.createElement('div');
+    content.className = 'mk-content';
+    content.innerHTML = text ? render(text) : '<span class="mk-typing"><i></i><i></i><i></i></span>';
+
+    body.appendChild(content);
+    article.appendChild(body);
+    log.appendChild(article);
+    atBottom();
+    return { el: article, content: content };
+  }
+
+  function updateMessage(node, text, streaming) {
+    node.content.innerHTML = render(text) +
+      (streaming ? '<span class="mk-caret" aria-hidden="true"></span>' : '');
+    atBottom();
   }
 
   function setBusy(busy) {
@@ -53,7 +91,27 @@
     input.disabled = busy;
     if (sendBtn) sendBtn.disabled = busy;
     if (stopBtn) stopBtn.hidden = !busy;
-    if (!busy) input.focus();
+    if (!busy) autosize();
+  }
+
+  function autosize() {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 168) + 'px';
+  }
+
+  function showAlert(message, quota) {
+    if (!alertBox) return;
+    alertText.textContent = message;
+    alertBox.classList.toggle('is-quota', !!quota);
+    alertBox.hidden = false;
+  }
+
+  function hideAlert() {
+    if (alertBox) alertBox.hidden = true;
+  }
+
+  function announce(text) {
+    if (live) live.textContent = text;
   }
 
   function buildHistory() {
@@ -82,24 +140,45 @@
     return rest;
   }
 
+  function errorMessage(raw) {
+    const text = String(raw || '');
+    if (text.indexOf('quota') !== -1) {
+      return 'انتهت حصة اليوم من الأسئلة (30 سؤالًا). تُفتح الحصة من جديد غدًا.';
+    }
+    if (text.indexOf('origin') !== -1) {
+      return 'هذا النطاق غير مسموح له باستخدام المساعد.';
+    }
+    if (text.indexOf('rate') !== -1 || text.indexOf('busy') !== -1) {
+      return 'الخدمة مزدحمة الآن؛ أعد المحاولة بعد لحظات.';
+    }
+    if (text.indexOf('fetch') !== -1 || text.indexOf('network') !== -1) {
+      return 'تعذّر الوصول إلى الخدمة؛ تحقّق من اتصالك وأعد المحاولة.';
+    }
+    return 'تعذّر إكمال الطلب. أعد المحاولة بعد لحظات.';
+  }
+
   async function send(text) {
     const question = String(text || '').trim();
     if (!question || state.streaming) return;
 
+    hideAlert();
     if (!ENDPOINT || !API_KEY) {
-      addBubble('bot', 'لم تُضبط خدمة المساعد بعد.');
+      showAlert('لم تُضبط خدمة المساعد بعد.');
       return;
     }
 
-    addBubble('user', question);
+    hideEmpty();
+    createMessage('user', question);
     state.messages.push({ role: 'user', content: question });
-    input.value = '';
-    setBusy(true);
-    setStatus('جارٍ البحث في المعجم…');
 
-    const bubble = addBubble('bot', '');
+    input.value = '';
+    autosize();
+    atBottom();
+    setBusy(true);
+    announce('جارٍ البحث في المعجم…');
+
+    const node = createMessage('assistant', '');
     let answer = '';
-    let started = false;
     let failure = '';
 
     const controller = new AbortController();
@@ -117,72 +196,82 @@
       });
 
       if (!response.ok) {
-        let detail = '';
+        let code = '';
         try {
           const data = await response.json();
-          detail = data && data.error ? String(data.error) : '';
+          code = data && (data.error || data.code) ? String(data.error || data.code) : '';
         } catch (error) {
           /* ليس JSON */
         }
-        throw new Error(detail || 'تعذّر إرسال الطلب (' + response.status + ')');
+        throw new Error(code || ('HTTP ' + response.status));
       }
 
-      if (!response.body) throw new Error('تعذّر قراءة الرد.');
+      if (!response.body) throw new Error('stream');
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = '';
 
-      while (true) {
+      for (;;) {
         const chunk = await reader.read();
         if (chunk.done) break;
         buffer += decoder.decode(chunk.value, { stream: true });
-
         buffer = parseEvents(buffer, function (event, payload) {
           if (event === 'answer' && payload.delta) {
-            if (!started) {
-              started = true;
-              setStatus('يكتب…');
-            }
             answer += payload.delta;
-            updateBubble(bubble, answer);
+            updateMessage(node, answer, true);
+          } else if (event === 'quota' && payload.quota) {
+            const left = payload.quota.remaining;
+            if (quotaNote && typeof left === 'number') {
+              quotaNote.textContent = 'بقي اليوم ' + left + ' سؤالًا من الحصة.';
+            }
           } else if (event === 'error') {
-            failure = payload.message || 'تعذّر توليد الرد.';
-          } else if (event === 'done') {
-            setStatus('يجيب من معجم محكي عُمان، ويذكر مصدر كل مفردة.');
+            failure = (payload && (payload.error || payload.message)) || 'error';
           }
         });
       }
 
       if (failure) throw new Error(failure);
+      if (!answer) throw new Error('empty');
 
-      if (!answer.trim()) {
-        updateBubble(bubble, 'لم يصل رد. حاول مرة أخرى.');
-      } else {
-        state.messages.push({ role: 'assistant', content: answer });
-      }
+      updateMessage(node, answer, false);
+      state.messages.push({ role: 'assistant', content: answer });
+      announce('انتهت الإجابة.');
     } catch (error) {
-      if (error.name === 'AbortError') {
-        if (answer.trim()) {
+      if (error && error.name === 'AbortError') {
+        if (answer) {
+          updateMessage(node, answer, false);
           state.messages.push({ role: 'assistant', content: answer });
-          setStatus('أوقفت الرد.');
         } else {
-          bubble.remove();
-          setStatus('أوقفت الطلب.');
+          node.el.remove();
         }
+        announce('أُوقف الطلب.');
       } else {
-        updateBubble(bubble, (error && error.message) || 'تعذّر إكمال الطلب.');
-        setStatus('تعذّر الاتصال بالمساعد. حاول مرة أخرى.');
+        node.el.remove();
+        if (state.messages.length && state.messages[state.messages.length - 1].role === 'user') {
+          state.messages.pop();
+        }
+        showAlert(errorMessage(error && error.message));
+        if (!log.children.length) showEmpty();
       }
     } finally {
-      setBusy(false);
       state.controller = null;
+      setBusy(false);
+      input.focus();
     }
   }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     send(input.value);
+  });
+
+  input.addEventListener('input', autosize);
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      send(input.value);
+    }
   });
 
   if (stopBtn) {
@@ -193,10 +282,28 @@
 
   if (suggestions) {
     suggestions.addEventListener('click', function (event) {
-      const btn = event.target.closest('button');
-      if (btn) send(btn.textContent.trim());
+      const btn = event.target.closest('[data-ask]');
+      if (!btn) return;
+      input.value = btn.getAttribute('data-ask') || '';
+      autosize();
+      send(input.value);
     });
   }
 
-  addBubble('bot', 'مرحبًا. اسألني عن مفردة عمانية: معناها، وأصلها اللغوي، والمنطقة التي وُثّقت فيها. أجيب من معجم محكي عُمان وأذكر المصدر.');
+  if (newBtn) {
+    newBtn.addEventListener('click', function () {
+      if (state.controller) state.controller.abort();
+      state.messages = [];
+      log.innerHTML = '';
+      hideAlert();
+      if (quotaNote) quotaNote.textContent = DEFAULT_NOTE;
+      showEmpty();
+      input.value = '';
+      autosize();
+      input.focus();
+    });
+  }
+
+  autosize();
+  announce('المساعد جاهز.');
 })();

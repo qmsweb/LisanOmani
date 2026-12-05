@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/assistant.css' | relative_url }}">
+</head>
+<body class="mk-page">
+<a class="mk-skip" href="#mk-main">تخطَّ إلى المحادثة</a>
+
+<div class="mk-stage">
+  <div class="mk-app" id="mk-app">
+    <header class="mk-topbar">
+      <div class="mk-brand">
+        <span class="mk-brand-mark" aria-hidden="true">
+          <img src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="30" height="30">
+        </span>
+        <span class="mk-brand-text">
+          <span class="mk-brand-name">محكي عُمان</span>
+        </span>
+      </div>
+
+      <div class="mk-topbar-actions">
+        <button class="mk-circle mk-circle--accent" id="mk-new" type="button" aria-label="محادثة جديدة" title="محادثة جديدة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <a class="mk-circle" href="{{ '/' | relative_url }}" aria-label="إغلاق والعودة إلى الموقع" title="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="mk-main" id="mk-main" tabindex="-1">
+      <div class="mk-thread">
+        <section class="mk-empty" id="mk-empty" aria-labelledby="mk-empty-title">
+          <span class="mk-empty-mark" aria-hidden="true">
+            <img src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="34" height="34">
+          </span>
+          <h1 class="mk-empty-title" id="mk-empty-title">ابدأ بالسؤال</h1>
+          <div class="mk-suggestions" id="mk-suggestions">
+            <button class="mk-suggestion" type="button" data-ask="ما معنى باوره؟">معنى مفردة</button>
+            <button class="mk-suggestion" type="button" data-ask="من أي لغة جاءت كلمة خرده؟">أصل المفردة</button>
+            <button class="mk-suggestion" type="button" data-ask="أي المناطق وُثّقت فيها مفردة نوط؟">منطقة المفردة</button>
+            <button class="mk-suggestion" type="button" data-ask="كم مفردة فارسية في المعجم وما أمثلتها؟">إحصاء الأصول</button>
+          </div>
+          <p class="mk-empty-hint">
+            اسأل عن معنى المفردة اللهجية أو أصلها اللغوي أو منطقتها؛ يجيب من معجم محكي عُمان ويذكر مصدر كل مفردة.
+          </p>
+        </section>
+
+        <div class="mk-messages" id="mk-messages"></div>
+        <div class="mk-sr-only" id="mk-live" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </main>
+
+    <div class="mk-composer-shell">
+      <div class="mk-composer-width">
+        <div class="mk-alert" id="mk-alert" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
+          <span id="mk-alert-text"></span>
+        </div>
+
+        <form class="mk-composer" id="mk-form" autocomplete="off">
+          <label class="mk-sr-only" for="mk-input">سؤالك إلى محكي عُمان</label>
+          <textarea class="mk-input" id="mk-input" name="message" rows="1" maxlength="1500" placeholder="اسأل"></textarea>
+
+          <div class="mk-composer-actions">
+            <button class="mk-stop" id="mk-stop" type="button" hidden>
+              <span class="mk-stop-square" aria-hidden="true"></span>
+              <span class="mk-sr-only">إيقاف</span>
+            </button>
+            <button class="mk-send" id="mk-send" type="submit" aria-label="إرسال السؤال" title="إرسال">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+            </button>
+          </div>
+        </form>
+
+        <p class="mk-disclaimer">
+          <strong>محكي عُمان</strong> قد يخطئ؛ تحقّق من المصادر.
+          <span class="mk-disclaimer-sub" id="mk-disclaimer-sub">تُحفظ المحادثة في هذا التبويب فقط حتى إغلاقه.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:24px;text-align:center">تحتاج إلى تفعيل JavaScript لاستخدام المساعد.</p></noscript>
+
+<script src="{{ '/assets/js/assistant-config.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/assistant.js' | relative_url }}"></script>
+</body>
+</html>
