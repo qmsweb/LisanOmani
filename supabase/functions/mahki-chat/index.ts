@@ -33,7 +33,7 @@ const DEFAULT_PUBLISHABLE_KEY = "sb_publishable_oXDBwGE8QOVhj1sNsjK_rQ_hBva9IPm"
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_CHARS = 1_500;
 const MAX_TOTAL_CHARS = 12_000;
-const MAX_OUTPUT_TOKENS = 900;
+const MAX_OUTPUT_TOKENS = 1400;
 const UPSTREAM_TIMEOUT_MS = 60_000;
 const DATA_CACHE_TTL_MS = 10 * 60 * 1000;
 const DATA_FETCH_TIMEOUT_MS = 5_000;
@@ -350,6 +350,9 @@ async function streamDeepSeek(
         stream_options: { include_usage: true },
         max_tokens: MAX_OUTPUT_TOKENS,
         temperature: 0.3,
+        // إيقاف التفكير: deepseek-flash يبثّ reasoning_content أولًا ويستهلك ميزانية
+        // الإخراج كلها على أسئلة الاسترجاع القصيرة، فيصل الرد فارغًا.
+        thinking: { type: "disabled" },
         messages: [
           { role: "system", content: system },
           ...messages.map((m) => ({ role: m.role, content: m.content })),
@@ -367,6 +370,7 @@ async function streamDeepSeek(
     let buffer = "";
     let promptTokens = 0;
     let completionTokens = 0;
+    let reasoningChars = 0;
 
     while (true) {
       const { done, value } = await reader.read();
@@ -384,9 +388,11 @@ async function streamDeepSeek(
 
           try {
             const chunk = JSON.parse(raw) as {
-              choices?: Array<{ delta?: { content?: string } }>;
+              choices?: Array<{ delta?: { content?: string; reasoning_content?: string } }>;
               usage?: { prompt_tokens?: number; completion_tokens?: number };
             };
+            const reasoning = chunk.choices?.[0]?.delta?.reasoning_content;
+            if (reasoning) reasoningChars += reasoning.length;
             const delta = chunk.choices?.[0]?.delta?.content;
             if (delta) onDelta(delta);
             if (chunk.usage) {
@@ -398,6 +404,11 @@ async function streamDeepSeek(
           }
         }
       }
+    }
+
+    if (reasoningChars > 0 && completionTokens > 0) {
+      // سقط الرد في التفكير وحده: نُبلّغ بسبب واضح بدل «رد فارغ».
+      console.warn(`mahki-chat: reasoning only (${reasoningChars} chars)`);
     }
 
     return { promptTokens, completionTokens };
