@@ -43,7 +43,9 @@ const SITE_URL = (Deno.env.get("MAHKI_SITE_URL")?.trim() ||
 
 const DEEPSEEK_API_URL = Deno.env.get("DEEPSEEK_API_URL")?.trim() ||
   "https://api.deepseek.com/chat/completions";
-const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY")?.trim() ?? "";
+// مفتاح مستقلّ لهذا المشروع كي لا تتشارك فاتورة روافد؛ يُرتدّ إلى الاسم العام إن لم يوجد.
+const DEEPSEEK_API_KEY = (Deno.env.get("MAHKI_DEEPSEEK_API_KEY")?.trim() ||
+  Deno.env.get("DEEPSEEK_API_KEY")?.trim()) ?? "";
 const DEEPSEEK_MODEL = Deno.env.get("DEEPSEEK_MODEL")?.trim() || "deepseek-flash";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")?.trim() ?? "";
