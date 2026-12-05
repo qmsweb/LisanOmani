@@ -11,6 +11,11 @@
   --mk-graphite: #72706b;
   --mk-ash: #92918b;
   --mk-ink: #27251e;
+  /* الأحمر هو لون المساعد */
+  --mk-red: #a33a2b;
+  --mk-red-ink: #7d2b20;
+  --mk-red-soft: #fbeeeb;
+  --mk-red-tint: #f9f0ed;
 
   /* مساحة أسفل الصفحة تكفي الشريط الثابت */
   padding: 0 0 156px;
@@ -35,9 +40,9 @@
 }
 .mk-reset:hover,
 .mk-reset:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+  border-color: #a33a2b;
+  color: #7d2b20;
+  background: #fbeeeb;
   outline: none;
 }
 
@@ -101,9 +106,9 @@
 }
 .mk-suggestion:hover,
 .mk-suggestion:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  background: var(--accent-soft);
+  border-color: var(--mk-red);
+  color: var(--mk-red-ink);
+  background: var(--mk-red-soft);
   outline: none;
 }
 
@@ -164,11 +169,11 @@
   grid-auto-columns: minmax(0, 1fr);
 }
 
-.mk-thead { background: #f4f6f1; }
+.mk-thead { background: var(--mk-red-tint); }
 
 .mk-th {
   padding: 8px 10px;
-  color: var(--accent-ink);
+  color: var(--mk-red-ink);
   font-size: .8rem;
   font-weight: 600;
   line-height: 1.6;
@@ -184,7 +189,7 @@
   overflow-wrap: anywhere;
 }
 
-.mk-tr:nth-child(even) .mk-td { background: #fbfbf9; }
+.mk-tr:nth-child(even) .mk-td { background: #fdf7f5; }
 
 /* على الشاشات الضيقة يصير كل صف بطاقةً بأسماء أعمدة */
 @media (max-width: 620px) {
@@ -234,7 +239,7 @@
   display: inline-block;
   width: 7px; height: 16px;
   margin-inline-start: 2px;
-  background: var(--accent);
+  background: var(--mk-red);
   border-radius: 2px;
   vertical-align: -3px;
   animation: mk-blink 1s steps(2, start) infinite;
@@ -300,8 +305,8 @@
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .mk-composer:focus-within {
-  border-color: #c3ccbd;
-  box-shadow: 0 0 0 3px rgba(68, 96, 63, .08);
+  border-color: #e0c3b9;
+  box-shadow: 0 0 0 3px rgba(163, 58, 43, .10);
 }
 
 .mk-input {
@@ -332,12 +337,12 @@
   display: grid; place-items: center;
   width: 42px; height: 42px; padding: 0;
   border: 0; border-radius: 50%;
-  background: var(--accent);
+  background: var(--mk-red);
   color: #fff;
   cursor: pointer;
   transition: background-color .18s ease, opacity .18s ease, transform .18s ease;
 }
-.mk-send:hover, .mk-send:focus-visible { background: var(--accent-ink, #33482f); outline: none; }
+.mk-send:hover, .mk-send:focus-visible { background: var(--mk-red-ink); outline: none; }
 .mk-send:active { transform: scale(.94); }
 .mk-send:disabled { opacity: .4; cursor: not-allowed; }
 .mk-send svg { width: 20px; height: 20px; }
