@@ -155,6 +155,12 @@
 
 .mk-md p { margin: 0 0 12px; }
 
+.mk-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
 /* جدول الإجابة (شبكة div: جدول على الشاشات الواسعة، بطاقات على الضيقة) */
 .mk-table-wrap {
   margin: 2px 0 10px;

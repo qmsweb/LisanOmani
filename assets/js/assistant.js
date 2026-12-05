@@ -319,6 +319,7 @@
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = '';
+      let cutShort = false;
 
       for (;;) {
         const chunk = await reader.read();
@@ -336,8 +337,9 @@
           } else if (event === 'done') {
             const left = payload && payload.quota && payload.quota.remaining;
             if (quotaNote && typeof left === 'number') {
-              quotaNote.textContent = 'بقي اليوم ' + left + ' سؤالًا من الحصة.';
+              quotaNote.textContent = left <= 5 ? 'بقي اليوم ' + left + ' سؤالًا من الحصة.' : '';
             }
+            if (payload && payload.truncated) cutShort = true;
           } else if (event === 'error') {
             failure = (payload && (payload.error || payload.message)) || 'error';
           }
@@ -348,6 +350,12 @@
       if (!answer) throw new Error('empty');
 
       updateMessage(node, answer, false);
+      if (cutShort) {
+        const note = document.createElement('p');
+        note.className = 'mk-note';
+        note.textContent = 'اقتُصر الرد على الحد الأقصى.';
+        node.querySelector('.mk-msg-body').appendChild(note);
+      }
       state.messages.push({ role: 'assistant', content: answer });
       saveThread();
       announce('انتهت الإجابة.');
