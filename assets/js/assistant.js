@@ -225,6 +225,11 @@
             if (quotaNote && typeof left === 'number') {
               quotaNote.textContent = 'بقي اليوم ' + left + ' سؤالًا من الحصة.';
             }
+          } else if (event === 'done') {
+            const left = payload && payload.quota && payload.quota.remaining;
+            if (quotaNote && typeof left === 'number') {
+              quotaNote.textContent = 'بقي اليوم ' + left + ' سؤالًا من الحصة.';
+            }
           } else if (event === 'error') {
             failure = (payload && (payload.error || payload.message)) || 'error';
           }

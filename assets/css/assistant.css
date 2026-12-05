@@ -332,8 +332,8 @@ body.mk-page {
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .mk-composer:focus-within {
-  border-color: #9db094;
-  box-shadow: 0 0 0 3px rgba(68, 96, 63, .14);
+  border-color: #c3ccbd;
+  box-shadow: 0 0 0 3px rgba(68, 96, 63, .08);
 }
 
 .mk-input {
