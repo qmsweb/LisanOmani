@@ -66,7 +66,8 @@
 /* ---------- الحالة الفارغة ---------- */
 
 .mk-empty {
-  min-height: clamp(150px, 20vh, 240px);
+  /* يملأ الفراغ بين الترويسة وشريط الكتابة الثابت */
+  min-height: clamp(220px, calc(100dvh - 420px), 520px);
   padding: 8px 0 26px;
   display: flex;
   flex-direction: column;
