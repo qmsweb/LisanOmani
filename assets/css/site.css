@@ -11,9 +11,9 @@
   --line: #e6e4dc;
   --line-soft: #efede6;
 
-  --accent: #44603f;
-  --accent-ink: #33482f;
-  --accent-soft: #ebf1e8;
+  --accent: #a33a2b;
+  --accent-ink: #7d2b20;
+  --accent-soft: #fbeeeb;
 
   --danger: #a33a2b;
   --danger-soft: #fbeeeb;
@@ -645,7 +645,7 @@ input::placeholder, textarea::placeholder { color: #a5a89f; }
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(68, 96, 63, .12);
+  box-shadow: 0 0 0 3px rgba(163, 58, 43, .12);
 }
 select { cursor: pointer; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
 textarea { min-height: 140px; resize: vertical; }

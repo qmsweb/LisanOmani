@@ -61,8 +61,8 @@
       const documented = item && item.coverage === 'documented';
       markers[key].setStyle({
         radius: isActive ? 11 : 8,
-        fillColor: isActive ? '#33482f' : (documented ? '#44603f' : '#b3b8ad'),
-        color: isActive ? '#33482f' : '#ffffff',
+        fillColor: isActive ? '#7d2b20' : (documented ? '#a33a2b' : '#b3b8ad'),
+        color: isActive ? '#7d2b20' : '#ffffff',
         weight: isActive ? 3 : 2
       });
     });
@@ -133,7 +133,7 @@
         radius: 8,
         color: '#ffffff',
         weight: 2,
-        fillColor: region.coverage === 'documented' ? '#44603f' : '#b3b8ad',
+        fillColor: region.coverage === 'documented' ? '#a33a2b' : '#b3b8ad',
         fillOpacity: .92
       }).addTo(map);
 
