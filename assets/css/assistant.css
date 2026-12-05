@@ -12,7 +12,12 @@
   --mk-ash: #92918b;
   --mk-ink: #27251e;
 
-  padding: 0 0 clamp(28px, 5vw, 56px);
+  /* مساحة أسفل الصفحة تكفي الشريط الثابت */
+  padding: 0 0 156px;
+}
+
+@media (max-width: 899.98px) {
+  .mk-chat { padding-bottom: 132px; }
 }
 
 /* رأس الصفحة: زر محادثة جديدة أسفل الوصف */
@@ -51,12 +56,7 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  /* مساحة تكفي شريط الكتابة الثابت كي لا يغطّي آخر سطر */
-  padding-bottom: 132px;
-}
-
-@media (max-width: 899.98px) {
-  .mk-thread { padding-bottom: 148px; }
+  padding-bottom: 8px;
 }
 
 .mk-messages { display: flex; flex-direction: column; }
@@ -64,7 +64,7 @@
 /* ---------- الحالة الفارغة ---------- */
 
 .mk-empty {
-  min-height: clamp(200px, 26vh, 300px);
+  min-height: clamp(150px, 20vh, 240px);
   padding: 8px 0 26px;
   display: flex;
   flex-direction: column;
@@ -181,22 +181,20 @@
 
 /* ---------- شريط الكتابة ---------- */
 
+/* شريط ثابت أسفل الشاشة، فوق شريط التنقل في الجوال */
 .mk-composer-shell {
-  position: sticky;
+  position: fixed;
+  inset-inline: 0;
   bottom: 0;
-  z-index: 5;
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 8px 0 max(12px, env(safe-area-inset-bottom));
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0) 0,
-    var(--card) 22px,
-    var(--card) 100%);
+  z-index: 40;
+  padding: 10px 16px max(10px, env(safe-area-inset-bottom));
+  background: rgba(247, 246, 242, .96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
 }
 
-.mk-composer-width { width: 100%; }
+.mk-composer-width { width: 100%; max-width: 720px; margin: 0 auto; }
 
 .mk-alert {
   display: flex;
@@ -295,9 +293,11 @@
 /* فوق شريط التنقل السفلي في الجوال */
 @media (max-width: 899.98px) {
   .mk-composer-shell {
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: 6px;
+    /* فوق الشريط السفلي للتنقل */
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    padding-block: 8px;
   }
+  .mk-disclaimer { display: none; }
 }
 
 .mk-sr-only {
