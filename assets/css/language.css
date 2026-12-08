@@ -5,58 +5,67 @@
    تُحمَّل بعد كل ملفات الأنماط حتى تسري على الموقع والمساعد معًا.
    ============================================================ */
 
-/* ---------- الخط: KO Lab (كولاب) ---------- */
+/* ---------- الخط: Norsal (نورسال) ---------- */
 
 @font-face {
-  font-family: 'KO Lab';
-  src: url('/assets/fonts/kolab/KO_Lab_Thin.otf') format('opentype');
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_Thin.otf') format('opentype');
   font-weight: 100;
-  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'KO Lab';
-  src: url('/assets/fonts/kolab/KO_Lab_ExtraLight.otf') format('opentype');
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_ExtraLight.otf') format('opentype');
   font-weight: 200;
-  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'KO Lab';
-  src: url('/assets/fonts/kolab/KO_Lab_Light.otf') format('opentype');
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_Light.otf') format('opentype');
   font-weight: 300;
-  font-style: normal;
   font-display: swap;
 }
 
+/* لا يوجد وزن Regular مستقل؛ Medium هو وزن المتن */
 @font-face {
-  font-family: 'KO Lab';
-  src: url('/assets/fonts/kolab/KO_Lab_Medium.otf') format('opentype');
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_Medium.otf') format('opentype');
   font-weight: 400 500;
-  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'KO Lab';
-  src: url('/assets/fonts/kolab/KO_Lab_SemiBold.otf') format('opentype');
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_SemiBold.otf') format('opentype');
   font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'KO Lab';
-  src: url('/assets/fonts/kolab/KO_Lab_Bold.otf') format('opentype');
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_Bold.otf') format('opentype');
   font-weight: 700;
-  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Norsal';
+  src: url('/assets/fonts/norsal/Norsal_Black.otf') format('opentype');
+  font-weight: 900;
   font-display: swap;
 }
 
 :root {
-  --font: 'KO Lab', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font: 'Norsal', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 
 :root {
@@ -229,6 +238,22 @@ select,
 .home .home-pick-title {
   font-size: clamp(1.35rem, 2.4vw, 1.6rem);
   line-height: 1.4;
+}
+
+/* محاذاة واحدة: البطاقة وعنوان الشريط بعرض الحاوية نفسه */
+.home .home-today-grid.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home .home-today.is-single .home-band-head,
+.home .home-band-head {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.home .home-pick-body {
+  font-size: 1rem;
+  line-height: 1.85;
 }
 
 /* اقتباس بلا شريط جانبي: لون ووزن فقط */
