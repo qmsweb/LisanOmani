@@ -5,6 +5,60 @@
    تُحمَّل بعد كل ملفات الأنماط حتى تسري على الموقع والمساعد معًا.
    ============================================================ */
 
+/* ---------- الخط: KO Lab (كولاب) ---------- */
+
+@font-face {
+  font-family: 'KO Lab';
+  src: url('/assets/fonts/kolab/KO_Lab_Thin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KO Lab';
+  src: url('/assets/fonts/kolab/KO_Lab_ExtraLight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KO Lab';
+  src: url('/assets/fonts/kolab/KO_Lab_Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KO Lab';
+  src: url('/assets/fonts/kolab/KO_Lab_Medium.otf') format('opentype');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KO Lab';
+  src: url('/assets/fonts/kolab/KO_Lab_SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KO Lab';
+  src: url('/assets/fonts/kolab/KO_Lab_Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font: 'KO Lab', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+
 :root {
   /* شكل: قريب من المربع، لا كبسولات */
   --radius: 9px;
@@ -159,9 +213,13 @@ select,
   padding-block: clamp(28px, 5vw, 52px) clamp(18px, 3vw, 30px);
 }
 
+/* عمود واحد متمركز في الرئيسة: العنوان والبحث والبطاقات على محور واحد */
+.home .container {
+  max-width: 820px;
+}
+
 .home-hero-inner {
-  max-width: 760px;
-  margin-inline: auto;
+  max-width: 100%;
 }
 
 .home .home-band-head h2 {
