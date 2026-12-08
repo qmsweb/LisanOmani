@@ -5,67 +5,19 @@
    تُحمَّل بعد كل ملفات الأنماط حتى تسري على الموقع والمساعد معًا.
    ============================================================ */
 
-/* ---------- الخط: Norsal (نورسال) ---------- */
+/* ---------- الخط: Readex Pro (مُستضاف محليًا، متغيّر) ---------- */
 
 @font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_Thin.otf') format('opentype');
-  font-weight: 100;
+  font-family: 'Readex Pro';
+  src: url('/assets/fonts/readex/ReadexPro-var.woff2') format('woff2-variations');
+  font-weight: 160 700;
+  font-style: normal;
   font-display: swap;
-}
-
-@font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_ExtraLight.otf') format('opentype');
-  font-weight: 200;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_Light.otf') format('opentype');
-  font-weight: 300;
-  font-display: swap;
-}
-
-/* لا يوجد وزن Regular مستقل؛ Medium هو وزن المتن */
-@font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_Medium.otf') format('opentype');
-  font-weight: 400 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_SemiBold.otf') format('opentype');
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_Bold.otf') format('opentype');
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_ExtraBold.otf') format('opentype');
-  font-weight: 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Norsal';
-  src: url('/assets/fonts/norsal/Norsal_Black.otf') format('opentype');
-  font-weight: 900;
-  font-display: swap;
+  font-named-instance: 'Regular';
 }
 
 :root {
-  --font: 'Norsal', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font: 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 
 :root {

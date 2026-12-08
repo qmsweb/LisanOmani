@@ -156,4 +156,15 @@
   } else {
     initMenu();
   }
+
+  // حفظ ملفات الخط في المتصفح عبر Service Worker (مرة واحدة فقط)
+  const swAllowed = location.protocol === 'https:' ||
+    location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && swAllowed) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {
+        /* المتصفح لا يدعم أو رُفض: يبقى التخزين العادي */
+      });
+    });
+  }
 })();
