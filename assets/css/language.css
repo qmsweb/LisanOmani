@@ -339,22 +339,30 @@ select,
 
 .g3d > * { position: relative; z-index: 2; }
 
-.g3d-active::before,
-.g3d:hover::before,
-.g3d:focus-within::before {
-  opacity: 1;
+/* غلاف الرابط يبقى طبقة تغطي البطاقة كاملة، وإلا صار النقر على الفراغ بلا نتيجة */
+.g3d > .entry-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
-.g3d:hover,
-.g3d-active {
-  --lift: -3px;
-  border-color: rgba(255, 255, 255, .95);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 6px rgba(255, 255, 255, .35),
-    inset 1px 0 0 rgba(255, 255, 255, .6),
-    0 26px 54px -26px rgba(27, 29, 26, .42),
-    0 4px 10px -4px rgba(27, 29, 26, .14);
+/* اللمعة والتأثيرات للمؤشر الدقيق وحده: لا شيء عند النقر باللمس */
+@media (hover: hover) and (pointer: fine) {
+  .g3d:hover::before,
+  .g3d:focus-visible::before {
+    opacity: 1;
+  }
+
+  .g3d:hover {
+    --lift: -3px;
+    border-color: rgba(255, 255, 255, .95);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 6px rgba(255, 255, 255, .35),
+      inset 1px 0 0 rgba(255, 255, 255, .6),
+      0 26px 54px -26px rgba(27, 29, 26, .42),
+      0 4px 10px -4px rgba(27, 29, 26, .14);
+  }
 }
 
 /* فتحة الضوء على الأسطح العائمة */

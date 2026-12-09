@@ -1,4 +1,4 @@
-/* زجاج 3D: ميل خفيف مع المؤشر، ولمعة تتبعه، ولمسة «سائل» عند اللمس */
+/* زجاج 3D: ميل خفيف مع مؤشر الفأرة فقط. لا تأثير عند النقر أو اللمس. */
 (function () {
   'use strict';
 
@@ -17,6 +17,10 @@
   var lastX = 0;
   var lastY = 0;
 
+  function enabled() {
+    return finePointer.matches && !reduceMotion.matches;
+  }
+
   function mark() {
     var nodes = document.querySelectorAll(SELECTOR);
     for (var i = 0; i < nodes.length; i += 1) {
@@ -26,7 +30,7 @@
 
   function paint() {
     frame = 0;
-    if (!current) return;
+    if (!current || !enabled()) return;
     var rect = current.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     var x = (lastX - rect.left) / rect.width;
@@ -36,11 +40,8 @@
 
     current.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
     current.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
-
-    if (finePointer.matches && !reduceMotion.matches) {
-      current.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg');
-      current.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
-    }
+    current.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
+    current.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
   }
 
   function release(el) {
@@ -53,6 +54,7 @@
   }
 
   function onMove(event) {
+    if (!enabled() || event.pointerType === 'touch') return;
     var el = event.target && event.target.closest ? event.target.closest(SELECTOR) : null;
     if (!el) return;
     if (current && current !== el) release(current);
@@ -70,23 +72,8 @@
     current = null;
   }
 
-  function onTouch(event) {
-    var touch = event.touches && event.touches[0];
-    if (!touch) return;
-    var el = event.target && event.target.closest ? event.target.closest(SELECTOR) : null;
-    if (!el) return;
-    if (current && current !== el) release(current);
-    current = el;
-    el.classList.add('g3d-active');
-    lastX = touch.clientX;
-    lastY = touch.clientY;
-    if (!frame) frame = requestAnimationFrame(paint);
-  }
-
-  function onTouchEnd() {
-    if (!current) return;
-    var el = current;
-    window.setTimeout(function () { release(el); }, 420);
+  function reset() {
+    if (current) release(current);
     current = null;
   }
 
@@ -99,14 +86,7 @@
 
   document.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('pointerout', onOut, { passive: true });
-  document.addEventListener('touchstart', onTouch, { passive: true });
-  document.addEventListener('touchend', onTouchEnd, { passive: true });
-  document.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
-  if (reduceMotion.addEventListener) {
-    reduceMotion.addEventListener('change', function () {
-      if (current) release(current);
-      current = null;
-    });
-  }
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', reset);
+  if (finePointer.addEventListener) finePointer.addEventListener('change', reset);
 })();
