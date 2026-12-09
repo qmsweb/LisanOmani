@@ -226,6 +226,150 @@ select,
   border-radius: var(--radius-pill);
 }
 
+
+/* ============================================================
+   طبقة الزجاج — للعناصر العائمة فقط (شريط علوي، شريط سفلي،
+   شريط الكتابة، حقل البحث، القوائم المنبثقة). البطاقات تبقى ورقًا.
+   ============================================================ */
+
+:root {
+  --glass-fill: rgba(255, 255, 255, .58);
+  --glass-fill-strong: rgba(255, 255, 255, .74);
+  --glass-line: rgba(255, 255, 255, .62);
+  --glass-inner: rgba(255, 255, 255, .9);
+  --glass-blur: saturate(170%) blur(20px);
+}
+
+/* شريط علوي: زجاج دافئ يذوب في الخلفية */
+.site-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(250, 247, 243, .58));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom-color: rgba(230, 228, 220, .65);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* شريط سفلي */
+.bottom-nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .5));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-top-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* شريط الكتابة في المساعد */
+.mk-composer-shell {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(250, 247, 243, .74));
+  -webkit-backdrop-filter: saturate(170%) blur(24px);
+  backdrop-filter: saturate(170%) blur(24px);
+  border-top-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+.mk-composer {
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: saturate(150%) blur(10px);
+  backdrop-filter: saturate(150%) blur(10px);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* حقل البحث في الرئيسة: كبسولة زجاجية تحيط بالزر */
+.home-search-row {
+  padding: 6px;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .42));
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+.home-search-row input,
+.home-search-row input:focus {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* قائمة الاقتراحات المنبثقة */
+.home-suggest {
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* لوحة القائمة على الهاتف */
+.site-menu {
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: saturate(160%) blur(22px);
+  backdrop-filter: saturate(160%) blur(22px);
+}
+
+/* ضوء خلفي ثابت: يمنح الزجاج لونًا يكسر ضوءه في كل صفحة */
+html { background: var(--bg); }
+body { background: transparent; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 42% at 84% -6%, rgba(163, 58, 43, .075), transparent 72%),
+    radial-gradient(46% 38% at 8% 12%, rgba(246, 222, 200, .6), transparent 76%),
+    radial-gradient(70% 46% at 50% 108%, rgba(163, 58, 43, .05), transparent 72%);
+}
+
+/* ضوء خلفي يمنح الزجاج شيئًا يكسر ضوءه */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18% auto;
+  height: clamp(320px, 48vh, 520px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 62% at 76% 26%, rgba(163, 58, 43, .13), transparent 72%),
+    radial-gradient(38% 58% at 22% 12%, rgba(246, 219, 200, .7), transparent 74%);
+  filter: blur(6px);
+}
+
+/* احتياط: بلا تمويه تصبح الأسطح معتمة بدل شفافة */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: rgba(247, 246, 242, .97); }
+  .bottom-nav { background: rgba(255, 255, 255, .97); }
+  .mk-composer-shell { background: rgba(247, 246, 242, .97); }
+  .mk-composer { background: #fff; }
+  .home-search-row { background: #fff; }
+  .home-suggest { background: #fff; }
+  .site-menu { background: #fff; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .bottom-nav,
+  .mk-composer-shell,
+  .mk-composer,
+  .home-search-row,
+  .home-suggest,
+  .site-menu {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* ---------- أسطح المتصفح من لوحة الألوان ---------- */
 
 html { caret-color: var(--accent); }
