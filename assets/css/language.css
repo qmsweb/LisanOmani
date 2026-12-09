@@ -240,16 +240,29 @@ select,
   --glass-blur: saturate(170%) blur(20px);
 }
 
-/* البطاقات: زجاج أهدأ وأخفّ تمويهًا من الأشرطة (كثرة البطاقات تعني كلفة رندر) */
+/* ---------- الدرجة الثانية: البطاقات والألواح ---------- */
+
 .card,
 .result-card,
 .word-card,
 .home-pick,
-.proverb-card,
-.region-card,
-.panel,
+.home-index,
+.proverb,
+.entry,
+.value-card,
+.tool-card,
+.detail-card,
 .contact-card,
-.skeleton-card {
+.panel,
+.search-item,
+.empty-state,
+.error-state,
+.skeleton-card,
+.chat-suggestions button,
+.mk-alert,
+.mk-table-wrap,
+.word-nav-link,
+.word-nav-all {
   background:
     linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 46%),
     linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .34));
@@ -259,6 +272,61 @@ select,
   box-shadow:
     inset 0 1px 0 var(--glass-inner),
     inset 1px 0 0 rgba(255, 255, 255, .45);
+}
+
+/* ---------- الدرجة الثالثة: عناصر التحكم ---------- */
+
+.btn-ghost,
+.btn-white,
+.chip,
+.badge,
+.badge-soft,
+.field-btn,
+.mk-suggestion,
+.word-share,
+.graph-toolbar,
+.graph-legend,
+.filters,
+.toolbar,
+.tool-shell {
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: saturate(150%) blur(10px);
+  backdrop-filter: saturate(150%) blur(10px);
+  border-color: var(--glass-line);
+}
+
+.btn-ghost:hover,
+.btn-white:hover,
+.chip:hover,
+.mk-suggestion:hover {
+  background: rgba(255, 255, 255, .78);
+}
+
+/* الحقول: زجاج أكثف لأن الكتابة تحتاج تباينًا كاملًا */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-color: var(--glass-line);
+}
+
+/* جدول البيانات يبقى معتمًا: الأرقام لا تُقرأ على ضباب */
+.table-wrap,
+.graph-wrap {
+  background: rgba(255, 255, 255, .92);
+}
+
+/* الفوتر زجاجي بحافة واحدة */
+.site-footer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .72));
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  backdrop-filter: saturate(150%) blur(14px);
+  border-top: 1px solid var(--glass-line);
 }
 
 /* شريط علوي: زجاج دافئ يذوب في الخلفية */
@@ -377,8 +445,12 @@ body::before {
   .home-search-row { background: #fff; }
   .home-suggest { background: #fff; }
   .site-menu { background: #fff; }
-  .card, .result-card, .word-card, .home-pick, .proverb-card,
-  .region-card, .panel, .contact-card, .skeleton-card { background: var(--card); }
+  .card, .result-card, .word-card, .home-pick, .panel, .contact-card,
+  .skeleton-card, .proverb, .entry, .value-card, .tool-card, .detail-card,
+  .search-item, .empty-state, .error-state, .chat-suggestions button,
+  .mk-alert, .mk-table-wrap, .word-nav-link, .word-nav-all,
+  .btn-ghost, .btn-white, .chip, .badge, .field-btn, .mk-suggestion,
+  .site-footer, .table-wrap, .graph-wrap, input, select, textarea { background: #fff; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
