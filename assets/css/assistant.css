@@ -445,6 +445,66 @@
 .mk-disclaimer strong { font-weight: 500; }
 .mk-disclaimer-sub { display: block; margin-top: 2px; opacity: .92; }
 
+.mk-privacy-line { display: block; margin-top: 3px; }
+
+.mk-privacy-link {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.mk-privacy-link:hover { color: var(--accent-ink); }
+
+/* سياسة الخصوصية: نافذة داخل الصفحة نفسها */
+.mk-privacy {
+  width: min(560px, calc(100vw - 28px));
+  max-height: 84vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 12px);
+  background: var(--card);
+  color: var(--ink);
+  overflow: auto;
+}
+
+.mk-privacy::backdrop { background: rgba(27, 29, 26, .45); }
+
+.mk-privacy-inner { position: relative; padding: 24px 26px 28px; }
+
+.mk-privacy-inner h2 { margin: 0 0 2px; font-size: 1.2rem; }
+
+.mk-privacy-updated { margin: 0 0 14px; font-size: 11.5px; color: var(--muted); }
+
+.mk-privacy-inner h3 { margin: 16px 0 4px; font-size: .92rem; font-weight: 600; }
+
+.mk-privacy-inner p { margin: 0; font-size: 13px; line-height: 1.85; color: var(--muted); }
+
+.mk-privacy-inner a { color: var(--accent); }
+
+.mk-privacy-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mk-privacy-close:hover { color: var(--ink); border-color: var(--muted); }
+
 /* فوق شريط التنقل السفلي في الجوال */
 @media (max-width: 899.98px) {
   .mk-composer-shell {

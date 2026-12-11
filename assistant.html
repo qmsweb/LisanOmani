@@ -61,11 +61,37 @@ scripts:
           </form>
 
           <p class="mk-disclaimer">
-            <strong>محكي عُمان</strong> قد يخطئ؛ تحقّق من المصادر.
+            المساعد في محكي عُمان قد تنتج عنه أخطاء.
             <span class="mk-disclaimer-sub" id="mk-disclaimer-sub"></span>
+            <span class="mk-privacy-line">باستعمالك للمساعد الذكي فإنك توافق على <button type="button" class="mk-privacy-link" id="mk-privacy-open">سياسة الخصوصية</button>.</span>
           </p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<dialog class="mk-privacy" id="mk-privacy" aria-labelledby="mk-privacy-title">
+  <div class="mk-privacy-inner">
+    <button type="button" class="mk-privacy-close" aria-label="إغلاق سياسة الخصوصية">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </button>
+    <h2 id="mk-privacy-title">سياسة الخصوصية</h2>
+    <p class="mk-privacy-updated">آخر تحديث: ديسمبر 2026</p>
+
+    <h3>ما نجمعه</h3>
+    <p>نصّ سؤالك وحده، وعدّاد استخدام يومي مجهول (تجزئة رقمية لعنوان الشبكة) لتطبيق حدّ الأسئلة. لا نطلب اسمك ولا بريدك ولا حسابًا.</p>
+
+    <h3>أين تُعالج بياناتك</h3>
+    <p>تُرسل أسئلتك إلى خدمة Supabase (استضافة الدالة) وإلى واجهة DeepSeek لتوليد الجواب. لا نبيع بياناتك ولا نشاركها لأغراض إعلانية.</p>
+
+    <h3>ما يبقى على جهازك</h3>
+    <p>محادثاتك تُحفظ في متصفحك وحده، ويمكنك محوها بزرّ «محادثة جديدة» أو بمسح بيانات المتصفح.</p>
+
+    <h3>مدة الحفظ</h3>
+    <p>يُحفظ عدّاد الاستخدام المجهول يومًا واحدًا لأجل الحصة اليومية، ثم لا يُستعمل إلا في إحصاء مجمّع.</p>
+
+    <h3>خياراتك</h3>
+    <p>يمكنك طلب حذف بيانات الاستخدام عبر صفحة <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>.</p>
+  </div>
+</dialog>
