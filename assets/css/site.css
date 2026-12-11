@@ -472,16 +472,39 @@ body.menu-open {
 .bottom-nav a[aria-current="page"] { color: var(--accent); }
 .bottom-nav a[aria-current="page"] .bottom-nav-icon { background: var(--accent-soft); }
 
-/* المساعد في المنتصف بزرّ أحمر دائم */
-.bottom-nav a.bottom-nav-assistant { color: var(--accent); font-weight: 600; }
+/* المساعد في المنتصف: زر دائري بارز فوق الشريط، لا زرًّا عالقًا داخله */
+.bottom-nav a.bottom-nav-assistant {
+  position: relative;
+  justify-content: flex-end;
+  padding-bottom: 7px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.bottom-nav a.bottom-nav-assistant .bottom-nav-label { margin-top: 0; }
 
 .bottom-nav a.bottom-nav-assistant .bottom-nav-icon,
 .bottom-nav a.bottom-nav-assistant[aria-current="page"] .bottom-nav-icon {
-  width: 40px;
-  height: 30px;
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   background: var(--accent);
   color: #fff;
+  border: 3px solid var(--bg);
+  box-shadow: 0 8px 20px -8px rgba(163, 58, 43, .6);
+  transition: transform .16s var(--ease-out), background .16s ease;
 }
+
+.bottom-nav a.bottom-nav-assistant .bottom-nav-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.bottom-nav a.bottom-nav-assistant:active .bottom-nav-icon { transform: translateX(-50%) scale(.94); }
 
 @media (max-width: 899.98px) {
   body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0)); }
