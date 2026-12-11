@@ -1,12 +1,12 @@
 updated: 2026-12
 regions:
 - id: sur
-  name: صور
+  name: جنوب الشرقية
   capital: صور
   lat: 22.567
   lng: 59.529
   coverage: documented
-  note: ''
+  note: المفردات الموثّقة من صور، مركز المحافظة.
   source: mukhaini
 - id: muscat
   name: مسقط

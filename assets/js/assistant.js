@@ -86,6 +86,19 @@
 
       if (!line.trim()) { i += 1; continue; }
 
+      // قائمة قصيرة: سطر يبدأ بشرطة أو نقطة.
+      if (/^\s*[-•]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*[-•]\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\s*[-•]\s+/, ''));
+          i += 1;
+        }
+        out.push('<ul>' + items.map(function (item) {
+          return '<li>' + inline(item) + '</li>';
+        }).join('') + '</ul>');
+        continue;
+      }
+
       // أي سطر آخر — حتى لو بدأ بأنبوب بلا سطر فاصل — يُعرض نصًّا.
       const buf = [];
       while (i < lines.length && (lines[i] || '').trim()) {
@@ -147,6 +160,22 @@
     node.content.innerHTML = render(text) +
       (streaming ? '<span class="mk-caret" aria-hidden="true"></span>' : '');
     atBottom();
+  }
+
+  // اقتراحات متابعة تحت الجواب، تأتي محسوبة من الخادم من بيانات المعجم.
+  function addFollowUps(node, list) {
+    if (!Array.isArray(list) || !list.length) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'mk-followups';
+    list.slice(0, 3).forEach(function (question) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mk-suggestion mk-followup';
+      btn.textContent = String(question);
+      btn.addEventListener('click', function () { send(question); });
+      wrap.appendChild(btn);
+    });
+    node.el.querySelector('.mk-msg-body').appendChild(wrap);
   }
 
   function setBusy(busy) {
@@ -288,6 +317,7 @@
     const node = createMessage('assistant', '');
     let answer = '';
     let failure = '';
+    let followUps = [];
 
     const controller = new AbortController();
     state.controller = controller;
@@ -340,6 +370,7 @@
               quotaNote.textContent = left <= 5 ? 'بقي اليوم ' + left + ' سؤالًا من الحصة.' : '';
             }
             if (payload && payload.truncated) cutShort = true;
+            if (payload && Array.isArray(payload.followups)) followUps = payload.followups;
           } else if (event === 'error') {
             failure = (payload && (payload.error || payload.message)) || 'error';
           }
@@ -350,6 +381,7 @@
       if (!answer) throw new Error('empty');
 
       updateMessage(node, answer, false);
+      addFollowUps(node, followUps);
       if (cutShort) {
         const note = document.createElement('p');
         note.className = 'mk-note';
