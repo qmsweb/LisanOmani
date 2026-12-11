@@ -273,6 +273,9 @@
 
   function errorMessage(raw) {
     const text = String(raw || '');
+    if (/daily_budget|budget/i.test(text)) {
+      return { text: 'بلغ المساعد سقفه اليومي. تتجدد الخدمة غدًا.', quota: true };
+    }
     const quota = /quota|حصت|سقف/i.test(text);
     if (quota) {
       return { text: 'انتهت حصة اليوم من الأسئلة. تتجدد غدًا.', quota: true };

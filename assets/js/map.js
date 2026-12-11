@@ -23,7 +23,7 @@
     const shown = words.slice(0, 12);
     const rest = words.length - shown.length;
     const more = rest > 0
-      ? `<a class="region-word region-word-all" href="dialect.html?region=${encodeURIComponent(region.capital || region.name)}">اعرض الكل في المعجم (${words.length})</a>`
+      ? `<a class="region-word region-word-all" href="dialect.html?region=${encodeURIComponent(region.capital || region.name)}">اعرض الكل في المعجم</a>`
       : '';
 
     return `

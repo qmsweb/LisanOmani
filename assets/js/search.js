@@ -1,4 +1,4 @@
-/* البحث المتقدم — استعلام + تصفية بالأصل والمنطقة والنوع، وتحديث فوري */
+/* البحث — في المفردات والأمثال والمحافظات وصفحات المنصة، بتصفية للمفردات */
 (function () {
   'use strict';
 
@@ -16,11 +16,24 @@
 
   if (!form || !input || !results) return;
 
+  const PAGES = [
+    { href: 'index.html', title: 'الرئيسة', desc: 'مفردة اليوم والبحث السريع', keys: 'رئيسة بداية' },
+    { href: 'dialect.html', title: 'المعجم', desc: 'المفردات العمانية بمعانيها وأصولها', keys: 'مفردات معجم كلمات كلمة' },
+    { href: 'map.html', title: 'الخريطة', desc: 'محافظات عُمان ومفردات كل محافظة', keys: 'محافظات مناطق خريطة' },
+    { href: 'proverbs.html', title: 'الأمثال', desc: 'الأمثال العمانية (قيد الإعداد)', keys: 'أمثال حكم مثل' },
+    { href: 'assistant.html', title: 'المساعد', desc: 'اسأل عن مفردة أو أصلها', keys: 'مساعد سؤال' },
+    { href: 'sources.html', title: 'المصادر', desc: 'مصادر مادة المعجم', keys: 'مصادر مراجع' },
+    { href: 'about.html', title: 'عن المشروع', desc: 'فكرة محكي عُمان وهدفه', keys: 'عن مشروع تعريف' },
+    { href: 'contact.html', title: 'اتصل بنا', desc: 'ملاحظة أو تصحيح', keys: 'تواصل اتصال بريد' }
+  ];
+
   let entries = [];
-  let note = '';
+  let regions = [];
+  let proverbs = [];
+  let proverbNote = '';
 
   function showSkeletons() {
-    results.innerHTML = Array.from({ length: 6 }, function () {
+    results.innerHTML = '<div class="entry-grid">' + Array.from({ length: 6 }, function () {
       return `
         <div class="skeleton-card" aria-hidden="true">
           <div class="skeleton skeleton-line skeleton-line-title"></div>
@@ -28,7 +41,7 @@
           <div class="skeleton skeleton-line skeleton-line-short"></div>
           <div class="skeleton skeleton-line skeleton-line-meta"></div>
         </div>`;
-    }).join('');
+    }).join('') + '</div>';
   }
 
   function score(entry, query) {
@@ -40,7 +53,7 @@
     return 3;
   }
 
-  function card(entry) {
+  function wordCard(entry) {
     const href = 'word/' + encodeURIComponent(entry.id) + '/';
     const originBadge = entry.origin
       ? `<span class="badge">${escapeHtml(entry.origin)}</span>`
@@ -66,6 +79,25 @@
       </article>`;
   }
 
+  function linkList(items) {
+    if (!items.length) return '';
+    return '<ul class="search-links">' + items.map(function (item) {
+      return `<li><a href="${item.href}">
+        <span class="search-link-title">${escapeHtml(item.title)}</span>
+        <span class="search-link-meta">${escapeHtml(item.desc)}</span>
+      </a></li>`;
+    }).join('') + '</ul>';
+  }
+
+  function group(title, total, body, hint) {
+    if (!total) return '';
+    const meta = hint ? `<span class="search-group-meta">${escapeHtml(hint)}</span>` : '';
+    return `<section class="search-group">
+      <h2 class="search-group-title">${escapeHtml(title)} <span class="badge badge-soft">${total}</span>${meta}</h2>
+      ${body}
+    </section>`;
+  }
+
   function currentParams() {
     return {
       q: input.value.trim(),
@@ -88,8 +120,11 @@
   function render() {
     const params = currentParams();
     const query = normalizeArabic(params.q);
+    const hasFilters = Boolean(params.origin || params.region || params.type);
+    const wordsActive = Boolean(query || hasFilters);
 
-    let filtered = entries.filter(function (entry) {
+    // المفردات: لا تُعرض كل الـ141 عند غياب الاستعلام، بل تُطلب كلمة.
+    const words = !wordsActive ? [] : entries.filter(function (entry) {
       if (params.origin && entry.originLang !== params.origin) return false;
       if (params.region && entry.region !== params.region) return false;
       if (params.type && entry.type !== params.type) return false;
@@ -98,34 +133,80 @@
     });
 
     if (query) {
-      filtered = filtered.slice().sort(function (a, b) {
+      words.sort(function (a, b) {
         const diff = score(a, query) - score(b, query);
         return diff !== 0 ? diff : a.word.localeCompare(b.word, 'ar');
       });
     }
 
-    count.textContent = filtered.length;
-    clearBtn.hidden = !(params.q || params.origin || params.region || params.type);
+    // المحافظات
+    const matchedRegions = regions.filter(function (region) {
+      if (!query) return true;
+      return normalizeArabic([region.name, region.capital, region.note].join(' ')).includes(query);
+    }).map(function (region) {
+      const status = region.coverage === 'documented' ? 'مفرداتها موثّقة' : 'بلا مفردات بعد';
+      return {
+        href: 'map.html',
+        title: region.name,
+        desc: 'المركز: ' + region.capital + ' — ' + status
+      };
+    });
 
-    if (!filtered.length) {
-      const message = params.q
-        ? `لا توجد مفردة تطابق «${escapeHtml(params.q)}». جرّب تهجئة أخرى أو أزل بعض التصفية.`
-        : 'لا توجد مفردات بهذه التصفية.';
-      results.innerHTML = '<div class="empty-state"><b>لا نتائج</b>' + message + '</div>';
-      results.classList.add('is-ready');
-      syncUrl(params);
-      return;
+    // الصفحات
+    const pages = PAGES.filter(function (page) {
+      if (!query) return true;
+      return normalizeArabic([page.title, page.desc, page.keys].join(' ')).includes(query);
+    });
+
+    // الأمثال
+    const matchedProverbs = proverbs.filter(function (item) {
+      if (!query) return true;
+      return normalizeArabic([item.text, item.meaning, item.theme].join(' ')).includes(query);
+    });
+
+    const total = words.length + matchedRegions.length + pages.length + matchedProverbs.length;
+    count.textContent = total;
+    clearBtn.hidden = !(params.q || hasFilters);
+
+    const blocks = [];
+    blocks.push(group('صفحات المنصة', pages.length, linkList(pages)));
+    if (wordsActive) {
+      blocks.push(group(
+        'المفردات',
+        words.length,
+        words.length
+          ? `<div class="entry-grid">${words.map(wordCard).join('')}</div>`
+          : `<p class="search-empty">لا توجد مفردة تطابق «${escapeHtml(params.q)}»${hasFilters ? ' بهذه التصفية' : ''}.</p>`,
+        hasFilters ? 'التصفية مطبقة' : ''
+      ));
+    } else {
+      blocks.push(`<section class="search-group">
+        <h2 class="search-group-title">المفردات</h2>
+        <p class="search-empty">اكتب كلمة أو معنى للبحث في ${entries.length} مفردة.</p>
+      </section>`);
+    }
+    blocks.push(group('المحافظات', matchedRegions.length, linkList(matchedRegions)));
+    if (matchedProverbs.length) {
+      blocks.push(group('الأمثال', matchedProverbs.length, linkList(matchedProverbs.map(function (item) {
+        return { href: 'proverbs.html', title: item.text, desc: item.meaning || '' };
+      }))));
+    } else if (query && !proverbs.length) {
+      blocks.push(`<section class="search-group">
+        <h2 class="search-group-title">الأمثال</h2>
+        <p class="search-empty">${escapeHtml(proverbNote || 'لم تُجمع الأمثال بعد.')}</p>
+      </section>`);
     }
 
-    results.innerHTML = filtered.map(card).join('');
+    results.innerHTML = blocks.filter(Boolean).join('') ||
+      '<div class="empty-state"><b>لا نتائج</b>جرّب كلمة أخرى أو أزل التصفية.</div>';
     results.classList.add('is-ready');
     syncUrl(params);
   }
 
   function fillRegions() {
-    const regions = Array.from(new Set(entries.map(function (entry) { return entry.region; }))).filter(Boolean);
+    const names = Array.from(new Set(entries.map(function (entry) { return entry.region; }))).filter(Boolean);
     regionSelect.innerHTML = '<option value="">كل المناطق</option>' +
-      regions.map(function (region) {
+      names.map(function (region) {
         return `<option value="${escapeHtml(region)}">${escapeHtml(region)}</option>`;
       }).join('');
   }
@@ -134,8 +215,7 @@
     const order = ['فصيح', 'فارسية', 'هندية', 'إنجليزية', 'تركية', 'سريانية', 'إيطالية',
       'سواحيلية', 'آرامية', 'عبرانية', 'قبطية', 'مصرية قديمة', 'هيروغليفية', 'مغولية',
       'إفريقية', 'بربرية', 'لارستانية'];
-    const present = Array.from(new Set(entries.map(function (entry) { return entry.originLang; })))
-      .filter(Boolean);
+    const present = Array.from(new Set(entries.map(function (entry) { return entry.originLang; }))).filter(Boolean);
     present.sort(function (a, b) {
       const ia = order.indexOf(a); const ib = order.indexOf(b);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
@@ -155,10 +235,7 @@
     input.focus();
   }
 
-  input.addEventListener('input', debounce(function () {
-    render();
-    noteEl.textContent = '';
-  }, 140));
+  input.addEventListener('input', debounce(render, 140));
   originSelect.addEventListener('change', render);
   regionSelect.addEventListener('change', render);
   typeSelect.addEventListener('change', render);
@@ -171,10 +248,17 @@
   });
 
   showSkeletons();
-  fetchJSON('data/dialect.json').then(function (data) {
-    entries = data.entries || [];
-    note = data.note || '';
-    if (noteEl && note) noteEl.textContent = note;
+  Promise.all([
+    fetchJSON('data/dialect.json'),
+    fetchJSON('data/regions.json'),
+    fetchJSON('data/proverbs.json').catch(function () { return { entries: [], note: '' }; })
+  ]).then(function (payload) {
+    entries = (payload[0] && payload[0].entries) || [];
+    regions = (payload[1] && payload[1].regions) || [];
+    proverbs = (payload[2] && payload[2].entries) || [];
+    proverbNote = (payload[2] && payload[2].note) || '';
+    if (noteEl && entries.length) noteEl.textContent = entries.length + ' مفردة في المعجم';
+
     fillRegions();
     fillOrigins();
 
@@ -188,7 +272,6 @@
     if (type) typeSelect.value = type;
 
     render();
-    if (!q && !origin && !region && !type) input.focus();
   }).catch(function (error) {
     results.innerHTML = '<div class="error-state">' + escapeHtml(error.message) + '</div>';
   });

@@ -68,6 +68,13 @@ const ALLOWED_ORIGINS = new Set(
 const VISITOR_DAILY_LIMIT = readIntEnv("MAHKI_VISITOR_DAILY_LIMIT", 30);
 const GLOBAL_DAILY_LIMIT = readIntEnv("MAHKI_GLOBAL_DAILY_LIMIT", 600);
 
+// سقف الصرف اليومي لمفتاح محكي عُمان وحده (بالدولار).
+// السعر الافتراضي هو سعر deepseek-flash في الذروة (أعلى سعر) تحوّطًا:
+// إدخال 0.30$ / مليون ورمز، إخراج 1.20$ / مليون رمز.
+const DAILY_BUDGET_USD = readFloatEnv("MAHKI_DAILY_BUDGET_USD", 2);
+const PRICE_INPUT_PER_M = readFloatEnv("MAHKI_FLASH_INPUT_USD_PER_M", 0.30);
+const PRICE_OUTPUT_PER_M = readFloatEnv("MAHKI_FLASH_OUTPUT_USD_PER_M", 1.20);
+
 const admin = SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY
   ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -104,6 +111,12 @@ function readIntEnv(name: string, fallback: number): number {
   const parsed = Number(Deno.env.get(name));
   if (!Number.isFinite(parsed) || parsed < 0) return fallback;
   return Math.max(0, Math.round(parsed));
+}
+
+function readFloatEnv(name: string, fallback: number): number {
+  const parsed = Number(Deno.env.get(name));
+  if (!Number.isFinite(parsed) || parsed < 0) return fallback;
+  return parsed;
 }
 
 function readSecretKey(): string {
@@ -217,14 +230,24 @@ async function recordUsage(
   if (error) console.error("mahki_record_usage failed", error.message);
 }
 
-async function globalCount(): Promise<number> {
-  if (!admin) return 0;
+async function globalUsage(): Promise<{ requests: number; usd: number }> {
+  if (!admin) return { requests: 0, usd: 0 };
   const { data, error } = await admin
     .from("mahki_usage")
-    .select("requests")
+    .select("requests,prompt_tokens,completion_tokens")
     .eq("usage_day", todayInMuscat());
-  if (error || !Array.isArray(data)) return 0;
-  return data.reduce((sum, row) => sum + (Number(row.requests) || 0), 0);
+  if (error || !Array.isArray(data)) return { requests: 0, usd: 0 };
+
+  let requests = 0;
+  let promptTokens = 0;
+  let completionTokens = 0;
+  for (const row of data) {
+    requests += Number(row.requests) || 0;
+    promptTokens += Number(row.prompt_tokens) || 0;
+    completionTokens += Number(row.completion_tokens) || 0;
+  }
+  const usd = (promptTokens * PRICE_INPUT_PER_M + completionTokens * PRICE_OUTPUT_PER_M) / 1_000_000;
+  return { requests, usd };
 }
 
 // ============================================================
@@ -901,6 +924,19 @@ Deno.serve(async (request: Request) => {
   const ip = clientIp(request);
   const visitorHash = await hashVisitor(ip);
 
+  // سقف الصرف اليومي يُفحص قبل حجز حصة الزائر حتى لا تُستهلك بلا خدمة.
+  const today = await globalUsage();
+  if (DAILY_BUDGET_USD > 0 && today.usd >= DAILY_BUDGET_USD) {
+    return jsonResponse({
+      error: "daily_budget_exceeded",
+      message: "بلغ المساعد سقفه اليومي. تتجدد الخدمة غدًا.",
+      budget: {
+        limit_usd: DAILY_BUDGET_USD,
+        used_usd: Number(today.usd.toFixed(4)),
+      },
+    }, 429, origin);
+  }
+
   const reserved = await reserveQuota(visitorHash);
   if (reserved === -1) {
     return jsonResponse({
@@ -909,13 +945,10 @@ Deno.serve(async (request: Request) => {
     }, 429, origin);
   }
 
-  if (GLOBAL_DAILY_LIMIT > 0 && reserved !== -2) {
-    const used = await globalCount();
-    if (used > GLOBAL_DAILY_LIMIT) {
-      return jsonResponse({
-        error: "بلغ المساعد سقفه اليومي. جرّب غدًا.",
-      }, 429, origin);
-    }
+  if (GLOBAL_DAILY_LIMIT > 0 && today.requests > GLOBAL_DAILY_LIMIT) {
+    return jsonResponse({
+      error: "بلغ المساعد سقفه اليومي. جرّب غدًا.",
+    }, 429, origin);
   }
 
   const data = await loadLexicon();

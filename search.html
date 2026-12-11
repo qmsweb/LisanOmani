@@ -2,7 +2,7 @@
 layout: default
 nav: search
 title: "البحث — محكي عُمان"
-description: "بحث متقدم في مفردات محكي عُمان: بالكلمة أو المعنى، مع تصفية بالأصل اللغوي والمنطقة والنوع."
+description: "بحث في كل أقسام محكي عُمان: المفردات والمعاني، والأمثال، والمحافظات، وصفحات المنصة."
 scripts:
   - /assets/js/search.js
 ---
@@ -11,8 +11,8 @@ scripts:
     <nav class="breadcrumbs" aria-label="مسار التصفح">
       <a href="index.html">الرئيسة</a><span>›</span><span>البحث</span>
     </nav>
-    <h1>البحث في المعجم</h1>
-    <p>ابحث بالكلمة أو بمعناها، وصفِّ النتائج بالأصل اللغوي والمنطقة والنوع.</p>
+    <h1>البحث</h1>
+    <p>ابحث في مفردات المعجم، والأمثال، والمحافظات، وصفحات المنصة.</p>
   </div>
 </section>
 
@@ -24,7 +24,7 @@ scripts:
         <input id="search-q" name="q" type="search" placeholder="اكتب كلمة أو معنى… باورة، خرده، نوط" autocomplete="off" enterkeyhint="search">
       </div>
 
-      <div class="filter-bar">
+      <div class="filter-bar search-filters">
         <div class="field filter-region">
           <label for="search-origin">الأصل اللغوي</label>
           <select id="search-origin" name="origin">
@@ -48,12 +48,12 @@ scripts:
       </div>
 
       <div class="results-toolbar" style="margin-top:14px">
-        <span class="results-count"><b id="search-count">0</b> مفردة</span>
-        <button class="btn-ghost btn btn-sm" id="search-clear" type="button" hidden>مسح البحث</button>
+        <span class="results-count"><b id="search-count">0</b> نتيجة</span>
+        <button class="search-clear" id="search-clear" type="button" hidden>مسح البحث</button>
         <span class="small muted" id="search-note"></span>
       </div>
     </form>
 
-    <div id="search-results" class="entry-grid" aria-live="polite"></div>
+    <div id="search-results" aria-live="polite"></div>
   </div>
 </section>
