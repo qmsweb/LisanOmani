@@ -8,7 +8,7 @@ layout: default
 <section class="page-head">
   <div class="container">
     <nav class="breadcrumbs" aria-label="مسار التصفح">
-      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><a href="{{ '/dialect.html' | relative_url }}">المعجم</a><span>›</span><span aria-current="page">{{ w.word }}</span>
+      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><a href="{{ '/dialect/' | relative_url }}">المعجم</a><span>›</span><span aria-current="page">{{ w.word }}</span>
     </nav>
   </div>
 </section>
@@ -62,7 +62,7 @@ layout: default
       {%- else %}
       <span class="word-nav-spacer" aria-hidden="true"></span>
       {%- endif %}
-      <a class="word-nav-all" href="{{ '/dialect.html' | relative_url }}">كل المفردات</a>
+      <a class="word-nav-all" href="{{ '/dialect/' | relative_url }}">كل المفردات</a>
       {%- if page.next_word %}
       <a class="word-nav-link" rel="next" href="{{ page.next_word.id | prepend: '/word/' | append: '/' | relative_url }}">
         <span class="word-nav-label">التالية</span>
@@ -86,7 +86,7 @@ layout: default
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
     "name": {{ "المعجم — محكي عُمان" | jsonify }},
-    "url": {{ "/dialect.html" | absolute_url | jsonify }}
+    "url": {{ "/dialect/" | absolute_url | jsonify }}
   }
 }
 </script>

@@ -59,7 +59,7 @@
 
   function init() {
     showSkeletons();
-    fetchJSON('data/proverbs.json').then(function (data) {
+    fetchJSON(window.Lisan.url('data/proverbs.json')).then(function (data) {
       entries = data.entries || [];
       const noteEl = document.getElementById('proverb-note');
       if (noteEl && data.note) noteEl.textContent = data.note;

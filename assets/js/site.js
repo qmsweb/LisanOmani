@@ -144,6 +144,11 @@
   }
 
   window.Lisan = {
+    base: (document.querySelector('meta[name="lisan-base"]') || {}).content || '/',
+    url: function (path) {
+      var base = (document.querySelector('meta[name="lisan-base"]') || {}).content || '/';
+      return base + String(path == null ? '' : path).replace(/^\/+/, '');
+    },
     normalizeArabic: normalizeArabic,
     escapeHtml: escapeHtml,
     fetchJSON: fetchJSON,

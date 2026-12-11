@@ -2,23 +2,23 @@
   href: /
   nav: home
 - label: المعجم
-  href: /dialect.html
+  href: /dialect/
   nav: dialect
 - label: الخريطة
-  href: /map.html
+  href: /map/
   nav: map
 - label: الأمثال
-  href: /proverbs.html
+  href: /proverbs/
   nav: proverbs
 - label: المساعد الذكي
-  href: /assistant.html
+  href: /assistant/
   nav: assistant
 - label: المصادر
-  href: /sources.html
+  href: /sources/
   nav: sources
 - label: عن المشروع
-  href: /about.html
+  href: /about/
   nav: about
 - label: اتصل بنا
-  href: /contact.html
+  href: /contact/
   nav: contact

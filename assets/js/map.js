@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { fetchJSON, escapeHtml } = window.Lisan;
+  const { fetchJSON, escapeHtml, url } = window.Lisan;
 
   const list = document.getElementById('region-list');
   const detail = document.getElementById('region-detail');
@@ -23,14 +23,14 @@
     const shown = words.slice(0, 12);
     const rest = words.length - shown.length;
     const more = rest > 0
-      ? `<a class="region-word region-word-all" href="dialect.html?region=${encodeURIComponent(region.capital || region.name)}">اعرض الكل في المعجم</a>`
+      ? `<a class="region-word region-word-all" href="${url('dialect/?region=' + encodeURIComponent(region.capital || region.name))}">اعرض الكل في المعجم</a>`
       : '';
 
     return `
       <div class="region-words">
         <span class="region-words-label">مفرداتها في المعجم: ${words.length}</span>
         ${shown.map(function (entry) {
-          return `<a class="region-word" href="word/${encodeURIComponent(entry.id)}/">${escapeHtml(entry.word)}</a>`;
+          return `<a class="region-word" href="${url('word/' + encodeURIComponent(entry.id) + '/')}">${escapeHtml(entry.word)}</a>`;
         }).join('')}
         ${more}
       </div>`;
@@ -152,8 +152,8 @@
   function init() {
     showSkeletons();
     Promise.all([
-      fetchJSON('data/regions.json'),
-      fetchJSON('data/dialect.json')
+      fetchJSON(url('data/regions.json')),
+      fetchJSON(url('data/dialect.json'))
     ]).then(function (data) {
       regions = data[0].regions || [];
       entries = data[1].entries || [];

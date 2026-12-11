@@ -14,13 +14,12 @@ scripts:
         <div class="home-hero-inner">
           <h1 id="home-title">نوثق المحكي، لنحفظ الموروث</h1>
 
-          <form class="home-search" action="search.html" method="get" role="search">
+          <form class="home-search" action="{{ '/search/' | relative_url }}" method="get" role="search">
             <label class="sr-only" for="home-q">ابحث في المعجم</label>
             <div class="home-search-row">
               <input id="home-q" name="q" type="search" placeholder="ابحث عن مفردة أو معنى…" autocomplete="off" enterkeyhint="search">
               <button class="btn home-search-btn" type="submit">ابحث</button>
             </div>
-            <p class="home-search-hint" id="home-search-hint">تظهر المفردات القريبة أثناء الكتابة، وينقلك البحث إلى صفحة البحث.</p>
             <div class="home-suggest" id="home-suggest" aria-live="polite" hidden>
               <p class="home-suggest-label">مفردات قريبة</p>
               <ul class="home-suggest-list" id="home-suggest-list"></ul>
@@ -44,7 +43,7 @@ scripts:
             <p class="home-pick-quote" id="home-word-example"></p>
             <p class="home-pick-foot">
               <span class="badge badge-soft" id="home-word-region"></span>
-              <a class="home-pick-link" id="home-word-link" href="dialect.html">إلى المعجم
+              <a class="home-pick-link" id="home-word-link" href="{{ '/dialect/' | relative_url }}">إلى المعجم
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
               </a>
             </p>
@@ -56,7 +55,7 @@ scripts:
             <p class="home-pick-body" id="home-proverb-meaning"></p>
             <p class="home-pick-foot">
               <span class="badge badge-soft" id="home-proverb-theme"></span>
-              <a class="home-pick-link" id="home-proverb-link" href="proverbs.html">إلى الأمثال
+              <a class="home-pick-link" id="home-proverb-link" href="{{ '/proverbs/' | relative_url }}">إلى الأمثال
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
               </a>
             </p>

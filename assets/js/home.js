@@ -114,7 +114,7 @@
     }
 
     if (wordLink && entry.word) {
-      wordLink.href = 'word/' + encodeURIComponent(entry.id) + '/';
+      wordLink.href = Lisan.url('word/' + encodeURIComponent(entry.id) + '/');
     }
 
     wordBlock.hidden = false;
@@ -135,7 +135,7 @@
     }
 
     if (proverbLink) {
-      proverbLink.href = 'proverbs.html?q=' + encodeURIComponent(entry.theme || entry.text || '');
+      proverbLink.href = Lisan.url('proverbs/?q=' + encodeURIComponent(entry.theme || entry.text || ''));
     }
 
     proverbBlock.hidden = false;
@@ -178,7 +178,7 @@
     const matches = scored.slice(0, 5).map(function (item) { return item.entry; });
 
     suggestList.innerHTML = matches.map(function (entry) {
-      return '<li><a href="word/' + encodeURIComponent(entry.id) + '/">' +
+      return '<li><a href="' + Lisan.url('word/' + encodeURIComponent(entry.id) + '/') + '">' +
         '<span class="home-suggest-word">' + Lisan.escapeHtml(entry.word) + '</span>' +
         '<span class="home-suggest-meaning">' + Lisan.escapeHtml(entry.meaning) + '</span>' +
         '</a></li>';
@@ -188,7 +188,7 @@
   }
 
   function initWord() {
-    Lisan.fetchJSON('data/dialect.json').then(function (data) {
+    Lisan.fetchJSON(Lisan.url('data/dialect.json')).then(function (data) {
       dialectEntries = data.entries || [];
       fillWord(pickOfDay(dialectEntries, 0));
       clearSkeleton('home-word-skeleton');
@@ -202,7 +202,7 @@
   }
 
   function initProverb() {
-    Lisan.fetchJSON('data/proverbs.json').then(function (data) {
+    Lisan.fetchJSON(Lisan.url('data/proverbs.json')).then(function (data) {
       fillProverb(pickOfDay(data.entries || [], 3));
       clearSkeleton('home-proverb-skeleton');
       updateToday();
@@ -217,7 +217,7 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       const value = input.value.trim();
-      window.location.href = 'search.html' + (value ? '?q=' + encodeURIComponent(value) : '');
+      window.location.href = Lisan.url('search/') + (value ? '?q=' + encodeURIComponent(value) : '');
     });
 
     input.addEventListener('input', Lisan.debounce(renderSuggestions, 120));

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { fetchJSON, normalizeArabic, escapeHtml, getParam, debounce } = window.Lisan;
+  const { fetchJSON, normalizeArabic, escapeHtml, getParam, debounce, url } = window.Lisan;
 
   const form = document.getElementById('search-form');
   const input = document.getElementById('search-q');
@@ -17,14 +17,14 @@
   if (!form || !input || !results) return;
 
   const PAGES = [
-    { href: 'index.html', title: 'الرئيسة', desc: 'مفردة اليوم والبحث السريع', keys: 'رئيسة بداية' },
-    { href: 'dialect.html', title: 'المعجم', desc: 'المفردات العمانية بمعانيها وأصولها', keys: 'مفردات معجم كلمات كلمة' },
-    { href: 'map.html', title: 'الخريطة', desc: 'محافظات عُمان ومفردات كل محافظة', keys: 'محافظات مناطق خريطة' },
-    { href: 'proverbs.html', title: 'الأمثال', desc: 'الأمثال العمانية (قيد الإعداد)', keys: 'أمثال حكم مثل' },
-    { href: 'assistant.html', title: 'المساعد', desc: 'اسأل عن مفردة أو أصلها', keys: 'مساعد سؤال' },
-    { href: 'sources.html', title: 'المصادر', desc: 'مصادر مادة المعجم', keys: 'مصادر مراجع' },
-    { href: 'about.html', title: 'عن المشروع', desc: 'فكرة محكي عُمان وهدفه', keys: 'عن مشروع تعريف' },
-    { href: 'contact.html', title: 'اتصل بنا', desc: 'ملاحظة أو تصحيح', keys: 'تواصل اتصال بريد' }
+    { href: '', title: 'الرئيسة', desc: 'مفردة اليوم والبحث السريع', keys: 'رئيسة بداية' },
+    { href: 'dialect/', title: 'المعجم', desc: 'المفردات العمانية بمعانيها وأصولها', keys: 'مفردات معجم كلمات كلمة' },
+    { href: 'map/', title: 'الخريطة', desc: 'محافظات عُمان ومفردات كل محافظة', keys: 'محافظات مناطق خريطة' },
+    { href: 'proverbs/', title: 'الأمثال', desc: 'الأمثال العمانية (قيد الإعداد)', keys: 'أمثال حكم مثل' },
+    { href: 'assistant/', title: 'المساعد', desc: 'اسأل عن مفردة أو أصلها', keys: 'مساعد سؤال' },
+    { href: 'sources/', title: 'المصادر', desc: 'مصادر مادة المعجم', keys: 'مصادر مراجع' },
+    { href: 'about/', title: 'عن المشروع', desc: 'فكرة محكي عُمان وهدفه', keys: 'عن مشروع تعريف' },
+    { href: 'contact/', title: 'اتصل بنا', desc: 'ملاحظة أو تصحيح', keys: 'تواصل اتصال بريد' }
   ];
 
   let entries = [];
@@ -54,7 +54,7 @@
   }
 
   function wordCard(entry) {
-    const href = 'word/' + encodeURIComponent(entry.id) + '/';
+    const href = url('word/' + encodeURIComponent(entry.id) + '/');
     const originBadge = entry.origin
       ? `<span class="badge">${escapeHtml(entry.origin)}</span>`
       : '';
@@ -82,7 +82,7 @@
   function linkList(items) {
     if (!items.length) return '';
     return '<ul class="search-links">' + items.map(function (item) {
-      return `<li><a href="${item.href}">
+      return `<li><a href="${url(item.href)}">
         <span class="search-link-title">${escapeHtml(item.title)}</span>
         <span class="search-link-meta">${escapeHtml(item.desc)}</span>
       </a></li>`;
@@ -114,7 +114,7 @@
     if (params.region) search.set('region', params.region);
     if (params.type) search.set('type', params.type);
     const query = search.toString();
-    history.replaceState(null, '', 'search.html' + (query ? '?' + query : ''));
+    history.replaceState(null, '', url('search/') + (query ? '?' + query : ''));
   }
 
   function render() {
@@ -146,7 +146,7 @@
     }).map(function (region) {
       const status = region.coverage === 'documented' ? 'مفرداتها موثّقة' : 'بلا مفردات بعد';
       return {
-        href: 'map.html',
+        href: 'map/',
         title: region.name,
         desc: 'المركز: ' + region.capital + ' — ' + status
       };
@@ -188,7 +188,7 @@
     blocks.push(group('المحافظات', matchedRegions.length, linkList(matchedRegions)));
     if (matchedProverbs.length) {
       blocks.push(group('الأمثال', matchedProverbs.length, linkList(matchedProverbs.map(function (item) {
-        return { href: 'proverbs.html', title: item.text, desc: item.meaning || '' };
+        return { href: 'proverbs/', title: item.text, desc: item.meaning || '' };
       }))));
     } else if (query && !proverbs.length) {
       blocks.push(`<section class="search-group">
@@ -249,9 +249,9 @@
 
   showSkeletons();
   Promise.all([
-    fetchJSON('data/dialect.json'),
-    fetchJSON('data/regions.json'),
-    fetchJSON('data/proverbs.json').catch(function () { return { entries: [], note: '' }; })
+    fetchJSON(url('data/dialect.json')),
+    fetchJSON(url('data/regions.json')),
+    fetchJSON(url('data/proverbs.json')).catch(function () { return { entries: [], note: '' }; })
   ]).then(function (payload) {
     entries = (payload[0] && payload[0].entries) || [];
     regions = (payload[1] && payload[1].regions) || [];

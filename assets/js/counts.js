@@ -13,8 +13,8 @@
       if (!window.Lisan || !window.Lisan.fetchJSON) return;
 
       const data = await Promise.all([
-        window.Lisan.fetchJSON('data/dialect.json'),
-        window.Lisan.fetchJSON('data/regions.json')
+        window.Lisan.fetchJSON(window.Lisan.url('data/dialect.json')),
+        window.Lisan.fetchJSON(window.Lisan.url('data/regions.json'))
       ]);
 
       const entries = data[0].entries || [];

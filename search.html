@@ -9,7 +9,7 @@ scripts:
 <section class="page-head">
   <div class="container">
     <nav class="breadcrumbs" aria-label="مسار التصفح">
-      <a href="index.html">الرئيسة</a><span>›</span><span>البحث</span>
+      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><span>البحث</span>
     </nav>
     <h1>البحث</h1>
     <p>ابحث في مفردات المعجم، والأمثال، والمحافظات، وصفحات المنصة.</p>
@@ -18,7 +18,7 @@ scripts:
 
 <section class="tool-shell">
   <div class="container">
-    <form class="panel" id="search-form" role="search" action="search.html" method="get">
+    <form class="panel" id="search-form" role="search" action="{{ '/search/' | relative_url }}" method="get">
       <div class="field">
         <label for="search-q">الكلمة أو المعنى</label>
         <input id="search-q" name="q" type="search" placeholder="اكتب كلمة أو معنى… باورة، خرده، نوط" autocomplete="off" enterkeyhint="search">

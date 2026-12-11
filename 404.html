@@ -79,10 +79,9 @@
 
   <script>
     (function () {
-      var base = window.location.pathname.replace(/[^/]*$/, '');
-      if (!base) base = './';
+      var base = '/';
       document.querySelectorAll('[data-home]').forEach(function (link) { link.href = base; });
-      document.querySelectorAll('[data-search]').forEach(function (link) { link.href = base + 'search.html'; });
+      document.querySelectorAll('[data-search]').forEach(function (link) { link.href = base + 'search/'; });
     })();
   </script>
 </body>

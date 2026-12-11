@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { fetchJSON, normalizeArabic, escapeHtml, getParam, debounce } = window.Lisan;
+  const { fetchJSON, normalizeArabic, escapeHtml, getParam, debounce, url } = window.Lisan;
 
   const input = document.getElementById('dialect-q');
   const regionSelect = document.getElementById('dialect-region');
@@ -49,7 +49,7 @@
     }
 
     results.innerHTML = filtered.map(function (entry) {
-      const href = 'word/' + encodeURIComponent(entry.id) + '/';
+      const href = url('word/' + encodeURIComponent(entry.id) + '/');
       const originBadge = entry.origin
         ? `<span class="badge">${escapeHtml(entry.origin)}</span>`
         : '';
@@ -102,7 +102,7 @@
 
   function init() {
     showSkeletons();
-    fetchJSON('data/dialect.json').then(function (data) {
+    fetchJSON(url('data/dialect.json')).then(function (data) {
       entries = data.entries || [];
       note = data.note || '';
       const noteEl = document.getElementById('dialect-note');
