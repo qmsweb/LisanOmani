@@ -1859,3 +1859,24 @@ tbody tr:last-child td { border-bottom: 0; }
   .search-filters label { font-size: .74rem; }
   .search-filters select { padding: 8px 10px; font-size: .84rem; }
 }
+
+/* ---------- عن المشروع: فريق العمل ---------- */
+
+.about-people {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.about-people h2 { margin: 0 0 8px; font-size: 1.2rem; }
+
+.person-role {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+@media (min-width: 760px) {
+  .about-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

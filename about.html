@@ -2,121 +2,64 @@
 layout: default
 nav: about
 title: "عن المشروع — محكي عُمان"
-description: "تعرّف على مشروع محكي عُمان: الرؤية والهدف، أقسام المنصة، فريق العمل، والبنية التقنية."
+description: "عن مشروع محكي عُمان: معجم رقمي للهجة العمانية، ومطوّره جاسم الفارسي، والباحثة د. فاطمة المخينية."
 scripts:
   - /assets/js/counts.js
 footer: true
 ---
 <section class="page-head">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="مسار التصفح">
-          <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><span>عن المشروع</span>
-        </nav>
-        <h1>عن المشروع</h1>
-        <p>معجم رقمي للهجة العمانية، يبدأ بلهجة صور: مفرداتها الدخيلة بأصولها اللغوية، مع الإحالة إلى مصدر كل مفردة.</p>
-      </div>
-    </section>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="مسار التصفح">
+      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><span>عن المشروع</span>
+    </nav>
+    <h1>عن المشروع</h1>
+    <p>معجم رقمي يوثّق مفردات اللهجة العمانية: الكلمة، ومعناها، وأصلها اللغوي، والمنطقة التي وُثّقت فيها.</p>
+  </div>
+</section>
 
-    <section class="tool-shell">
-      <div class="container">
-        <div class="grid grid-2" style="align-items:start">
-          <div class="panel">
-            <h2 style="font-size:1.2rem">الرؤية</h2>
-            <p class="muted">أن يكون محكي عُمان مرجعًا رقميًا ميسّرًا للهجة العمانية، يخدم الطلبة والمعلمين والباحثين، ويصل كل مفردة محلية بأصلها اللغوي ومرجعها.</p>
-            <h2 style="font-size:1.2rem;margin-top:24px">الهدف</h2>
-            <p class="muted mb-0">جمع مادة لهجية منظمة وموثّقة وقابلة للتوسعة، وربطها بأدوات عملية: معجم قابل للبحث والتصفية، وخريطة للمناطق، ومساعد يجيب من البيانات نفسها.</p>
-          </div>
+<section class="tool-shell">
+  <div class="container">
 
-          <div class="panel">
-            <h2 style="font-size:1.2rem">ماذا تضم المنصة؟</h2>
-            <div class="search-summary" style="margin-top:14px">
-              <span class="badge" id="about-words-count">141 مفردة</span>
-              <span class="badge badge-soft">الأمثال قيد الإعداد</span>
-              <span class="badge badge-soft" id="about-regions-count">منطقة موثّقة واحدة</span>
-              <span class="badge badge-gold">مساعد ذكي</span>
-            </div>
-            <p class="muted">أقسام مترابطة تعمل في المتصفح: المعجم، والخريطة، والمساعد؛ وقسم الأمثال قيد الإعداد.</p>
-            <h2 style="font-size:1.2rem;margin-top:20px">لمن هذه المنصة؟</h2>
-            <ul class="muted" style="margin:0">
-              <li>طلبة اللغة العربية في المدارس والجامعات.</li>
-              <li>معلمو اللغة العربية الباحثون عن مادة صفّية.</li>
-              <li>الباحثون في اللهجات والمأثور الشعبي.</li>
-              <li>كل من يريد معرفة معنى مفردة عمانية أو مثل متداول.</li>
-            </ul>
-          </div>
-        </div>
+    <div class="panel">
+      <h2>المشروع</h2>
+      <p>
+        «محكي عُمان» منصة معجمية رقمية تجمع مفردات اللهجة العمانية وتوثّقها، وتربط كل مفردة بمعناها وأصلها
+        اللغوي والمنطقة التي وُثّقت فيها ومصدرها، بدل أن تبقى المادة متفرقة بين الألسنة والهوامش.
+      </p>
+      <p class="mb-0">
+        النطاق الحالي مادة لهجة صور في محافظة جنوب الشرقية، ومعها المفردات الفصيحة التي جرى تتبّع أصولها العربية.
+        الأمثال والشواهد لم تُجمع بعد، وهي المرحلة التالية. وتعمل المنصة بأربعة أقسام مترابطة:
+        <a href="{{ '/dialect/' | relative_url }}">المعجم</a>،
+        <a href="{{ '/map/' | relative_url }}">الخريطة</a>،
+        <a href="{{ '/search/' | relative_url }}">البحث</a>،
+        و<a href="{{ '/assistant/' | relative_url }}">المساعد الذكي</a> الذي يجيب من بيانات المعجم نفسها.
+      </p>
+      <p class="search-summary" style="margin:16px 0 0">
+        <span class="badge" id="about-words-count">141 مفردة</span>
+        <span class="badge badge-soft">الأمثال قيد الإعداد</span>
+        <span class="badge badge-soft" id="about-regions-count">منطقة موثّقة واحدة</span>
+      </p>
+    </div>
 
-        <div class="values-grid">
-          <div class="value-card">
-            <span class="tool-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-            </span>
-            <h3>تحرير مفتوح</h3>
-            <p>البيانات في ملفات JSON بسيطة، يمكن تحديثها ومراجعتها وتوسيعها بسهولة.</p>
-          </div>
-          <div class="value-card">
-            <span class="tool-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
-            </span>
-            <h3>يعمل في المتصفح</h3>
-            <p>لا حسابات ولا قواعد بيانات ولا تتبّع؛ المعجم والمساعد يعملان داخل المتصفح.</p>
-          </div>
-          <div class="value-card">
-            <span class="tool-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <h3>محتوى للمراجعة</h3>
-            <p>المواد أولية، ونرحّب بملاحظات المتخصصين لتصحيح المفردة أو المثل أو التوصيف الجغرافي.</p>
-          </div>
-        </div>
+    <div class="about-people">
+      <article class="panel">
+        <p class="person-role">مطوّر الموقع</p>
+        <h2>جاسم بن جمعة الفارسي</h2>
+        <p class="mb-0">
+          طالب تربية في اللغة العربية، وهو مطوّر موقع محكي عُمان: بنى الواجهة والبيانات والمساعد الذكي
+          الذي يجيب من المعجم.
+        </p>
+      </article>
 
-        <div class="panel" style="margin-top:24px">
-          <div class="panel-head">
-            <div>
-              <h2>فريق العمل</h2>
-              <p>أُنجز المشروع في تخصص التربية في اللغة العربية، بكلية الآداب والعلوم الإنسانية — جامعة الشرقية.</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th style="width:64px">#</th><th>الاسم</th><th>الدور في المشروع</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td><strong>د. فاطمة المخيني</strong></td><td><span class="badge">الإشراف على المشروع</span></td></tr>
-                <tr><td>2</td><td><strong>جاسم الفارسي</strong></td><td><span class="badge">مطوّر المنصة</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <article class="panel">
+        <p class="person-role">أستاذ اللغويات المشارك — جامعة الشرقية</p>
+        <h2>د. فاطمة بنت ناصر المخينية</h2>
+        <p class="mb-0">
+          أستاذ اللغويات المشارك بجامعة الشرقية، ودراستها «تأثير اللغات الأجنبية في اللهجة الصورية العُمانية:
+          دراسة صوتية معجمية» هي مصدر مادة لهجة صور في المعجم.
+        </p>
+      </article>
+    </div>
 
-        <div class="panel" style="margin-top:18px">
-          <h2 style="font-size:1.15rem">مصادر المادة</h2>
-          <ul class="muted" style="margin:0;padding-inline-start:18px">
-            <li>د. فاطمة بنت ناصر المخينية، <strong>تأثير اللغات الأجنبية في اللهجة الصورية العُمانية: دراسة صوتية معجمية</strong>، جامعة الشرقية — بحث مقدَّم لمؤتمر صور. (جدول جذور بعض الكلمات في اللهجة الصورية)</li>
-            <li>د. إبراهيم السمرائي، <strong>العربية تاريخ وتطور</strong>، مكتبة المعارف، بيروت، ط1، 1993م.</li>
-          </ul>
-          <p class="small muted" style="margin:12px 0 0">كل مفردة في المعجم تحمل رقم صفحتها في السمرائي، أو تُحال إلى جدول البحث؛ وما لم يُذكر له مصدر ظاهر يُوسم بذلك صراحة. <a href="{{ '/sources/' | relative_url }}">تفصيل المصادر وقواعد النقل</a></p>
-        </div>
-
-        <div class="grid grid-2" style="margin-top:18px;align-items:start">
-          <div class="panel">
-            <h2 style="font-size:1.15rem">البنية التقنية</h2>
-            <p class="muted">موقع ثابت مبني بـ HTML وCSS وJavaScript، دون إطار عمل أو خادم خلفي. تُحمَّل المفردات والأمثال والمناطق من ملفات JSON داخل مجلد <code>data</code>، وتُعرض الخريطة بمكتبة Leaflet.</p>
-            <ul class="muted" style="margin:0">
-              <li>واجهة متجاوبة تعمل على الهاتف والحاسوب.</li>
-              <li>مساعد محلي يعتمد على بيانات المنصة دون خدمة خارجية.</li>
-              <li>تصميم يحترم تفضيل تقليل الحركة وإمكانات الوصول.</li>
-              <li>جاهز للنشر على أي استضافة ثابتة.</li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h2 style="font-size:1.15rem">ملاحظة علمية</h2>
-            <p class="muted">المادة الحالية من لهجة صور، مستخرجة من بحث منشور وكتاب، ومقتبسة بمعانيها كما وردت فيهما. لا تُنسب مفردة إلى منطقة لم يُنصّ عليها في المصدر، ولا تُضاف شواهد استعمال قبل جمعها ميدانيًا. التوصيف الجغرافي لا يحصر لهجة ولا يحدّها.</p>
-            <div class="hero-actions" style="margin:16px 0 0">
-              <a class="btn" href="{{ '/contact/' | relative_url }}">أرسل ملاحظة</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  </div>
+</section>
