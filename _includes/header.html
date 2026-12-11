@@ -5,6 +5,12 @@
       <img class="brand-logo" src="{{ '/assets/img/logo-wordmark.png' | relative_url }}" alt="{{ site.title }}" width="1832" height="396">
     </a>
 
+    <nav class="header-nav" aria-label="التنقل الرئيسي">
+      {%- for item in site.data.nav offset:1 limit:5 %}
+      <a href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+
     <button class="menu-btn" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>

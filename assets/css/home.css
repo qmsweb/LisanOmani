@@ -21,10 +21,10 @@
   margin: 0;
   font-size: clamp(2.15rem, 6.2vw, 3.7rem);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.24;
   letter-spacing: normal;
   color: var(--ink);
-  animation: home-in .55s var(--ease) backwards;
+  animation: home-in .6s var(--ease-out) backwards;
 }
 
 .home-lede {
@@ -178,7 +178,7 @@
   margin: 0 0 8px;
   font-size: clamp(1.5rem, 3vw, 1.85rem);
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
@@ -234,6 +234,7 @@
 /* ---------- أقسام المنصة: قائمة تحريرية ---------- */
 
 .home-sections {
+  padding-top: clamp(8px, 2vw, 18px);
   padding-bottom: clamp(54px, 9vw, 104px);
 }
 
@@ -313,9 +314,24 @@
 }
 
 @media (hover: hover) {
-  .home-row:hover { background: #fbfbf8; }
+  .home-row:hover { background: rgba(163, 58, 43, .045); }
   .home-row:hover .home-row-icon { background: var(--accent); color: #fff; }
   .home-row:hover .home-row-arrow svg { transform: translateX(-3px); }
+}
+
+/* دخول متتابع خفيف للقائمة التحريرية */
+.home-index li {
+  animation: rise .5s var(--ease-out) backwards;
+}
+.home-index li:nth-child(2) { animation-delay: .05s; }
+.home-index li:nth-child(3) { animation-delay: .1s; }
+.home-index li:nth-child(4) { animation-delay: .15s; }
+
+/* استجابة اللمس: ضغطة محسوسة بلا حركة زائدة */
+.home-row:active { background: rgba(163, 58, 43, .07); }
+
+@media (hover: none) {
+  .home-pick:active { transform: scale(.995); transition: transform .12s var(--ease-out); }
 }
 
 /* ---------- الجوال ---------- */
@@ -355,7 +371,7 @@
   }
 
   .home-row-text {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 140px minmax(0, 1fr);
     align-items: baseline;
     gap: 20px;
   }
@@ -382,10 +398,10 @@
 
 .home-today-grid.single {
   grid-template-columns: minmax(0, 640px);
-  justify-content: center;
 }
 
+/* البطاقة الوحيدة تصطفّ على حافة القراءة نفسها، لا في الوسط */
 .home-today.is-single .home-band-head {
   max-width: 640px;
-  margin-inline: auto;
+  margin-inline: 0;
 }
