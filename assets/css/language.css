@@ -45,6 +45,22 @@ body {
   line-height: 1.85;
 }
 
+/* كسر أسطر متوازن للعناوين، ومنع الأرامل في الفقرات */
+h1,
+h2,
+h3,
+.home-pick-title,
+.page-head h1 {
+  text-wrap: balance;
+}
+
+p,
+li,
+.home-pick-body,
+.home-row-desc {
+  text-wrap: pretty;
+}
+
 /* ---------- السلّم الطباعي ---------- */
 
 h1, h2, h3, h4 {
@@ -509,6 +525,14 @@ textarea:focus {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
+}
+
+/* التركيز يظهر على الكبسولة كلها، لأن الحقل شفاف بالكامل */
+.home-search-row:focus-within {
+  border-color: rgba(163, 58, 43, .5);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inner),
+    0 0 0 3px rgba(163, 58, 43, .12);
 }
 
 /* قائمة الاقتراحات المنبثقة */

@@ -64,3 +64,29 @@ scripts:
         </div>
       </div>
     </section>
+
+    <section class="home-sections" aria-labelledby="home-sections-title">
+      <div class="container">
+        <div class="home-band-head">
+          <h2 id="home-sections-title">أقسام المنصة</h2>
+        </div>
+        <ul class="home-index">
+          {%- for item in site.data.home_sections %}
+          <li>
+            <a class="home-row" href="{{ item.href | relative_url }}">
+              <span class="home-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{{ item.icon }}</svg>
+              </span>
+              <span class="home-row-text">
+                <span class="home-row-title">{{ item.label }}</span>
+                <span class="home-row-desc">{{ item.desc }}</span>
+              </span>
+              <span class="home-row-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>

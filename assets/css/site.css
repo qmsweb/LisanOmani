@@ -7,7 +7,7 @@
   --bg: #f7f6f2;
   --card: #ffffff;
   --ink: #1b1d1a;
-  --muted: #6f746a;
+  --muted: #676c62;
   --line: #e6e4dc;
   --line-soft: #efede6;
 
@@ -30,12 +30,17 @@
   --header-h: 64px;
   --maxw: 1140px;
   --ease: cubic-bezier(.2, .7, .3, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -143,6 +148,46 @@ code {
   color: var(--ink);
   cursor: pointer;
   transition: background .15s ease;
+}
+
+/* تنقل سطح المكتب: صفّ نصّي هادئ في الترويسة، بلا كبسولات */
+.header-nav {
+  display: none;
+  margin-inline-start: auto;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 28px);
+}
+
+.header-nav a {
+  position: relative;
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .18s var(--ease-out);
+}
+
+.header-nav a:hover { color: var(--ink); }
+
+.header-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.header-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .header-nav { display: flex; }
+  .menu-btn { display: none; }
 }
 .menu-btn:hover { background: rgba(0, 0, 0, .05); }
 .menu-btn svg { width: 24px; height: 24px; }
@@ -342,7 +387,7 @@ body.menu-open {
 .footer-nav a:hover { color: var(--accent); }
 .footer-note {
   margin: 0;
-  color: #9a9e94;
+  color: var(--muted);
   font-size: .78rem;
 }
 
@@ -641,7 +686,7 @@ textarea {
   line-height: 1.7;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-input::placeholder, textarea::placeholder { color: #a5a89f; }
+input::placeholder, textarea::placeholder { color: #6a6f65; opacity: 1; }
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent);
