@@ -152,27 +152,33 @@
     if (!input || !suggestBox || !suggestList) return;
 
     const query = Lisan.normalizeArabic(input.value);
-    if (query.length < 2 || !dialectEntries.length) {
+    if (!query || !dialectEntries.length) {
       hideSuggestions();
       return;
     }
 
-    const matches = [];
-    for (let i = 0; i < dialectEntries.length && matches.length < 5; i += 1) {
+    const scored = [];
+    for (let i = 0; i < dialectEntries.length; i += 1) {
       const entry = dialectEntries[i];
+      const word = Lisan.normalizeArabic(entry.word || '');
       const haystack = Lisan.normalizeArabic(
         [entry.word, entry.meaning, entry.example, entry.origin, entry.note].join(' ')
       );
-      if (haystack.includes(query)) matches.push(entry);
+      if (!haystack.includes(query)) continue;
+      // المطابقة من أول الكلمة تتقدّم على مطابقة المعنى.
+      scored.push({ entry: entry, rank: word.startsWith(query) ? 0 : (word.includes(query) ? 1 : 2) });
     }
 
-    if (!matches.length) {
+    if (!scored.length) {
       hideSuggestions();
       return;
     }
 
+    scored.sort(function (a, b) { return a.rank - b.rank; });
+    const matches = scored.slice(0, 5).map(function (item) { return item.entry; });
+
     suggestList.innerHTML = matches.map(function (entry) {
-      return '<li><a href="dialect.html?q=' + encodeURIComponent(entry.word) + '">' +
+      return '<li><a href="word/' + encodeURIComponent(entry.id) + '/">' +
         '<span class="home-suggest-word">' + Lisan.escapeHtml(entry.word) + '</span>' +
         '<span class="home-suggest-meaning">' + Lisan.escapeHtml(entry.meaning) + '</span>' +
         '</a></li>';
@@ -211,7 +217,7 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       const value = input.value.trim();
-      window.location.href = 'dialect.html' + (value ? '?q=' + encodeURIComponent(value) : '');
+      window.location.href = 'search.html' + (value ? '?q=' + encodeURIComponent(value) : '');
     });
 
     input.addEventListener('input', Lisan.debounce(renderSuggestions, 120));

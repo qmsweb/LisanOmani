@@ -1,0 +1,59 @@
+---
+layout: default
+nav: search
+title: "البحث — محكي عُمان"
+description: "بحث متقدم في مفردات محكي عُمان: بالكلمة أو المعنى، مع تصفية بالأصل اللغوي والمنطقة والنوع."
+scripts:
+  - /assets/js/search.js
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="مسار التصفح">
+      <a href="index.html">الرئيسة</a><span>›</span><span>البحث</span>
+    </nav>
+    <h1>البحث في المعجم</h1>
+    <p>ابحث بالكلمة أو بمعناها، وصفِّ النتائج بالأصل اللغوي والمنطقة والنوع.</p>
+  </div>
+</section>
+
+<section class="tool-shell">
+  <div class="container">
+    <form class="panel" id="search-form" role="search" action="search.html" method="get">
+      <div class="field">
+        <label for="search-q">الكلمة أو المعنى</label>
+        <input id="search-q" name="q" type="search" placeholder="اكتب كلمة أو معنى… باورة، خرده، نوط" autocomplete="off" enterkeyhint="search">
+      </div>
+
+      <div class="filter-bar">
+        <div class="field filter-region">
+          <label for="search-origin">الأصل اللغوي</label>
+          <select id="search-origin" name="origin">
+            <option value="">كل الأصول</option>
+          </select>
+        </div>
+        <div class="field filter-region">
+          <label for="search-region">المنطقة</label>
+          <select id="search-region" name="region">
+            <option value="">كل المناطق</option>
+          </select>
+        </div>
+        <div class="field filter-region">
+          <label for="search-type">النوع</label>
+          <select id="search-type" name="type">
+            <option value="">الكل</option>
+            <option value="دخيل">دخيل</option>
+            <option value="فصيح">فصيح</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-toolbar" style="margin-top:14px">
+        <span class="results-count"><b id="search-count">0</b> مفردة</span>
+        <button class="btn-ghost btn btn-sm" id="search-clear" type="button" hidden>مسح البحث</button>
+        <span class="small muted" id="search-note"></span>
+      </div>
+    </form>
+
+    <div id="search-results" class="entry-grid" aria-live="polite"></div>
+  </div>
+</section>

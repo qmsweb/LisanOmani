@@ -1,7 +1,7 @@
 - label: الرئيسة
   href: /
   nav: home
-- label: المعجم اللهجي
+- label: المعجم
   href: /dialect.html
   nav: dialect
 - label: الخريطة

@@ -8,7 +8,7 @@ layout: default
 <section class="page-head">
   <div class="container">
     <nav class="breadcrumbs" aria-label="مسار التصفح">
-      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><a href="{{ '/dialect.html' | relative_url }}">المعجم اللهجي</a><span>›</span><span aria-current="page">{{ w.word }}</span>
+      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><a href="{{ '/dialect.html' | relative_url }}">المعجم</a><span>›</span><span aria-current="page">{{ w.word }}</span>
     </nav>
   </div>
 </section>
@@ -85,7 +85,7 @@ layout: default
   "url": {{ page.canonical | jsonify }},
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": {{ "المعجم اللهجي — محكي عُمان" | jsonify }},
+    "name": {{ "المعجم — محكي عُمان" | jsonify }},
     "url": {{ "/dialect.html" | absolute_url | jsonify }}
   }
 }
