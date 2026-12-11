@@ -179,6 +179,32 @@
   text-align: start;
 }
 
+/* روابط الأقسام داخل الجواب: أزرار تُفتح لا مسارات نصية */
+.mk-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 4px 2px 0;
+  padding: 7px 13px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm, 7px);
+  background: var(--accent);
+  color: #fff;
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.mk-link-btn:hover,
+.mk-link-btn:focus-visible {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #fff;
+  outline: none;
+}
+
 /* جدول الإجابة (شبكة div: جدول على الشاشات الواسعة، بطاقات على الضيقة) */
 .mk-table-wrap {
   margin: 2px 0 10px;

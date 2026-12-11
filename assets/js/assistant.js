@@ -37,8 +37,27 @@
   }
 
   function inline(text) {
-    return escapeHtml(text)
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const links = [];
+    let out = String(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
+      links.push({ label: label, href: safeHref(href) });
+      return '\u0000' + (links.length - 1) + '\u0000';
+    });
+    out = escapeHtml(out).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return out.replace(/\u0000(\d+)\u0000/g, function (_, index) {
+      const link = links[Number(index)];
+      if (!link) return '';
+      if (!link.href) return escapeHtml(link.label);
+      return '<a class="mk-link-btn" href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a>';
+    }).replace(/<\/a>\s*[،,]\s*(?=<a class="mk-link-btn")/g, '</a> ');
+  }
+
+  // روابط داخلية فقط (/path/) أو خارجية http(s)؛ وما سواها يُعرض نصًّا.
+  function safeHref(href) {
+    const value = String(href || '').trim();
+    if (/^\/(?!\/)/.test(value)) return value;
+    if (/^https?:\/\//i.test(value)) return value;
+    if (/^[a-z0-9-]+(\/[a-z0-9-]+)*\/?$/i.test(value)) return '/' + value.replace(/^\/+/, '');
+    return '';
   }
 
   function cells(line) {
