@@ -452,7 +452,13 @@
     bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     padding-block: 8px;
   }
-  .mk-disclaimer { display: none; }
+  .mk-disclaimer {
+    display: block;
+    margin: 6px 0 0;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+  .mk-disclaimer-sub { display: none; }
 }
 
 .mk-sr-only {
