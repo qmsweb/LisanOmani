@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: 'Readex Pro';
-  src: url('/assets/fonts/readex/ReadexPro-var.woff2') format('woff2-variations');
+  src: url('../fonts/readex/ReadexPro-var.woff2') format('woff2-variations');
   font-weight: 160 700;
   font-style: normal;
   font-display: swap;
