@@ -7,7 +7,7 @@
 
     <nav class="header-nav" aria-label="التنقل الرئيسي">
       {%- for item in site.data.nav offset:1 limit:5 %}
-      <a href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      <a class="header-nav-item header-nav-{{ item.nav }}" href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
     </nav>
 

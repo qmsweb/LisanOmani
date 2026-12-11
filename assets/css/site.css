@@ -185,6 +185,27 @@ code {
   background: var(--accent);
 }
 
+/* المساعد: زرّ أحمر داخل شريط التنقل */
+.header-nav a.header-nav-assistant {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+.header-nav a.header-nav-assistant:hover {
+  background: var(--accent-ink);
+  color: #fff;
+}
+
+.header-nav a.header-nav-assistant[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+}
+
+.header-nav a.header-nav-assistant[aria-current="page"]::after { content: none; }
+
 @media (min-width: 900px) {
   .header-nav { display: flex; }
   .menu-btn { display: none; }
@@ -450,6 +471,17 @@ body.menu-open {
 
 .bottom-nav a[aria-current="page"] { color: var(--accent); }
 .bottom-nav a[aria-current="page"] .bottom-nav-icon { background: var(--accent-soft); }
+
+/* المساعد في المنتصف بزرّ أحمر دائم */
+.bottom-nav a.bottom-nav-assistant { color: var(--accent); font-weight: 600; }
+
+.bottom-nav a.bottom-nav-assistant .bottom-nav-icon,
+.bottom-nav a.bottom-nav-assistant[aria-current="page"] .bottom-nav-icon {
+  width: 40px;
+  height: 30px;
+  background: var(--accent);
+  color: #fff;
+}
 
 @media (max-width: 899.98px) {
   body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0)); }

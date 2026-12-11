@@ -7,12 +7,12 @@
 - label: الخريطة
   href: /map/
   nav: map
-- label: الأمثال
-  href: /proverbs/
-  nav: proverbs
 - label: المساعد الذكي
   href: /assistant/
   nav: assistant
+- label: الأمثال
+  href: /proverbs/
+  nav: proverbs
 - label: المصادر
   href: /sources/
   nav: sources
