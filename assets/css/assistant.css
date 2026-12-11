@@ -180,6 +180,19 @@
 }
 
 /* صفحة المساعد: عنوان أهدأ على الشاشات الواسعة */
+.assistant-head h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.assistant-tag {
+  font-size: .62em;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0;
+}
+
 @media (min-width: 900px) {
   .assistant-head h1 {
     font-size: clamp(1.55rem, 2.3vw, 1.95rem);
