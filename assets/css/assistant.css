@@ -192,6 +192,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
   margin: 4px 4px 2px 0;
   padding: 7px 13px;
   border: 1px solid var(--accent);

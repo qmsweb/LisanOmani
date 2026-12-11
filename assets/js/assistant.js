@@ -48,7 +48,7 @@
       if (!link) return '';
       if (!link.href) return escapeHtml(link.label);
       return '<a class="mk-link-btn" href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a>';
-    }).replace(/<\/a>\s*[،,]\s*(?=<a class="mk-link-btn")/g, '</a> ');
+    }).replace(/<\/a>\s*[،,·]\s*(?=<a class="mk-link-btn")/g, '</a> ');
   }
 
   // روابط داخلية فقط (/path/) أو خارجية http(s)؛ وما سواها يُعرض نصًّا.
