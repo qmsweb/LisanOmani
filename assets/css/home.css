@@ -319,17 +319,7 @@
   .home-row:hover .home-row-arrow svg { transform: translateX(-3px); }
 }
 
-/* دخول متتابع خفيف للقائمة التحريرية */
-.home-index li {
-  animation: rise .5s var(--ease-out) backwards;
-}
-.home-index li:nth-child(2) { animation-delay: .05s; }
-.home-index li:nth-child(3) { animation-delay: .1s; }
-.home-index li:nth-child(4) { animation-delay: .15s; }
-
 /* استجابة اللمس: ضغطة محسوسة بلا حركة زائدة */
-.home-row:active { background: rgba(163, 58, 43, .07); }
-
 @media (hover: none) {
   .home-pick:active { transform: scale(.995); transition: transform .12s var(--ease-out); }
 }
