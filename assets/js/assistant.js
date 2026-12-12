@@ -498,11 +498,13 @@
     // ننقل القائمة إلى body: الحاوية فيها تمويه/تحويل يجعل position:fixed نسبيًا لها لا للنافذة.
     if (modelMenu.parentElement !== document.body) document.body.appendChild(modelMenu);
     // القائمة تُفتح فوق مربع الكتابة: نحسب موضعها من الزر ونرفعها فوق المحرر كله.
+    const anchor = modelBtn.getBoundingClientRect();
     const composer = modelBtn.closest('.mk-composer') || modelBtn;
     const box = composer.getBoundingClientRect();
     const width = modelMenu.offsetWidth;
     const height = modelMenu.offsetHeight;
-    const left = Math.max(10, Math.min(window.innerWidth - width - 10, box.left));
+    // القائمة تُحاذى إلى يمين الزر (بداية السطر في RTL) لا إلى يسار المحرر.
+    const left = Math.max(10, Math.min(window.innerWidth - width - 10, anchor.right - width));
     const top = Math.max(10, box.top - height - 8);
     modelMenu.style.left = left + 'px';
     modelMenu.style.top = top + 'px';
