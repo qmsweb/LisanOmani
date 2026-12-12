@@ -216,7 +216,7 @@ code {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: var(--ink);
   min-width: 0;
@@ -224,6 +224,12 @@ code {
 .brand-logo {
   display: block;
   height: 32px;
+  width: auto;
+  flex: none;
+}
+.brand-mark {
+  display: block;
+  height: 30px;
   width: auto;
   flex: none;
 }
@@ -280,6 +286,7 @@ code {
   border-bottom: 1px solid var(--line);
 }
 .menu-brand .brand-logo { height: 30px; }
+.menu-brand .brand-mark { height: 30px; }
 
 .menu-close {
   flex: none;
@@ -1688,6 +1695,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .header-inner { padding-inline: 14px; gap: 8px; }
   .brand { gap: 8px; }
   .brand-logo { height: 26px; }
+  .brand-mark { height: 28px; }
   .menu-btn { width: 44px; height: 44px; margin-inline-start: -6px; }
   .site-menu .menu-links a { padding: 14px 20px; font-size: 1rem; }
 
