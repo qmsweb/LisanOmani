@@ -792,6 +792,8 @@ textarea { min-height: 140px; resize: vertical; }
   margin-bottom: 14px;
 }
 .results-count { font-size: .85rem; color: var(--muted); }
+.toolbar-advanced { margin-inline-start: auto; gap: 8px; }
+.toolbar-advanced svg { width: 17px; height: 17px; }
 .results-count b { color: var(--ink); font-weight: 600; }
 
 .results-grid {
