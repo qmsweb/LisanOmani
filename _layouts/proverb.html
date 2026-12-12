@@ -22,7 +22,11 @@ layout: default
 
       <p class="proverb-detail-meaning">مثل شعبي عماني</p>
 
-      <p class="word-source">المصدر: <a href="{{ '/sources/' | relative_url }}">{{ source_text }}</a></p>
+      {%- if p.sharh and p.sharh != '' %}
+      <p class="proverb-detail-sharh">{{ p.sharh }}</p>
+      {%- endif %}
+
+      <p class="word-source">الشرح{% if p.source_label and p.source_label != '' %} من: <strong>{{ p.source_label }}</strong>{% endif %}{% if src.url %} — <a href="{{ src.url }}" target="_blank" rel="noopener">المصدر</a>{% else %} — <a href="{{ '/sources/' | relative_url }}">المصادر</a>{% endif %}</p>
 
       <div class="word-share" aria-label="مشاركة المثل">
         <button type="button" class="btn word-share-btn" data-copy-link>نسخ الرابط</button>

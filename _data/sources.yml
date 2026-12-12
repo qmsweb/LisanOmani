@@ -11,5 +11,29 @@ samarrai:
 sablat-alarab:
   title: أمثال شعبية عمانية
   author: أعضاء منتدى سبلة العرب
-  where: منتدى سبلة العرب — om.s-oman.net، الموضوع رقم 128632
+  where: منتدى سبلة العرب — om.s-oman.net، الموضوع رقم 128632 (نصوص الأمثال فقط، دون شرح)
   short: سبلة العرب — الإنترنت
+jayakar:
+  title: 'العمانيون حكمهم وأمثالهم الشعبية'
+  author: لفتنانت كولونيل آي. إس. جي. جاياكا، ترجمة محمد أمين عبد الله
+  where: وزارة التراث القومي والثقافة، سلسلة «تراثنا»، الطبعة الثانية، سبتمبر 1980 — النص الكامل متاح في المكتبة الإباضية الرقمية
+  short: جاياكا، العمانيون حكمهم وأمثالهم (1980)
+  url: 'https://ibadi-library.pages.dev'
+mtwsf:
+  title: 'المتوصف — قاموس الأمثال العربية'
+  author: عبد الله بن دلموك
+  where: almtwssf.com — أمثال إماراتية خليجية، تُذكر عند تطابق الصيغة والمعنى مع المثل العماني
+  short: بن دلموك، المتوصف
+  url: 'https://almtwssf.com'
+fawry:
+  title: أمثال عمانية شعبية ومعانيها
+  author: صحيفة فوري
+  where: فوري — fawry.news، 2023
+  short: فوري (2023)
+  url: 'https://www.fawry.news/321934'
+foula:
+  title: 'الأمثال العُمانية — 45 مثلًا بمعانيها'
+  author: FoulaQuote
+  where: foulaquote.com — صفحة الأمثال العُمانية
+  short: FoulaQuote
+  url: 'https://foulaquote.com/proverb-categories'

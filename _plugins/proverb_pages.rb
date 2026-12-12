@@ -23,9 +23,15 @@ module MahkiOman
 
       items = entries.each_with_index.map do |entry, index|
         text = entry['text'].to_s
+        entry_source = (entry['source'] || source_key).to_s
+        entry_info = sources[entry_source] || source_info
         {
           'id' => slug(text),
           'text' => text,
+          'sharh' => entry['sharh'].to_s,
+          'source' => entry_source,
+          'source_label' => entry_info['short'].to_s,
+          'source_info' => entry_info,
           'index' => index
         }
       end
@@ -36,19 +42,19 @@ module MahkiOman
         page.data['layout'] = 'proverb'
         page.data['nav'] = 'proverbs'
         page.data['title'] = "«#{item['text']}» — #{site.config['title']}"
-        page.data['description'] = item['text']
+        page.data['description'] = item['sharh'].empty? ? item['text'] : item['sharh']
         page.data['og_type'] = 'article'
         page.data['canonical'] = "#{base}/proverb/#{item['id']}/"
         page.data['proverb'] = item
-        page.data['source_info'] = source_info
-        page.data['source_key'] = source_key
+        page.data['source_info'] = item['source_info']
+        page.data['source_key'] = item['source']
         page.data['prev_proverb'] = index.positive? ? items[index - 1] : nil
         page.data['next_proverb'] = (index + 1 < items.length) ? items[index + 1] : nil
         site.pages << page
       end
 
       # ملفات التقسيم: /data/proverbs/page-N.json
-      payload = items.map { |item| { 'id' => item['id'], 'text' => item['text'] } }
+      payload = items.map { |item| { 'id' => item['id'], 'text' => item['text'], 'sharh' => item['sharh'], 'source' => item['source'], 'source_label' => item['source_label'] } }
       pages = (payload.length.to_f / PER_PAGE).ceil
       (1..pages).each do |number|
         slice = payload[(number - 1) * PER_PAGE, PER_PAGE] || []

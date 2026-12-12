@@ -29,12 +29,20 @@
 
   function itemHtml(entry, index) {
     const href = window.Lisan.url('proverb/' + entry.id + '/');
+    const sharh = entry.sharh
+      ? `<p class="proverb-meaning">${escapeHtml(entry.sharh)}</p>`
+      : '';
+    const src = entry.source_label
+      ? `<span class="proverb-src">${escapeHtml(entry.source_label)}</span>`
+      : '';
     return `
         <article class="proverb">
           <div class="proverb-head">
             <span class="proverb-num">${String(index + 1).padStart(2, '0')}</span>
+            ${src}
           </div>
           <h2 class="proverb-text"><a href="${href}">${escapeHtml(entry.text)}</a></h2>
+          ${sharh}
         </article>`;
   }
 
@@ -118,7 +126,7 @@
     }
 
     const filtered = allEntries.filter(function (entry) {
-      return normalizeArabic(entry.text).includes(normalized);
+      return normalizeArabic([entry.text, entry.sharh, entry.source_label].join(' ')).includes(normalized);
     });
     count.textContent = filtered.length;
     updateMore(false);

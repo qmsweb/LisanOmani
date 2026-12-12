@@ -125,8 +125,9 @@
     if (!entry || !proverbBlock) return;
 
     proverbTitle.textContent = entry.text || '';
-    proverbMeaning.textContent = entry.meaning || '';
-    proverbMeaning.hidden = !entry.meaning;
+    const sharh = entry.sharh || entry.meaning || '';
+    proverbMeaning.textContent = sharh;
+    proverbMeaning.hidden = !sharh;
 
     if (entry.theme) {
       proverbTheme.textContent = entry.theme;
@@ -136,7 +137,9 @@
     }
 
     if (proverbLink) {
-      proverbLink.href = Lisan.url('proverbs/?q=' + encodeURIComponent(entry.theme || entry.text || ''));
+      proverbLink.href = entry.id
+        ? Lisan.url('proverb/' + encodeURIComponent(entry.id) + '/')
+        : Lisan.url('proverbs/?q=' + encodeURIComponent(entry.text || ''));
     }
 
     proverbBlock.hidden = false;

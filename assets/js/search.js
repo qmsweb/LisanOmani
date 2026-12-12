@@ -161,7 +161,7 @@
     // الأمثال
     const matchedProverbs = proverbs.filter(function (item) {
       if (!query) return true;
-      return normalizeArabic([item.text, item.meaning, item.theme].join(' ')).includes(query);
+      return normalizeArabic([item.text, item.sharh, item.meaning, item.theme, item.source_label].join(' ')).includes(query);
     });
 
     const total = words.length + matchedRegions.length + pages.length + matchedProverbs.length;
@@ -188,7 +188,8 @@
     blocks.push(group('المحافظات', matchedRegions.length, linkList(matchedRegions)));
     if (matchedProverbs.length) {
       blocks.push(group('الأمثال', matchedProverbs.length, linkList(matchedProverbs.map(function (item) {
-        return { href: 'proverbs/', title: item.text, desc: item.meaning || '' };
+        const desc = item.sharh || item.meaning || item.source_label || '';
+        return { href: 'proverb/' + item.id + '/', title: item.text, desc: desc.slice(0, 140) };
       }))));
     } else if (query && !proverbs.length) {
       blocks.push(`<section class="search-group">

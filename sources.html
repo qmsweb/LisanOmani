@@ -2,7 +2,7 @@
 layout: default
 nav: sources
 title: "المصادر — محكي عُمان"
-description: "مصادر مادة محكي عُمان: بحث لهجة صور، وكتاب السمرائي، وأمثال منتدى سبلة العرب."
+description: "مصادر مادة محكي عُمان: بحث لهجة صور، وكتاب السمرائي، ونصوص الأمثال وشروحها المنشورة."
 scripts:
   - /assets/js/counts.js
 footer: true
@@ -33,8 +33,20 @@ footer: true
           <div class="source-item">
             <h3 class="source-title"><a href="https://om.s-oman.net/showthread.php?t=128632" target="_blank" rel="noopener">أمثال شعبية عمانية — منتدى سبلة العرب</a></h3>
             <p class="muted source-meta">أعضاء منتدى سبلة العرب · الإنترنت · om.s-oman.net — الموضوع رقم 128632</p>
-            <p class="muted">مصدر الأمثال الشعبية في قسم <a href="{{ '/proverbs/' | relative_url }}">الأمثال</a>: جُمعت نصوصها من الموضوع، ونُقّحت شكليًا (توحيد المسافات والترقيم، وإزالة التكرار) دون تغيير نص المثل، واستُبعدت الأمثال ذات الألفاظ النابية. ما حجبه المنتدى من كلمات يظهر «…». النص كما ورد في نسخة مؤرشفة بتاريخ 2017-10-29 لأن الصفحة الحالية تحجب الزحف الآلي.</p>
-            <p class="source-count"><span class="badge">697 مثل</span> <span class="small muted">أمثال شعبية</span></p>
+            <p class="muted">مصدر <strong>نصوص</strong> الأمثال في قسم <a href="{{ '/proverbs/' | relative_url }}">الأمثال</a>: نُقّحت شكليًا (توحيد المسافات والترقيم، وإزالة التكرار) دون تغيير نص المثل. أُبقي هنا فقط ما وُجد له شرح منشور؛ والقائمة الكاملة (697 مثلًا) محفوظة في أرشيف المشروع. ما حجبه المنتدى من كلمات يظهر «…». النص كما ورد في نسخة مؤرشفة بتاريخ 2017-10-29.</p>
+            <p class="source-count"><span class="badge">{{ site.data.proverbs.entries | size }} مثلًا</span> <span class="small muted">مشروحة وموثّقة</span></p>
+          </div>
+
+          <div class="source-item">
+            <h3 class="source-title">شروح الأمثال</h3>
+            <p class="muted source-meta">مصادر الشروح المذكورة في كل صفحة مثل</p>
+            <p class="muted">اختيار الشرح مبني على مصدر منشور، ولا يُنشر شرح بلا مرجع. التوزيع: كتاب جاياكا ({{ site.data.proverbs.entries | where: "source", "jayakar" | size }})، قاموس المتوصف ({{ site.data.proverbs.entries | where: "source", "mtwsf" | size }})، FoulaQuote ({{ site.data.proverbs.entries | where: "source", "foula" | size }})، صحيفة فوري ({{ site.data.proverbs.entries | where: "source", "fawry" | size }}).</p>
+            <ul class="muted source-list">
+              <li><strong>لفتنانت كولونيل آي. إس. جي. جاياكا</strong>، «العمانيون حكمهم وأمثالهم الشعبية»، ترجمة محمد أمين عبد الله، وزارة التراث القومي والثقافة، سلسلة «تراثنا»، ط2، 1980 — النص الكامل على <a href="https://ibadi-library.pages.dev" target="_blank" rel="noopener">المكتبة الإباضية الرقمية</a>.</li>
+              <li><strong>عبد الله بن دلموك</strong>، <a href="https://almtwssf.com" target="_blank" rel="noopener">المتوصف — قاموس الأمثال العربية</a>: أمثال خليجية تُذكر عند تطابق الصيغة والمعنى.</li>
+              <li><a href="https://foulaquote.com/proverb-categories" target="_blank" rel="noopener">FoulaQuote</a> — صفحة الأمثال العُمانية (45 مثلًا بمعانيها).</li>
+              <li><a href="https://www.fawry.news/321934" target="_blank" rel="noopener">صحيفة فوري</a> — «أمثال عمانية شعبية ومعانيها»، 2023.</li>
+            </ul>
           </div>
 
           <div class="source-item">

@@ -536,3 +536,9 @@
   max-width: 640px;
   margin-inline: 0;
 }
+
+/* شرح المثل في الرئيسة: اقتصاص بعد خمسة أسطر */
+#home-proverb .home-pick-body {
+  max-height: 9.3em;
+  overflow: hidden;
+}
