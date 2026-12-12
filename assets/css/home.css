@@ -35,7 +35,7 @@
   position: absolute;
   width: var(--w, 60px);
   aspect-ratio: 330 / 450;
-  --t: calc(var(--w, 60px) * .18);
+  --t: calc(var(--w, 60px) * .2);
   transform-style: preserve-3d;
   will-change: transform;
   animation: hero-drift var(--dur, 22s) ease-in-out var(--delay, 0s) infinite alternate;
@@ -127,13 +127,13 @@
   background: linear-gradient(90deg, #52190f, #822b21 55%, #6f2519);
 }
 
-.f1 { --w: 72px; top: 4%; inset-inline-end: 3%; --o: .27; --rx: 16deg; --ry: -24deg; --rz: 4deg; --dx: -10px; --dy: 16px; --dur: 26s; }
-.f2 { --w: 46px; top: 20%; inset-inline-start: 7%; --o: .21; --rx: -12deg; --ry: 28deg; --rz: -6deg; --dx: 12px; --dy: -14px; --dur: 21s; --delay: -4s; }
-.f3 { --w: 34px; bottom: 6%; inset-inline-end: 22%; --o: .2; --rx: 20deg; --ry: 14deg; --rz: 8deg; --dx: 8px; --dy: -18px; --dur: 24s; --delay: -9s; }
-.f4 { --w: 52px; top: 48%; inset-inline-start: 1%; --o: .16; --rx: -18deg; --ry: -16deg; --rz: -10deg; --dx: 14px; --dy: 12px; --dur: 29s; --delay: -2s; }
-.f5 { --w: 38px; top: 68%; inset-inline-end: 9%; --o: .2; --rx: 14deg; --ry: 20deg; --rz: 6deg; --dx: -12px; --dy: -10px; --dur: 23s; --delay: -6s; }
-.f6 { --w: 50px; bottom: 18%; inset-inline-start: 13%; --o: .13; --rx: -14deg; --ry: -26deg; --rz: -4deg; --dx: 10px; --dy: 18px; --dur: 31s; --delay: -12s; }
-.f7 { --w: 28px; bottom: 4%; inset-inline-end: 6%; --o: .21; --rx: 22deg; --ry: 18deg; --rz: -8deg; --dx: -8px; --dy: -12px; --dur: 19s; --delay: -3s; }
+.f1 { --w: 72px; top: 4%; inset-inline-end: 3%; --o: .27; --rx: 24deg; --ry: -34deg; --rz: 4deg; --dx: -10px; --dy: 16px; --dur: 26s; }
+.f2 { --w: 46px; top: 20%; inset-inline-start: 7%; --o: .21; --rx: -16deg; --ry: 38deg; --rz: -6deg; --dx: 12px; --dy: -14px; --dur: 21s; --delay: -4s; }
+.f3 { --w: 34px; bottom: 6%; inset-inline-end: 22%; --o: .2; --rx: 24deg; --ry: 24deg; --rz: 8deg; --dx: 8px; --dy: -18px; --dur: 24s; --delay: -9s; }
+.f4 { --w: 52px; top: 48%; inset-inline-start: 1%; --o: .16; --rx: -22deg; --ry: -30deg; --rz: -10deg; --dx: 14px; --dy: 12px; --dur: 29s; --delay: -2s; }
+.f5 { --w: 38px; top: 68%; inset-inline-end: 9%; --o: .2; --rx: 18deg; --ry: 30deg; --rz: 6deg; --dx: -12px; --dy: -10px; --dur: 23s; --delay: -6s; }
+.f6 { --w: 50px; bottom: 18%; inset-inline-start: 13%; --o: .13; --rx: -18deg; --ry: -38deg; --rz: -4deg; --dx: 10px; --dy: 18px; --dur: 31s; --delay: -12s; }
+.f7 { --w: 28px; bottom: 4%; inset-inline-end: 6%; --o: .21; --rx: 26deg; --ry: 26deg; --rz: -8deg; --dx: -8px; --dy: -12px; --dur: 19s; --delay: -3s; }
 
 @keyframes hero-drift {
   0% {
