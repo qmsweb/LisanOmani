@@ -1,4 +1,4 @@
 ---
 permalink: /data/proverbs.json
 ---
-{"note":{{ site.data.proverbs.note | jsonify }},"entries":[]}
+{"note":{{ site.data.proverbs.note | jsonify }},"source":{{ site.data.proverbs.source | jsonify }},"entries":{{ site.data.proverbs.entries | jsonify }}}

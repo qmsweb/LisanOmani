@@ -126,6 +126,7 @@
 
     proverbTitle.textContent = entry.text || '';
     proverbMeaning.textContent = entry.meaning || '';
+    proverbMeaning.hidden = !entry.meaning;
 
     if (entry.theme) {
       proverbTheme.textContent = entry.theme;

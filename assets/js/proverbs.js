@@ -8,7 +8,10 @@
   const list = document.getElementById('proverb-list');
   const count = document.getElementById('proverb-count');
 
+  const PAGE_SIZE = 60;
   let entries = [];
+  let filtered = [];
+  let shown = 0;
 
   function showSkeletons() {
     list.innerHTML = Array.from({ length: 5 }, function () {
@@ -22,9 +25,58 @@
     }).join('');
   }
 
+  function itemHtml(entry, index) {
+    const theme = entry.theme
+      ? `<span class="badge badge-soft">${escapeHtml(entry.theme)}</span>`
+      : '';
+    const meaning = entry.meaning
+      ? `<p class="proverb-meaning">${escapeHtml(entry.meaning)}</p>`
+      : '';
+    return `
+        <article class="proverb">
+          <div class="proverb-head">
+            <span class="proverb-num">${String(index + 1).padStart(2, '0')}</span>
+            ${theme}
+          </div>
+          <h2 class="proverb-text">${escapeHtml(entry.text)}</h2>
+          ${meaning}
+        </article>`;
+  }
+
+  function appendPage() {
+    const slice = filtered.slice(shown, shown + PAGE_SIZE);
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = slice.map(function (entry, offset) {
+      return itemHtml(entry, shown + offset);
+    }).join('');
+    while (wrapper.firstChild) list.appendChild(wrapper.firstChild);
+    shown += slice.length;
+    updateMore();
+  }
+
+  function updateMore() {
+    let more = document.getElementById('proverb-more');
+    if (shown >= filtered.length) {
+      if (more) more.remove();
+      return;
+    }
+    if (!more) {
+      more = document.createElement('div');
+      more.id = 'proverb-more';
+      more.className = 'proverb-more';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-ghost';
+      btn.textContent = 'عرض المزيد';
+      btn.addEventListener('click', appendPage);
+      more.appendChild(btn);
+      list.parentNode.insertBefore(more, list.nextSibling);
+    }
+  }
+
   function render() {
     const query = normalizeArabic(input.value);
-    const filtered = entries.filter(function (entry) {
+    filtered = entries.filter(function (entry) {
       if (!query) return true;
       return normalizeArabic([entry.text, entry.meaning, entry.theme].join(' ')).includes(query);
     });
@@ -38,22 +90,14 @@
     }
 
     if (!filtered.length) {
-      list.innerHTML = '<div class="empty-state"><b>لا توجد نتائج</b>جرّب كلمة من المثل أو موضوعه.</div>';
+      list.innerHTML = '<div class="empty-state"><b>لا توجد نتائج</b>جرّب كلمة من المثل.</div>';
       list.classList.add('is-ready');
       return;
     }
 
-    list.innerHTML = filtered.map(function (entry, index) {
-      return `
-        <article class="proverb">
-          <div class="proverb-head">
-            <span class="proverb-num">${String(index + 1).padStart(2, '0')}</span>
-            <span class="badge badge-soft">${escapeHtml(entry.theme)}</span>
-          </div>
-          <h2 class="proverb-text">${escapeHtml(entry.text)}</h2>
-          <p class="proverb-meaning">${escapeHtml(entry.meaning)}</p>
-        </article>`;
-    }).join('');
+    list.innerHTML = '';
+    shown = 0;
+    appendPage();
     list.classList.add('is-ready');
   }
 

@@ -1486,6 +1486,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .proverb-num { color: #b3b6ad; font-size: .78rem; }
 .proverb-text { margin: 0 0 8px; font-size: 1.12rem; font-weight: 600; line-height: 1.8; }
 .proverb-meaning { margin: 0; color: var(--muted); font-size: .9rem; }
+.proverb-more { display: flex; justify-content: center; margin-top: 18px; }
 
 /* ============================================================
    الخريطة
