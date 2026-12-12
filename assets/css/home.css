@@ -26,42 +26,134 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  perspective: 900px;
-  perspective-origin: 50% 40%;
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
 }
+
+/* الشعار قرص/كتاب مجسّم: وجهان + أربعة أضلاع عمق */
 .hero-float {
   position: absolute;
-  opacity: .14;
+  width: var(--w, 60px);
+  aspect-ratio: 330 / 450;
+  --t: calc(var(--w, 60px) * .18);
+  transform-style: preserve-3d;
   will-change: transform;
-  filter: drop-shadow(0 14px 20px rgba(163, 58, 43, .16));
   animation: hero-drift var(--dur, 22s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.hf-card {
+  position: absolute;
+  inset: 0;
   transform-style: preserve-3d;
 }
-.f1 { width: 86px; top: 4%; inset-inline-end: 3%; opacity: .18; --rx: 14deg; --ry: -20deg; --rz: 4deg; --dx: -10px; --dy: 16px; --dur: 26s; }
-.f2 { width: 54px; top: 20%; inset-inline-start: 7%; --rx: -10deg; --ry: 24deg; --rz: -6deg; --dx: 12px; --dy: -14px; --dur: 21s; --delay: -4s; opacity: .13; }
-.f3 { width: 38px; bottom: 6%; inset-inline-end: 22%; --rx: 18deg; --ry: 12deg; --rz: 8deg; --dx: 8px; --dy: -18px; --dur: 24s; --delay: -9s; opacity: .12; }
-.f4 { width: 64px; top: 48%; inset-inline-start: 1%; --rx: -16deg; --ry: -14deg; --rz: -10deg; --dx: 14px; --dy: 12px; --dur: 29s; --delay: -2s; opacity: .1; }
-.f5 { width: 44px; top: 68%; inset-inline-end: 9%; --rx: 12deg; --ry: 18deg; --rz: 6deg; --dx: -12px; --dy: -10px; --dur: 23s; --delay: -6s; opacity: .12; }
-.f6 { width: 62px; bottom: 18%; inset-inline-start: 13%; --rx: -12deg; --ry: -22deg; --rz: -4deg; --dx: 10px; --dy: 18px; --dur: 31s; --delay: -12s; opacity: .07; filter: blur(.6px) drop-shadow(0 18px 22px rgba(163, 58, 43, .12)); }
-.f7 { width: 32px; bottom: 4%; inset-inline-end: 6%; --rx: 20deg; --ry: 16deg; --rz: -8deg; --dx: -8px; --dy: -12px; --dur: 19s; --delay: -3s; opacity: .13; }
+
+.hf-face {
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/brand-mark.png");
+  background-position: center;
+  background-size: 155.2% 113.8%;
+  background-repeat: no-repeat;
+  backface-visibility: hidden;
+}
+
+.hf-front {
+  opacity: var(--o, .16);
+  transform: translateZ(calc(var(--t) / 2));
+}
+
+/* لمعان خفيف على الوجه الأمامي يعطي إحساس السطح */
+.hf-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 46%, rgba(80, 24, 16, .10));
+}
+
+.hf-back {
+  opacity: calc(var(--o, .16) * .82);
+  transform: translateZ(calc(var(--t) / -2)) rotateY(180deg);
+  background-image:
+    linear-gradient(rgba(88, 28, 20, .55), rgba(88, 28, 20, .55)),
+    url("../img/brand-mark.png");
+  background-size: 100% 100%, 155.2% 113.8%;
+  background-position: center, center;
+}
+
+.hf-edge {
+  position: absolute;
+  opacity: calc(var(--o, .16) * 1.15);
+  background: linear-gradient(90deg, #6f2519, #a8382a 46%, #7d2b20);
+}
+
+.hf-top,
+.hf-bottom {
+  left: 0;
+  width: 100%;
+  height: var(--t);
+}
+
+.hf-top {
+  top: 0;
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--t) / 2)) rotateX(-90deg);
+  background: linear-gradient(90deg, #8d3124, #c04936 52%, #7d2b20);
+}
+
+.hf-bottom {
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--t) / 2)) rotateX(90deg);
+  background: linear-gradient(90deg, #5c1e14, #7d2b20 52%, #52190f);
+}
+
+.hf-left,
+.hf-right {
+  top: 0;
+  height: 100%;
+  width: var(--t);
+}
+
+.hf-left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: translateZ(calc(var(--t) / 2)) rotateY(90deg);
+}
+
+.hf-right {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: translateZ(calc(var(--t) / 2)) rotateY(-90deg);
+  background: linear-gradient(90deg, #52190f, #822b21 55%, #6f2519);
+}
+
+.f1 { --w: 72px; top: 4%; inset-inline-end: 3%; --o: .27; --rx: 16deg; --ry: -24deg; --rz: 4deg; --dx: -10px; --dy: 16px; --dur: 26s; }
+.f2 { --w: 46px; top: 20%; inset-inline-start: 7%; --o: .21; --rx: -12deg; --ry: 28deg; --rz: -6deg; --dx: 12px; --dy: -14px; --dur: 21s; --delay: -4s; }
+.f3 { --w: 34px; bottom: 6%; inset-inline-end: 22%; --o: .2; --rx: 20deg; --ry: 14deg; --rz: 8deg; --dx: 8px; --dy: -18px; --dur: 24s; --delay: -9s; }
+.f4 { --w: 52px; top: 48%; inset-inline-start: 1%; --o: .16; --rx: -18deg; --ry: -16deg; --rz: -10deg; --dx: 14px; --dy: 12px; --dur: 29s; --delay: -2s; }
+.f5 { --w: 38px; top: 68%; inset-inline-end: 9%; --o: .2; --rx: 14deg; --ry: 20deg; --rz: 6deg; --dx: -12px; --dy: -10px; --dur: 23s; --delay: -6s; }
+.f6 { --w: 50px; bottom: 18%; inset-inline-start: 13%; --o: .13; --rx: -14deg; --ry: -26deg; --rz: -4deg; --dx: 10px; --dy: 18px; --dur: 31s; --delay: -12s; }
+.f7 { --w: 28px; bottom: 4%; inset-inline-end: 6%; --o: .21; --rx: 22deg; --ry: 18deg; --rz: -8deg; --dx: -8px; --dy: -12px; --dur: 19s; --delay: -3s; }
 
 @keyframes hero-drift {
-  from {
+  0% {
     transform: translate3d(0, 0, 0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
   }
-  to {
-    transform: translate3d(var(--dx), var(--dy), 46px) rotateX(calc(var(--rx) * -1)) rotateY(calc(var(--ry) * -0.6)) rotateZ(calc(var(--rz) * -1));
+  50% {
+    transform: translate3d(calc(var(--dx) / 2), calc(var(--dy) / 2), 24px) rotateX(calc(var(--rx) * -.2)) rotateY(calc(var(--ry) * .25)) rotateZ(var(--rz));
+  }
+  100% {
+    transform: translate3d(var(--dx), var(--dy), 48px) rotateX(calc(var(--rx) * -1)) rotateY(calc(var(--ry) * -0.9)) rotateZ(calc(var(--rz) * -1));
   }
 }
 
 @media (max-width: 640px) {
-  .hero-float { opacity: .1; }
-  .f1 { width: 56px; }
-  .f2 { width: 40px; }
-  .f3 { width: 30px; }
-  .f4 { width: 36px; top: 34%; inset-inline-start: 2%; opacity: .1; }
+  .f1 { --w: 52px; --o: .16; }
+  .f2 { --w: 36px; --o: .13; }
+  .f3 { --w: 26px; --o: .13; }
+  .f4 { --w: 34px; top: 34%; inset-inline-start: 2%; --o: .12; }
   .f6, .f7 { display: none; }
-  .f5 { width: 34px; }
+  .f5 { --w: 30px; --o: .13; }
 }
 
 @media (prefers-reduced-motion: reduce) {
