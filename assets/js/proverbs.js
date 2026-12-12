@@ -146,9 +146,6 @@
     }
 
     fetchJSON(window.Lisan.url('data/proverbs/page-1.json')).then(function (data) {
-      const noteEl = document.getElementById('proverb-note');
-      if (noteEl && data.note) noteEl.textContent = data.note;
-
       if (query) {
         renderFiltered();
         return;
