@@ -1460,6 +1460,11 @@ tbody tr:last-child td { border-bottom: 0; }
   .word-share .btn { flex: 1 1 auto; }
 }
 
+/* صفحة سياسة الخصوصية */
+.policy-panel h2 { margin: 22px 0 6px; font-size: 1.02rem; font-weight: 600; }
+.policy-panel h2:first-child { margin-top: 0; }
+.policy-panel p { margin: 0; color: var(--muted); line-height: 1.95; font-size: .95rem; }
+
 /* ============================================================
    الأمثال
    ============================================================ */

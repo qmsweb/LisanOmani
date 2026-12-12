@@ -499,22 +499,3 @@
   restoreThread();
   announce('المساعد جاهز.');
 })();
-
-/* سياسة الخصوصية: تُفتح في نافذة داخل الصفحة نفسها */
-(function () {
-  const dialog = document.getElementById('mk-privacy');
-  const opener = document.getElementById('mk-privacy-open');
-  if (!dialog || !opener || typeof dialog.showModal !== 'function') return;
-
-  opener.addEventListener('click', function (event) {
-    event.preventDefault();
-    dialog.showModal();
-  });
-
-  dialog.addEventListener('click', function (event) {
-    if (event.target === dialog) dialog.close();
-  });
-
-  const closeBtn = dialog.querySelector('.mk-privacy-close');
-  if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
-})();
