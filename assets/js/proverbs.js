@@ -1,4 +1,4 @@
-/* الأمثال — عرض وبحث */
+/* الأمثال — عرض مقسّم يُجلب من السيرفر، وبحث محلي */
 (function () {
   'use strict';
 
@@ -8,55 +8,39 @@
   const list = document.getElementById('proverb-list');
   const count = document.getElementById('proverb-count');
 
-  const PAGE_SIZE = 60;
-  let entries = [];
-  let filtered = [];
-  let shown = 0;
+  const PAGE_SIZE = 30;
+
+  let loadedPage = 0;
+  let totalPages = 1;
+  let loading = false;
+  let allEntries = null;
+  let query = '';
 
   function showSkeletons() {
-    list.innerHTML = Array.from({ length: 5 }, function () {
+    list.innerHTML = Array.from({ length: 3 }, function () {
       return `
         <div class="skeleton-card" aria-hidden="true">
           <div class="skeleton skeleton-line skeleton-line-label"></div>
           <div class="skeleton skeleton-line skeleton-line-title"></div>
-          <div class="skeleton skeleton-line"></div>
           <div class="skeleton skeleton-line skeleton-line-short"></div>
         </div>`;
     }).join('');
   }
 
   function itemHtml(entry, index) {
-    const theme = entry.theme
-      ? `<span class="badge badge-soft">${escapeHtml(entry.theme)}</span>`
-      : '';
-    const meaning = entry.meaning
-      ? `<p class="proverb-meaning">${escapeHtml(entry.meaning)}</p>`
-      : '';
+    const href = window.Lisan.url('proverb/' + entry.id + '/');
     return `
         <article class="proverb">
           <div class="proverb-head">
             <span class="proverb-num">${String(index + 1).padStart(2, '0')}</span>
-            ${theme}
           </div>
-          <h2 class="proverb-text">${escapeHtml(entry.text)}</h2>
-          ${meaning}
+          <h2 class="proverb-text"><a href="${href}">${escapeHtml(entry.text)}</a></h2>
         </article>`;
   }
 
-  function appendPage() {
-    const slice = filtered.slice(shown, shown + PAGE_SIZE);
-    const wrapper = document.createElement('div');
-    wrapper.innerHTML = slice.map(function (entry, offset) {
-      return itemHtml(entry, shown + offset);
-    }).join('');
-    while (wrapper.firstChild) list.appendChild(wrapper.firstChild);
-    shown += slice.length;
-    updateMore();
-  }
-
-  function updateMore() {
+  function updateMore(hasMore) {
     let more = document.getElementById('proverb-more');
-    if (shown >= filtered.length) {
+    if (!hasMore) {
       if (more) more.remove();
       return;
     }
@@ -68,53 +52,120 @@
       btn.type = 'button';
       btn.className = 'btn btn-ghost';
       btn.textContent = 'عرض المزيد';
-      btn.addEventListener('click', appendPage);
+      btn.addEventListener('click', function () {
+        loadPage(loadedPage + 1, true);
+      });
       more.appendChild(btn);
       list.parentNode.insertBefore(more, list.nextSibling);
     }
+    const btn = more.querySelector('button');
+    if (btn) {
+      btn.disabled = loading;
+      btn.textContent = loading ? 'جارٍ التحميل…' : 'عرض المزيد';
+    }
   }
 
-  function render() {
-    const query = normalizeArabic(input.value);
-    filtered = entries.filter(function (entry) {
-      if (!query) return true;
-      return normalizeArabic([entry.text, entry.meaning, entry.theme].join(' ')).includes(query);
-    });
+  function loadPage(number, append) {
+    if (loading) return;
+    loading = true;
+    if (!append) showSkeletons();
+    updateMore(true);
 
-    count.textContent = filtered.length;
+    fetchJSON(window.Lisan.url('data/proverbs/page-' + number + '.json')).then(function (data) {
+      const entries = data.entries || [];
+      totalPages = data.pages || 1;
+      loadedPage = number;
 
-    if (!entries.length) {
-      list.innerHTML = '<div class="empty-state"><b>لم تُدخل الأمثال بعد</b>يُضاف قسم الأمثال في مرحلة لاحقة، بعد توثيق المادة من مصادرها.</div>';
+      const offset = append ? (number - 1) * PAGE_SIZE : 0;
+      const html = entries.map(function (entry, index) {
+        return itemHtml(entry, offset + index);
+      }).join('');
+
+      if (append) {
+        list.insertAdjacentHTML('beforeend', html);
+      } else {
+        list.innerHTML = html;
+      }
       list.classList.add('is-ready');
+      count.textContent = data.total || entries.length;
+      loading = false;
+      updateMore(number < totalPages);
+    }).catch(function (error) {
+      loading = false;
+      updateMore(false);
+      list.innerHTML = '<div class="error-state">' + escapeHtml(error.message) + '</div>';
+    });
+  }
+
+  function renderFiltered() {
+    const normalized = normalizeArabic(query);
+    if (!normalized) {
+      loadedPage = 0;
+      allEntries = null;
+      loadPage(1, false);
       return;
     }
+
+    if (!allEntries) {
+      showSkeletons();
+      fetchJSON(window.Lisan.url('data/proverbs/all.json')).then(function (data) {
+        allEntries = data.entries || [];
+        renderFiltered();
+      }).catch(function (error) {
+        list.innerHTML = '<div class="error-state">' + escapeHtml(error.message) + '</div>';
+      });
+      return;
+    }
+
+    const filtered = allEntries.filter(function (entry) {
+      return normalizeArabic(entry.text).includes(normalized);
+    });
+    count.textContent = filtered.length;
+    updateMore(false);
 
     if (!filtered.length) {
       list.innerHTML = '<div class="empty-state"><b>لا توجد نتائج</b>جرّب كلمة من المثل.</div>';
-      list.classList.add('is-ready');
       return;
     }
 
-    list.innerHTML = '';
-    shown = 0;
-    appendPage();
+    list.innerHTML = filtered.map(itemHtml).join('');
     list.classList.add('is-ready');
+  }
+
+  function onSearch() {
+    query = input.value.trim();
+    renderFiltered();
   }
 
   function init() {
     showSkeletons();
-    fetchJSON(window.Lisan.url('data/proverbs.json')).then(function (data) {
-      entries = data.entries || [];
+    const q = getParam('q');
+    if (q) {
+      input.value = q;
+      query = q;
+    }
+
+    fetchJSON(window.Lisan.url('data/proverbs/page-1.json')).then(function (data) {
       const noteEl = document.getElementById('proverb-note');
       if (noteEl && data.note) noteEl.textContent = data.note;
-      const q = getParam('q');
-      if (q) input.value = q;
-      render();
+
+      if (query) {
+        renderFiltered();
+        return;
+      }
+
+      const entries = data.entries || [];
+      totalPages = data.pages || 1;
+      loadedPage = 1;
+      list.innerHTML = entries.map(itemHtml).join('');
+      list.classList.add('is-ready');
+      count.textContent = data.total || entries.length;
+      updateMore(totalPages > 1);
     }).catch(function (error) {
       list.innerHTML = '<div class="error-state">' + escapeHtml(error.message) + '</div>';
     });
   }
 
-  input.addEventListener('input', debounce(render, 120));
+  input.addEventListener('input', debounce(onSearch, 250));
   init();
 })();

@@ -1,0 +1,85 @@
+require 'digest'
+require 'json'
+
+# يولّد لكل مثل صفحة مستقلة على /proverb/<id>/، وملفات JSON مقسّمة على 30 لصفحة الأمثال.
+module MahkiOman
+  class ProverbPages < Jekyll::Generator
+    safe true
+    priority :low
+
+    PER_PAGE = 30
+
+    def slug(text)
+      Digest::MD5.hexdigest(text)[0, 8]
+    end
+
+    def generate(site)
+      proverbs = site.data['proverbs'] || {}
+      entries = proverbs['entries'] || []
+      sources = site.data['sources'] || {}
+      source_key = proverbs['source']
+      source_info = sources[source_key] || {}
+      base = site.config['url'].to_s.chomp('/')
+
+      items = entries.each_with_index.map do |entry, index|
+        text = entry['text'].to_s
+        {
+          'id' => slug(text),
+          'text' => text,
+          'index' => index
+        }
+      end
+
+      # صفحات الأمثال
+      items.each_with_index do |item, index|
+        page = Jekyll::PageWithoutAFile.new(site, site.source, File.join('proverb', item['id']), 'index.html')
+        page.data['layout'] = 'proverb'
+        page.data['nav'] = 'proverbs'
+        page.data['title'] = "«#{item['text']}» — #{site.config['title']}"
+        page.data['description'] = item['text']
+        page.data['og_type'] = 'article'
+        page.data['canonical'] = "#{base}/proverb/#{item['id']}/"
+        page.data['proverb'] = item
+        page.data['source_info'] = source_info
+        page.data['source_key'] = source_key
+        page.data['prev_proverb'] = index.positive? ? items[index - 1] : nil
+        page.data['next_proverb'] = (index + 1 < items.length) ? items[index + 1] : nil
+        site.pages << page
+      end
+
+      # ملفات التقسيم: /data/proverbs/page-N.json
+      payload = items.map { |item| { 'id' => item['id'], 'text' => item['text'] } }
+      pages = (payload.length.to_f / PER_PAGE).ceil
+      (1..pages).each do |number|
+        slice = payload[(number - 1) * PER_PAGE, PER_PAGE] || []
+        body = JSON.generate({
+          'page' => number,
+          'pages' => pages,
+          'total' => payload.length,
+          'has_more' => number < pages,
+          'note' => proverbs['note'],
+          'source' => source_key,
+          'source_label' => source_info['short'],
+          'entries' => slice
+        })
+        json_page = Jekyll::PageWithoutAFile.new(site, site.source, File.join('data', 'proverbs'), "page-#{number}.json")
+        json_page.content = body
+        json_page.data['layout'] = nil
+        json_page.data['sitemap'] = false
+        site.pages << json_page
+      end
+
+      # فهرس كامل للبحث المحلي
+      all_page = Jekyll::PageWithoutAFile.new(site, site.source, File.join('data', 'proverbs'), 'all.json')
+      all_page.content = JSON.generate({
+        'total' => payload.length,
+        'source' => source_key,
+        'source_label' => source_info['short'],
+        'entries' => payload
+      })
+      all_page.data['layout'] = nil
+      all_page.data['sitemap'] = false
+      site.pages << all_page
+    end
+  end
+end
