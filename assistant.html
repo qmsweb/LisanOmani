@@ -1,74 +1,25 @@
 ---
-layout: default
-nav: assistant
-title: "المساعد — محكي عُمان"
-description: "اسأل عن مفردة عمانية: معناها وأصلها اللغوي والمنطقة التي وُثّقت فيها، من بيانات المعجم."
-extra_css:
-  - /assets/css/assistant.css
-scripts:
-  - /assets/js/assistant-config.js
-  - /assets/js/assistant.js
+layout: null
+permalink: /assistant/
+sitemap: false
 ---
-<section class="page-head assistant-head">
-  <div class="container">
-    <h1>المساعد <span class="assistant-tag">تجريبي</span></h1>
-    <button class="mk-reset" id="mk-new" type="button">محادثة جديدة</button>
-  </div>
-</section>
-
-<section class="mk-chat">
-  <div class="container">
-    <div class="mk-shell" id="mk-app">
-      <div class="mk-thread" id="mk-main">
-        <section class="mk-empty" id="mk-empty" aria-labelledby="mk-empty-title">
-          <h2 class="mk-empty-title" id="mk-empty-title">ابدأ بالسؤال</h2>
-          <div class="mk-suggestions" id="mk-suggestions">
-            <button class="mk-suggestion" type="button" data-ask="ما معنى باوره؟">معنى مفردة</button>
-            <button class="mk-suggestion" type="button" data-ask="من أي لغة جاءت كلمة خرده؟">أصل المفردة</button>
-            <button class="mk-suggestion" type="button" data-ask="ما الفرق بين أربي وآردي؟">مقارنة</button>
-            <button class="mk-suggestion" type="button" data-ask="كم مفردة فارسية في المعجم وما أمثلتها؟">إحصاء الأصول</button>
-            <button class="mk-suggestion" type="button" data-ask="أي المفردات وُثّقت في صور؟">مفردات منطقة</button>
-          </div>
-          <p class="mk-empty-hint">
-            يجيب من معجم محكي عُمان ويذكر مصدر كل مفردة؛ لا يخمّن خارج البيانات.
-          </p>
-        </section>
-
-        <div class="mk-messages" id="mk-messages"></div>
-        <div class="mk-sr-only" id="mk-live" role="status" aria-live="polite" aria-atomic="true"></div>
-      </div>
-
-      <div class="mk-composer-shell">
-        <div class="mk-composer-width">
-          <div class="mk-alert" id="mk-alert" role="alert" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
-            <span id="mk-alert-text"></span>
-          </div>
-
-          <form class="mk-composer" id="mk-form" autocomplete="off">
-            <label class="mk-sr-only" for="mk-input">سؤالك إلى محكي عُمان</label>
-            <textarea class="mk-input" id="mk-input" name="message" rows="1" maxlength="1500" placeholder="اسأل"></textarea>
-
-            <div class="mk-composer-actions">
-              <button class="mk-stop" id="mk-stop" type="button" hidden>
-                <span class="mk-stop-square" aria-hidden="true"></span>
-                <span class="mk-sr-only">إيقاف</span>
-              </button>
-              <button class="mk-send" id="mk-send" type="submit" aria-label="إرسال السؤال" title="إرسال">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
-              </button>
-            </div>
-          </form>
-
-          <p class="mk-disclaimer">
-            المساعد في محكي عُمان قد تنتج عنه أخطاء.
-            <span class="mk-disclaimer-sub" id="mk-disclaimer-sub"></span>
-            <span class="mk-privacy-line">باستعمالك للمساعد الذكي فإنك توافق على <a class="mk-privacy-link" href="{{ '/privacy/' | relative_url }}">سياسة الخصوصية</a>.</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>المساعد — محكي عُمان</title>
+  <link rel="canonical" href="{{ '/ai/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/ai/' | relative_url }}">
+  <script>location.replace("{{ '/ai/' | relative_url }}" + location.search + location.hash);</script>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f6f2; color: #222; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    p { font-size: 1rem; }
+    a { color: #a33a2b; }
+  </style>
+</head>
+<body>
+  <p>يُحوَّل المساعد إلى <a href="{{ '/ai/' | relative_url }}">/ai/</a>…</p>
+</body>
+</html>
