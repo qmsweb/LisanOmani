@@ -40,14 +40,6 @@ scripts:
 
       <div class="mk-composer-shell">
         <div class="mk-composer-width">
-          <div class="mk-power" role="group" aria-labelledby="mk-power-label">
-            <span class="mk-power-label" id="mk-power-label">قوة النموذج</span>
-            <div class="mk-power-seg">
-              <button class="mk-power-btn" type="button" data-mode="fast" aria-pressed="false">سريع</button>
-              <button class="mk-power-btn is-active" type="button" data-mode="medium" aria-pressed="true">متوسط</button>
-            </div>
-          </div>
-
           <div class="mk-alert" id="mk-alert" role="alert" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
             <span id="mk-alert-text"></span>
@@ -56,6 +48,25 @@ scripts:
           <form class="mk-composer" id="mk-form" autocomplete="off">
             <label class="mk-sr-only" for="mk-input">سؤالك إلى محكي عُمان</label>
             <textarea class="mk-input" id="mk-input" name="message" rows="1" maxlength="1500" placeholder="اسأل"></textarea>
+
+            <div class="mk-model" id="mk-model">
+              <button class="mk-model-btn" id="mk-model-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mk-model-menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+                <span id="mk-model-label">سريع</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mk-model-menu" id="mk-model-menu" role="menu" aria-labelledby="mk-model-btn" hidden>
+                <p class="mk-model-title">قوة النموذج</p>
+                <button class="mk-model-option" type="button" role="menuitemradio" data-mode="fast" aria-checked="true">
+                  <span>سريع</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+                </button>
+                <button class="mk-model-option" type="button" role="menuitemradio" data-mode="medium" aria-checked="false">
+                  <span>متوسط</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+                </button>
+              </div>
+            </div>
 
             <div class="mk-composer-actions">
               <button class="mk-stop" id="mk-stop" type="button" hidden>

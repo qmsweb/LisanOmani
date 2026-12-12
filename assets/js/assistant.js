@@ -23,8 +23,11 @@
 
   if (!log || !form || !input) return;
 
-  const state = { messages: [], streaming: false, controller: null, mode: 'medium' };
-  const powerBtns = Array.from(document.querySelectorAll('.mk-power-btn'));
+  const state = { messages: [], streaming: false, controller: null, mode: 'fast' };
+  const modelBtn = document.getElementById('mk-model-btn');
+  const modelMenu = document.getElementById('mk-model-menu');
+  const modelLabel = document.getElementById('mk-model-label');
+  const modelOptions = Array.from(document.querySelectorAll('.mk-model-option'));
   const MODE_KEY = 'mahki.assistant.mode.v1';
   const DEFAULT_NOTE = quotaNote ? quotaNote.textContent : '';
   const STORE_KEY = 'mahki.assistant.thread.v1';
@@ -487,27 +490,67 @@
     });
   }
 
+  function setMenu(open) {
+    if (!modelMenu || !modelBtn) return;
+    modelMenu.hidden = !open;
+    modelBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) return;
+    // ننقل القائمة إلى body: الحاوية فيها تمويه/تحويل يجعل position:fixed نسبيًا لها لا للنافذة.
+    if (modelMenu.parentElement !== document.body) document.body.appendChild(modelMenu);
+    // القائمة تُفتح فوق مربع الكتابة: نحسب موضعها من الزر ونرفعها فوق المحرر كله.
+    const composer = modelBtn.closest('.mk-composer') || modelBtn;
+    const box = composer.getBoundingClientRect();
+    const width = modelMenu.offsetWidth;
+    const height = modelMenu.offsetHeight;
+    const left = Math.max(10, Math.min(window.innerWidth - width - 10, box.left));
+    const top = Math.max(10, box.top - height - 8);
+    modelMenu.style.left = left + 'px';
+    modelMenu.style.top = top + 'px';
+  }
+
   function applyMode(mode) {
-    powerBtns.forEach(function (btn) {
-      const active = btn.getAttribute('data-mode') === mode;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    state.mode = mode === 'medium' ? 'medium' : 'fast';
+    if (modelLabel) modelLabel.textContent = state.mode === 'fast' ? 'سريع' : 'متوسط';
+    modelOptions.forEach(function (option) {
+      option.setAttribute('aria-checked', option.getAttribute('data-mode') === state.mode ? 'true' : 'false');
     });
   }
 
   function initMode() {
     try {
       const saved = localStorage.getItem(MODE_KEY);
-      if (saved === 'fast' || saved === 'medium') state.mode = saved;
-    } catch (error) { /* التخزين قد يكون معطلًا */ }
-    applyMode(state.mode);
-    powerBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.mode = btn.getAttribute('data-mode') === 'fast' ? 'fast' : 'medium';
+      applyMode(saved === 'medium' ? 'medium' : 'fast');
+    } catch (error) {
+      applyMode('fast'); /* التخزين قد يكون معطلًا */
+    }
+
+    if (!modelBtn || !modelMenu) return;
+    modelBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setMenu(modelMenu.hidden);
+    });
+    modelOptions.forEach(function (option) {
+      option.addEventListener('click', function () {
+        applyMode(option.getAttribute('data-mode'));
         try { localStorage.setItem(MODE_KEY, state.mode); } catch (error) { /* تجاهل */ }
-        applyMode(state.mode);
+        setMenu(false);
+        modelBtn.focus();
       });
     });
+    document.addEventListener('click', function (event) {
+      if (!modelMenu.hidden && !modelMenu.contains(event.target) && !modelBtn.contains(event.target)) {
+        setMenu(false);
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !modelMenu.hidden) {
+        setMenu(false);
+        modelBtn.focus();
+      }
+    });
+    // لا تترك القائمة معلّقة في مكانها عند تغيّر المقاس أو التمرير.
+    window.addEventListener('resize', function () { if (!modelMenu.hidden) setMenu(false); });
+    window.addEventListener('scroll', function () { if (!modelMenu.hidden) setMenu(false); }, true);
   }
 
   initMode();

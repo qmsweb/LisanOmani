@@ -351,46 +351,66 @@
 
 .mk-composer-width { width: 100%; max-width: 720px; margin: 0 auto; }
 
-/* قوة النموذج: زرّان مقطعان (سريع / متوسط) */
-.mk-power {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 10px;
-  padding-inline-start: 4px;
-}
-.mk-power-label {
-  font-size: 12px;
-  color: var(--mk-ash);
-}
-.mk-power-seg {
+/* قوة النموذج: زر النموذج داخل المحرر مع قائمة اختيار */
+.mk-model { grid-area: model; position: relative; justify-self: start; margin: 0 0 1px 1px; }
+
+.mk-model-btn {
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 10px 1px 8px;
   border: 1px solid var(--mk-mist);
-  border-radius: 999px;
-  background: var(--mk-paper);
-}
-.mk-power-btn {
-  padding: 5px 14px;
-  border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--mk-graphite);
   font-family: inherit;
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.9;
   cursor: pointer;
-  transition: background-color .18s ease, color .18s ease;
+  transition: border-color .18s ease, color .18s ease;
 }
-.mk-power-btn:hover,
-.mk-power-btn:focus-visible { color: var(--mk-red); }
-.mk-power-btn.is-active {
-  background: var(--mk-red);
-  color: #fff;
+.mk-model-btn svg { width: 13px; height: 13px; }
+.mk-model-btn svg:first-child { color: var(--mk-red); }
+.mk-model-btn:hover,
+.mk-model-btn:focus-visible,
+.mk-model-btn[aria-expanded="true"] { border-color: var(--mk-red); color: var(--mk-red); }
+
+.mk-model-menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 186px;
+  padding: 6px;
+  border: 1px solid var(--mk-mist);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(25, 28, 24, .14);
 }
-.mk-power-btn.is-active:hover,
-.mk-power-btn.is-active:focus-visible { color: #fff; }
+.mk-model-title {
+  margin: 2px 8px 4px;
+  font-size: 11px;
+  color: var(--mk-ash);
+}
+.mk-model-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--mk-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.mk-model-option svg { width: 15px; height: 15px; color: var(--mk-red); opacity: 0; }
+.mk-model-option:hover,
+.mk-model-option:focus-visible { background: var(--mk-red-tint); }
+.mk-model-option[aria-checked="true"] { color: var(--mk-red-ink); }
+.mk-model-option[aria-checked="true"] svg { opacity: 1; }
 
 .mk-alert {
   display: flex;
@@ -411,6 +431,9 @@
 .mk-composer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "input actions"
+    "model actions";
   align-items: end;
   gap: 6px;
   padding: 6px;
@@ -426,6 +449,7 @@
 }
 
 .mk-input {
+  grid-area: input;
   display: block;
   width: 100%;
   min-width: 0;
@@ -447,7 +471,7 @@
 .mk-input:disabled { opacity: .6; }
 .mk-input:focus { border: 0; box-shadow: none; }
 
-.mk-composer-actions { display: flex; align-items: center; gap: 6px; align-self: end; }
+.mk-composer-actions { grid-area: actions; display: flex; align-items: center; gap: 6px; align-self: end; }
 
 .mk-send {
   display: grid; place-items: center;

@@ -1081,7 +1081,7 @@ Deno.serve(async (request: Request) => {
   if (!messages) {
     return jsonResponse({ error: "invalid_messages" }, 400, origin);
   }
-  const mode: Mode = body.mode === "fast" ? "fast" : "medium";
+  const mode: Mode = body.mode === "medium" ? "medium" : "fast";
   const modeConfig = MODES[mode];
   const wordLimit = modeConfig.words;
 
