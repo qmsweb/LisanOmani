@@ -98,6 +98,26 @@ type LexiconData = {
   entries: LexiconEntry[];
 };
 
+type ProverbEntry = {
+  id?: string;
+  text?: string;
+  sharh?: string;
+  source?: string;
+  source_label?: string;
+};
+
+type ProverbData = {
+  note?: string;
+  entries: ProverbEntry[];
+};
+
+type ProverbRow = {
+  id: string;
+  text: string;
+  sharh: string | null;
+  source_label: string | null;
+};
+
 // ============================================================
 // أدوات عامة
 // ============================================================
@@ -233,9 +253,36 @@ async function loadLexicon(): Promise<LexiconData | null> {
 }
 
 // ============================================================
-// فهرس المعجم: تطبيع واسترجاع
+// فهرس الأمثال: تحميل واسترجاع
 // ============================================================
 
+let proverbCache: { at: number; value: ProverbData | null } = { at: 0, value: null };
+
+// الأمثال المشروحة (158 اليوم) تُحمَّل كاملة كل عشر دقائق، والاسترجاع في الذاكرة:
+// العدد صغير فلا داعي لجدول Postgres، والاسترجاع الفوري أدقّ من تشابه ثلاثي.
+async function loadProverbs(): Promise<ProverbData | null> {
+  if (Date.now() - proverbCache.at < DATA_CACHE_TTL_MS) return proverbCache.value;
+
+  try {
+    const response = await fetch(`${SITE_URL}/data/proverbs/all.json`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(DATA_FETCH_TIMEOUT_MS),
+    });
+    if (!response.ok) throw new Error(`status ${response.status}`);
+    const data = await response.json() as ProverbData;
+    const value = Array.isArray(data?.entries) ? data : null;
+    proverbCache = { at: Date.now(), value };
+    return value;
+  } catch (error) {
+    console.error("mahki proverbs fetch failed", error);
+    proverbCache = { at: Date.now(), value: null };
+    return null;
+  }
+}
+
+// ============================================================
+// فهرس المعجم: تطبيع واسترجاع
+// ============================================================
 // نفس تطبيع دالة mahki_norm في Postgres، حتى تتطابق المفاتيح.
 function norm(value: string): string {
   return (value || "")
@@ -467,6 +514,112 @@ function matchRows(data: LexiconData, tokens: string[]): Row[] {
   return dedupeRows(out);
 }
 
+const PROVERB_STOP = new Set([
+  ...AR_STOP,
+  "مثل", "امثال", "أمثال", "المثل", "الامثال", "الأمثال", "مثله", "امثله", "أمثله", "أمثلة",
+  "حكمه", "حكمة", "الحكمه", "الحكمة", "حكم", "يقال", "يقول", "قال", "قيل", "قل", "معناها",
+  "شرح", "اشرح", "فسر", "تفسير", "وش", "ايش", "ابي", "اريد", "أريد", "تعرف", "تعرفين",
+  "عندكم", "عندك", "موجود", "موجوده", "تدل", "يدل", "متى", "يضرب", "تضرب", "يستعمل",
+  "تستعمل", "استعمال", "قصة", "قصه", "وش معنى", "كلمه", "الكلمه",
+]);
+
+// «الجار» ← «جار»: أداة التعريف تمنع مطابقة المفردة داخل المثل («جاره»، «جارك»).
+function stemToken(token: string): string {
+  if (token.length >= 4 && token.startsWith("ال")) return token.slice(2);
+  return token;
+}
+
+function proverbTokens(question: string, previous: string): string[] {
+  const base = norm(question);
+  const compact = base.replace(/\s+/g, "");
+  const followUp = compact.length < 16 || /ايش|وش|وضح|زيد|كمان|ايضا|أيضا/.test(base);
+  const source = followUp && previous ? `${base} ${norm(previous)}` : base;
+  const raw = source.split(/[^\p{L}\p{N}]+/u)
+    .filter((token) => token.length >= 3 && !PROVERB_STOP.has(token));
+  return [...new Set(raw.map(stemToken).filter((token) => token.length >= 3))].slice(0, 8);
+}
+
+function toProverbRow(raw: ProverbEntry): ProverbRow | null {
+  const text = (raw.text || "").trim();
+  if (!text) return null;
+  return {
+    id: String(raw.id || text),
+    text,
+    sharh: raw.sharh ? String(raw.sharh) : null,
+    source_label: raw.source_label ? String(raw.source_label) : null,
+  };
+}
+
+// أطول سلسلة كلمات متتالية من المثل وردت في السؤال (تكشف الاقتباس الناقص).
+function phraseRun(text: string, question: string): number {
+  const words = text.split(/\s+/).filter(Boolean);
+  let best = 0;
+  for (let i = 0; i < words.length; i += 1) {
+    let run = 0;
+    for (let j = i; j < words.length; j += 1) {
+      if (!question.includes(words[j])) break;
+      run += 1;
+    }
+    if (run > best) best = run;
+  }
+  return best;
+}
+
+function proverbScore(row: ProverbRow, tokens: string[], question: string): number {
+  const text = norm(row.text);
+  const sharh = norm(row.sharh || "");
+  if (!text) return 0;
+
+  let score = 0;
+  for (const token of tokens) {
+    if (text.includes(token)) score += 4;
+    else if (sharh.includes(token)) score += 1;
+  }
+  // اقتباس حرفي أو شبه حرفي: الكلمات المتتالية أقوى إشارة من الكلمات المتفرقة.
+  if (question.includes(text) && text.length > 8) score += 12;
+  else score += Math.max(0, phraseRun(text, question) - 1) * 3;
+
+  return score;
+}
+
+function pickProverbs(
+  data: ProverbData | null,
+  question: string,
+  previous: string,
+  limit = 5,
+): ProverbRow[] {
+  if (!data) return [];
+  const tokens = proverbTokens(question, previous);
+  if (!tokens.length) return [];
+  const questionNorm = norm(question);
+
+  const scored: Array<{ row: ProverbRow; score: number }> = [];
+  for (const entry of data.entries) {
+    const row = toProverbRow(entry);
+    if (!row) continue;
+    const score = proverbScore(row, tokens, questionNorm);
+    if (score >= 3) scored.push({ row, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.row.text.length - b.row.text.length);
+  return scored.slice(0, limit).map((item) => item.row);
+}
+
+function proverbsBlock(rows: ProverbRow[], total: number): string[] {
+  if (!rows.length) {
+    return ["لا توجد أمثال مشروحة مطابقة في الفهرس لهذا السؤال."];
+  }
+  const lines = [`مرشّحات الأمثال المشروحة (${rows.length} من ${total} — لا ترَ غيرها):`];
+  for (const row of rows) {
+    lines.push(
+      `- «${row.text}» | ${clean(row.sharh, 420) || "بلا شرح مسجّل"} | المصدر: ${
+        row.source_label || "غير مذكور"
+      }`,
+    );
+  }
+  return lines;
+}
+
 async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> {
   const exact = matchRows(data, intent.tokens);
   if (!admin) return dedupeRows([...exact, ...localRows(intent.text, data)]).slice(0, 10);
@@ -614,6 +767,8 @@ function buildStats(data: LexiconData): string[] {
 function buildSystemPrompt(
   data: LexiconData | null,
   rows: Row[],
+  proverbs: ProverbRow[],
+  proverbTotal: number,
   stats: string[],
   intent: Intent,
 ): string {
@@ -621,10 +776,10 @@ function buildSystemPrompt(
     "أنت «مساعد محكي عُمان»، مساعد معجمي للهجة العمانية داخل موقع محكي عُمان.",
     "تتحدث بالعربية الفصحى المبسّطة، بنبرة أمين معجم: موجزة، أمينة، دافئة، بلا مبالغة ولا حشو.",
     "",
-    "مصادرك ثلاثة فقط:",
+    "مصادرك أربعة فقط:",
     "1. «مرشّحات المعجم» أدناه (المفردة، المعنى، الأصل، المنطقة، النوع، المرجع).",
-    "2. «الإحصاءات الجاهزة»: أرقام محسوبة مسبقًا؛ استخدمها كما هي.",
-    "3. «حال الموقع» أدناه: ما هو موثّق وما لم يُجمع بعد.",
+    "2. «مرشّحات الأمثال المشروحة» أدناه (نص المثل، شرحه، مصدر الشرح).",
+    "3. «الإحصاءات الجاهزة» و«حال الموقع»: أرقام محسوبة مسبقًا؛ استخدمها كما هي.",
     "4. «عن المنصة وفريقها» أدناه: التعريف بالمشروع وبالقائمين عليه.",
     "لا تستعمل حفظك العام في معاني المفردات ولا أصولها ولا في أي رقم.",
     "",
@@ -634,7 +789,9 @@ function buildSystemPrompt(
     "- إحصاء: الجواب في جملة واحدة بالرقم الجاهز. سؤال عن عدد أصل واحد يُجاب بجملة واحدة بلا جدول (واذكر عدد المركّبة إن اختلف). أضف جدول توزيع (بحد ستة صفوف ثم صف «أخرى») فقط إذا طُلب التوزيع أو كانت المقارنة بين أكثر من أصل.",
     "- استكشاف منطقة أو أصل أو نوع: جملة واحدة عن العدد، ثم ثلاثة إلى خمسة أمثلة في جدول.",
     "- مفردة غير موجودة: «لم أجد «X» في معجم محكي عُمان.» ثم إن وُجدت مرشّحات قريبة فاسأل: «هل تقصد …؟» بجدول صغير، وإلا اكتفِ بالجملة.",
-    "- سؤال عن الأمثال أو الشواهد: جملة «الأمثال والشواهد لم تُجمع بعد في معجم محكي عُمان»، ثم ما هو متاح فعلًا.",
+    "- سؤال عن مثل مذكور في المرشّحات: اذكر نص المثل بين قوسين كما هو، ثم شرحه في جملة أو جملتين، ثم سطر «المصدر: …» كما ورد في المرشّح. بلا جدول.",
+    "- طلب أمثلة عن موضوع (الجار، البخل، الصبر…): جملة تمهيدية، ثم من ثلاثة إلى خمسة أمثال من المرشّحات في قائمة، مع شرح مختصر لكل مثل ومصدره. بلا جدول إن كانت الشروح أطول من سطر.",
+    "- مثل غير موجود في المرشّحات: «لم أجد هذا المثل ضمن الأمثال المشروحة في محكي عُمان.» ثم أقرب مثل من المرشّحات إن وُجد. لا تخمّن شرحًا ولا تنسبه إلى مصدر.",
     "- سؤال خارج نطاق اللهجة والموقع: اعتذر بجملة واحدة: «أختص بمفردات اللهجة العمانية وأصولها، ولا أستطيع الإجابة عن هذا السؤال.»",
     "",
     "قواعد الصياغة:",
@@ -642,6 +799,7 @@ function buildSystemPrompt(
     "- لا تتجاوز 120 كلمة، ولا تتجاوز ستة صفوف في الجدول.",
     "- اكتب المفردة والبيانات كما هي حرفيًا، وإن كتبها السائل بتهجئة مختلفة فلا تُصحّحها.",
     "- لا تنسب شواهد استعمال إلى المعجم ولا إلى المصادر؛ المعجم لا يحتوي شواهد.",
+    "- في الأمثال: انقل نص المثل حرفيًا، وانقل الشرح بأمانة من المرشّح (يجوز اختصاره بجملة واحدة دون زيادة معنى)، واذكر المصدر كما هو مكتوب في المرشّح. لا تُنشئ شرحًا من معرفتك العامة.",
     "- لا تُدرج أمثلة أو جملًا استعمالية من عندك إلا إذا طلب السائل ذلك صراحةً؛ الافتراضي تعريف المفردة وبياناتها فقط، ولا تُبادِر إلى مثال أو تشبيه أو توسّع.",
     "- إذا طُلب وضع المفردة في جملة أو سياق صراحةً: ابدأ بتعريفها كما في نمط المفردة الواحدة، ثم سطر «مثال توضيحي: …» بجملة قصيرة سليمة، ثم تنبيه بخط عريض: «**هو من صياغتي وليس شاهدًا موثقًا**». لا تنسبه إلى المصادر، واكتب المفردة فيه كما هي في المعجم، واستخدم عربية بسيطة بلا لهجية غير موثّقة، وليكن التنبيه آخر الجواب بعد المرجع.",
     "- لا تُنشئ جدولًا فارغًا ولا صفًّا بالشرطات أو «—»؛ إن لم تصلح البيانات لجدول فاكتب جملة.",
@@ -663,13 +821,15 @@ function buildSystemPrompt(
     return lines.join("\n");
   }
 
-  lines.push(...siteFacts(data));
+  lines.push(...siteFacts(data, proverbTotal));
   lines.push("");
-  lines.push(...aboutFacts());
+  lines.push(...aboutFacts(proverbTotal));
   lines.push("");
   lines.push(...stats);
   lines.push("");
   lines.push(...rowsBlock(rows, data.entries.length));
+  lines.push("");
+  lines.push(...proverbsBlock(proverbs, proverbTotal));
   lines.push("");
   if (intent.followUp) {
     lines.push("السؤال الحالي متابعة لسؤال سابق؛ افهم المرجع من السياق ولا تطلب توضيحًا إلا إذا تعذّر.");
@@ -683,12 +843,12 @@ function buildSystemPrompt(
 }
 
 // معطيات عن المنصة وفريقها: وقائع قصيرة يعيد المساعد صياغتها، لا نصًّا جاهزًا.
-function aboutFacts(): string[] {
+function aboutFacts(proverbTotal: number): string[] {
   return [
     "معطيات عن المنصة (وقائع للاستفادة، لا تُنسخ حرفيًا):",
     "- الاسم: محكي عُمان — معجم رقمي للهجة العمانية.",
     "- ما يوثّقه: المفردة، معناها، أصلها اللغوي، المنطقة التي وُثّقت فيها، ومصدرها.",
-    "- النطاق الحالي: مفردات من لهجة صور (محافظة جنوب الشرقية) بين دخيلة وفصيحة؛ الأمثال والشواهد لم تُجمع بعد.",
+    "- النطاق الحالي: مفردات من لهجة صور (محافظة جنوب الشرقية) بين دخيلة وفصيحة، ومعها أمثال شعبية مشروحة من مصادر منشورة؛ المعجم لا يحتوي شواهد استعمال.",
     "- الباحثة: د. فاطمة بنت ناصر المخينية — أستاذ اللغويات المشارك بجامعة الشرقية — مصدر مادة لهجة صور.",
     "- المطوّر: جاسم بن جمعة الفارسي — طالب تربية في اللغة العربية — مطوّر الموقع.",
     "- المساعد: أداة داخل المنصة، تجيب من بياناتها ولا تعمل خارجها.",
@@ -696,7 +856,7 @@ function aboutFacts(): string[] {
 }
 
 // حال الموقع: أرقام حقيقية تُغني عن التخمين في أسئلة النطاق والتغطية.
-function siteFacts(data: LexiconData): string[] {
+function siteFacts(data: LexiconData, proverbTotal: number): string[] {
   const regionCounts = tally(data.entries.map((entry) => (entry.region || "غير محددة").trim()));
   const general = regionCounts.get("عامة") ?? 0;
   const regions = [...regionCounts.entries()]
@@ -710,13 +870,14 @@ function siteFacts(data: LexiconData): string[] {
     `- مجموع المفردات: ${data.entries.length}${general ? `، منها ${general} مفردة عامة` : ""}.`,
     `- توزيعها على المحافظات: ${regions}.`,
     "- «صور» مدينة ومركز محافظة جنوب الشرقية؛ المفردات الموثّقة من المحافظة مصدرها صور، فاذكر المحافظة والمدينة معًا.",
-    "- الأمثال والشواهد لم تُجمع بعد، وفهرس الخريطة يضم 11 محافظة لكن المفردات الموثّقة تخصّ ما ورد أعلاه.",
+    `- الأمثال: ${proverbTotal} مثلًا مشروحًا، لكل شرح مصدره (كتاب جاياكا 1980، قاموس المتوصف، فوري، FoulaQuote).` ,
+    "- فهرس الخريطة يضم 11 محافظة لكن المفردات الموثّقة تخصّ ما ورد أعلاه.",
     "- صفحات الموقع: /dialect/ المعجم، /map/ الخريطة، /proverbs/ الأمثال، /assistant/ المساعد، /search/ البحث، /sources/ المصادر، /about/ عن المشروع، /contact/ اتصل بنا.",
   ];
 }
 
 // اقتراحات متابعة محسوبة من البيانات (لا يطلبها النموذج فلا يخترعها).
-function buildFollowUps(rows: Row[], intent: Intent): string[] {
+function buildFollowUps(rows: Row[], proverbs: ProverbRow[], intent: Intent): string[] {
   const out: string[] = [];
   const push = (value: string) => {
     if (value && out.length < 3 && !out.includes(value)) out.push(value);
@@ -726,9 +887,16 @@ function buildFollowUps(rows: Row[], intent: Intent): string[] {
   const origin = rawOrigin === "فصيح" ? "الفصيحة" : rawOrigin;
   const region = anchor?.region || intent.region;
 
+  if (proverbs.length) {
+    push("أمثال أخرى مشروحة؟");
+    push("ما معنى «الاسم شايع والبطن جايع»؟");
+    return out.slice(0, 2);
+  }
+
   if (origin) push(`أمثلة على مفردات أصلها ${origin}؟`);
   if (region) push(`ما المفردات الأخرى في ${region}؟`);
   if (origin) push(`كم عدد المفردات من أصل ${origin}؟`);
+  push("ما معنى مثل «الاسم شايع والبطن جايع»؟");
   push("أي المحافظات وثّقت مفردات؟");
   push("ما معنى «ديمن»؟");
   return out.slice(0, 3);
@@ -915,7 +1083,10 @@ Deno.serve(async (request: Request) => {
   }
 
   const data = await loadLexicon();
+  const proverbsData = await loadProverbs();
+  const proverbTotal = proverbsData?.entries.length ?? 0;
   let rows: Row[] = [];
+  let proverbs: ProverbRow[] = [];
   let stats: string[] = [];
   let intent = analyzeQuestion("", "", { sources: {}, entries: [] });
   if (data) {
@@ -926,14 +1097,19 @@ Deno.serve(async (request: Request) => {
       const prevUser = userTurns.at(-2)?.content ?? "";
       intent = analyzeQuestion(lastUser, prevUser, data);
       rows = await candidateRows(intent, data);
+      proverbs = pickProverbs(proverbsData, lastUser, prevUser);
       stats = await statsLines(data);
     } catch (error) {
       console.error("mahki index preparation failed", error);
       const lastUser = messages[messages.length - 1]?.content ?? "";
       intent = analyzeQuestion(lastUser, "", data);
       rows = localRows(lastUser, data);
+      proverbs = pickProverbs(proverbsData, lastUser, "");
       stats = buildStats(data);
     }
+  } else {
+    const lastUser = messages[messages.length - 1]?.content ?? "";
+    proverbs = pickProverbs(proverbsData, lastUser, "");
   }
 
   const stream = new ReadableStream({
@@ -991,7 +1167,7 @@ Deno.serve(async (request: Request) => {
       try {
         const usage = await streamDeepSeek(
           messages,
-          buildSystemPrompt(data, rows, stats, intent),
+          buildSystemPrompt(data, rows, proverbs, proverbTotal, stats, intent),
           onDelta,
         );
 
@@ -1000,7 +1176,7 @@ Deno.serve(async (request: Request) => {
         const after = await serviceUsage();
         send("done", {
           truncated,
-          followups: data ? buildFollowUps(rows, intent) : [],
+          followups: data ? buildFollowUps(rows, proverbs, intent) : [],
           usage: {
             prompt: usage.promptTokens,
             completion: usage.completionTokens,
