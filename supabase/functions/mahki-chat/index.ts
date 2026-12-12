@@ -4,7 +4,7 @@
 // • يعمل على Supabase Edge Functions (Deno).
 // • يحتفظ بمفتاح DeepSeek على الخادم ولا يرسله إلى المتصفح.
 // • يبني سياقه من بيانات المعجم المنشورة على الموقع.
-// • حدّ يومي لكل زائر (بتجزئة IP) + سقف عام اختياري.
+// • سقف عام واحد لصرف الخدمة (بالدولار)؛ لا حدّ لكل زائر ولا لكل شبكة.
 // • لا يحفظ المحادثات؛ يسجّل عدد الطلبات والتوكنات فقط.
 // • يبثّ الرد بنمط SSE مبسّط: answer / quota / error / done.
 //
@@ -12,9 +12,8 @@
 //   DEEPSEEK_API_KEY
 // الاختيارية:
 //   DEEPSEEK_MODEL (deepseek-flash), DEEPSEEK_API_URL,
-//   MAHKI_SITE_URL, MAHKI_VISITOR_DAILY_LIMIT (30),
-//   MAHKI_GLOBAL_DAILY_LIMIT (600), MAHKI_ALLOWED_ORIGINS,
-//   MAHKI_PUBLISHABLE_KEY
+//   MAHKI_SITE_URL, MAHKI_SERVICE_BUDGET_USD (2),
+//   MAHKI_ALLOWED_ORIGINS, MAHKI_PUBLISHABLE_KEY
 // ============================================================
 
 import { createClient } from "npm:@supabase/supabase-js@2.119.2";
@@ -57,21 +56,17 @@ const SUPABASE_SERVICE_ROLE_KEY =
 const PUBLISHABLE_KEY =
   Deno.env.get("MAHKI_PUBLISHABLE_KEY")?.trim() || DEFAULT_PUBLISHABLE_KEY;
 
-const IP_SALT = Deno.env.get("MAHKI_IP_SALT")?.trim() ||
-  SUPABASE_SERVICE_ROLE_KEY || "mahki-oman";
-
 const ALLOWED_ORIGINS = new Set(
   (Deno.env.get("MAHKI_ALLOWED_ORIGINS")?.trim() || DEFAULT_ORIGINS.join(","))
     .split(",").map((item) => item.trim()).filter(Boolean),
 );
 
-const VISITOR_DAILY_LIMIT = readIntEnv("MAHKI_VISITOR_DAILY_LIMIT", 30);
-const GLOBAL_DAILY_LIMIT = readIntEnv("MAHKI_GLOBAL_DAILY_LIMIT", 600);
-
-// سقف الصرف اليومي لمفتاح محكي عُمان وحده (بالدولار).
+// سقف واحد لصرف الخدمة كلها (بالدولار)، لا حصة لكل زائر ولا لكل شبكة.
 // السعر الافتراضي هو سعر deepseek-flash في الذروة (أعلى سعر) تحوّطًا:
 // إدخال 0.30$ / مليون ورمز، إخراج 1.20$ / مليون رمز.
-const DAILY_BUDGET_USD = readFloatEnv("MAHKI_DAILY_BUDGET_USD", 2);
+const SERVICE_BUDGET_USD = readFloatEnv("MAHKI_SERVICE_BUDGET_USD", 2);
+// صفّ تجميعي واحد للاستخدام، بلا ربط بأي زائر.
+const USAGE_ROW_KEY = "service";
 const PRICE_INPUT_PER_M = readFloatEnv("MAHKI_FLASH_INPUT_USD_PER_M", 0.30);
 const PRICE_OUTPUT_PER_M = readFloatEnv("MAHKI_FLASH_OUTPUT_USD_PER_M", 1.20);
 
@@ -163,20 +158,6 @@ function jsonResponse(body: unknown, status: number, origin: string | null): Res
   });
 }
 
-function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
-  return request.headers.get("x-real-ip")?.trim() ||
-    request.headers.get("cf-connecting-ip")?.trim() || "unknown";
-}
-
-async function hashVisitor(ip: string): Promise<string> {
-  const data = new TextEncoder().encode(`${IP_SALT}|${ip}`);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
 function todayInMuscat(): string {
   return new Intl.DateTimeFormat("en-CA", {
     year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Muscat",
@@ -189,40 +170,16 @@ function clean(text: unknown, max: number): string {
 }
 
 // ============================================================
-// الحصة اليومية
+// صرف الخدمة (سقف عام واحد)
 // ============================================================
 
-async function reserveQuota(visitorHash: string): Promise<number> {
-  if (!admin) return -2; // الحصة غير متاحة: نسمح بالطلب ونسجّل تحذيرًا
-  const { data, error } = await admin.rpc("mahki_reserve_request", {
-    p_visitor_hash: visitorHash,
-    p_day: todayInMuscat(),
-    p_limit: VISITOR_DAILY_LIMIT,
-  });
-  if (error) {
-    console.error("mahki_reserve_request failed", error.message);
-    return -2;
-  }
-  return Number(data);
-}
-
-async function releaseQuota(visitorHash: string): Promise<void> {
-  if (!admin) return;
-  const { error } = await admin.rpc("mahki_release_request", {
-    p_visitor_hash: visitorHash,
-    p_day: todayInMuscat(),
-  });
-  if (error) console.error("mahki_release_request failed", error.message);
-}
-
 async function recordUsage(
-  visitorHash: string,
   promptTokens: number,
   completionTokens: number,
 ): Promise<void> {
   if (!admin) return;
   const { error } = await admin.rpc("mahki_record_usage", {
-    p_visitor_hash: visitorHash,
+    p_visitor_hash: USAGE_ROW_KEY,
     p_day: todayInMuscat(),
     p_prompt_tokens: Math.max(0, Math.round(promptTokens)),
     p_completion_tokens: Math.max(0, Math.round(completionTokens)),
@@ -230,12 +187,11 @@ async function recordUsage(
   if (error) console.error("mahki_record_usage failed", error.message);
 }
 
-async function globalUsage(): Promise<{ requests: number; usd: number }> {
+async function serviceUsage(): Promise<{ requests: number; usd: number }> {
   if (!admin) return { requests: 0, usd: 0 };
   const { data, error } = await admin
     .from("mahki_usage")
-    .select("requests,prompt_tokens,completion_tokens")
-    .eq("usage_day", todayInMuscat());
+    .select("requests,prompt_tokens,completion_tokens");
   if (error || !Array.isArray(data)) return { requests: 0, usd: 0 };
 
   let requests = 0;
@@ -944,33 +900,17 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ error: "invalid_messages" }, 400, origin);
   }
 
-  const ip = clientIp(request);
-  const visitorHash = await hashVisitor(ip);
-
-  // سقف الصرف اليومي يُفحص قبل حجز حصة الزائر حتى لا تُستهلك بلا خدمة.
-  const today = await globalUsage();
-  if (DAILY_BUDGET_USD > 0 && today.usd >= DAILY_BUDGET_USD) {
+  // سقف واحد لصرف الخدمة كلها؛ لا حصة لكل زائر ولا لكل شبكة.
+  const spent = await serviceUsage();
+  if (SERVICE_BUDGET_USD > 0 && spent.usd >= SERVICE_BUDGET_USD) {
     return jsonResponse({
-      error: "daily_budget_exceeded",
-      message: "بلغ المساعد سقفه اليومي. تتجدد الخدمة غدًا.",
+      error: "service_budget_exceeded",
+      message: "بلغ المساعد حدّ الخدمة العامة. شكرًا لاستخدامك محكي عُمان.",
       budget: {
-        limit_usd: DAILY_BUDGET_USD,
-        used_usd: Number(today.usd.toFixed(4)),
+        limit_usd: SERVICE_BUDGET_USD,
+        used_usd: Number(spent.usd.toFixed(4)),
+        remaining_usd: 0,
       },
-    }, 429, origin);
-  }
-
-  const reserved = await reserveQuota(visitorHash);
-  if (reserved === -1) {
-    return jsonResponse({
-      error: "انتهت حصتك اليومية من أسئلة المساعد. تتجدد غدًا.",
-      quota: { limit: VISITOR_DAILY_LIMIT, remaining: 0 },
-    }, 429, origin);
-  }
-
-  if (GLOBAL_DAILY_LIMIT > 0 && today.requests > GLOBAL_DAILY_LIMIT) {
-    return jsonResponse({
-      error: "بلغ المساعد سقفه اليومي. جرّب غدًا.",
     }, 429, origin);
   }
 
@@ -1056,7 +996,8 @@ Deno.serve(async (request: Request) => {
         );
 
         flushPending();
-        await recordUsage(visitorHash, usage.promptTokens, usage.completionTokens);
+        await recordUsage(usage.promptTokens, usage.completionTokens);
+        const after = await serviceUsage();
         send("done", {
           truncated,
           followups: data ? buildFollowUps(rows, intent) : [],
@@ -1064,13 +1005,16 @@ Deno.serve(async (request: Request) => {
             prompt: usage.promptTokens,
             completion: usage.completionTokens,
           },
-          quota: reserved >= 0
-            ? { limit: VISITOR_DAILY_LIMIT, remaining: reserved }
+          budget: SERVICE_BUDGET_USD > 0
+            ? {
+              limit_usd: SERVICE_BUDGET_USD,
+              used_usd: Number(after.usd.toFixed(4)),
+              remaining_usd: Number(Math.max(0, SERVICE_BUDGET_USD - after.usd).toFixed(4)),
+            }
             : undefined,
         });
       } catch (error) {
         console.error("mahki_chat_failed", error);
-        if (reserved >= 0) await releaseQuota(visitorHash);
         send("error", { message: "تعذّر توليد الرد الآن. حاول مرة أخرى." });
       } finally {
         closed = true;

@@ -297,12 +297,8 @@
 
   function errorMessage(raw) {
     const text = String(raw || '');
-    if (/daily_budget|budget/i.test(text)) {
-      return { text: 'بلغ المساعد سقفه اليومي. تتجدد الخدمة غدًا.', quota: true };
-    }
-    const quota = /quota|حصت|سقف/i.test(text);
-    if (quota) {
-      return { text: 'انتهت حصة اليوم من الأسئلة. تتجدد غدًا.', quota: true };
+    if (/budget|سقف|حدّ الخدمة/i.test(text)) {
+      return { text: 'بلغ المساعد حدّ الخدمة العامة. شكرًا لاستخدامك محكي عُمان.', quota: true };
     }
     if (/origin/i.test(text)) {
       return { text: 'هذا النطاق غير مسموح له باستخدام المساعد.', quota: false };
@@ -386,15 +382,12 @@
           if (event === 'answer' && payload.delta) {
             answer += payload.delta;
             updateMessage(node, answer, true);
-          } else if (event === 'quota' && payload.quota) {
-            const left = payload.quota.remaining;
-            if (quotaNote && typeof left === 'number') {
-              quotaNote.textContent = 'بقي اليوم ' + left + ' سؤالًا من الحصة.';
-            }
           } else if (event === 'done') {
-            const left = payload && payload.quota && payload.quota.remaining;
-            if (quotaNote && typeof left === 'number') {
-              quotaNote.textContent = left <= 5 ? 'بقي اليوم ' + left + ' سؤالًا من الحصة.' : '';
+            const budget = payload && payload.budget;
+            if (quotaNote && budget && typeof budget.remaining_usd === 'number') {
+              quotaNote.textContent = budget.remaining_usd <= 0.5
+                ? 'بقيت من ميزانية الخدمة ' + budget.remaining_usd.toFixed(2) + ' دولار.'
+                : '';
             }
             if (payload && payload.truncated) cutShort = true;
             if (payload && Array.isArray(payload.followups)) followUps = payload.followups;

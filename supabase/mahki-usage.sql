@@ -69,7 +69,7 @@ begin
 end;
 $$;
 
--- يسجّل التوكنات بعد نجاح الطلب.
+-- يسجّل الطلب والتوكنات بعد نجاح الرد (upsert: أول طلب في اليوم يُنشئ الصف).
 create or replace function public.mahki_record_usage(
   p_visitor_hash text,
   p_day date,
@@ -82,11 +82,13 @@ security definer
 set search_path = public
 as $$
 begin
-  update public.mahki_usage
-  set prompt_tokens = prompt_tokens + greatest(0, p_prompt_tokens),
-      completion_tokens = completion_tokens + greatest(0, p_completion_tokens),
-      updated_at = now()
-  where visitor_hash = p_visitor_hash and usage_day = p_day;
+  insert into public.mahki_usage (visitor_hash, usage_day, requests, prompt_tokens, completion_tokens, updated_at)
+  values (p_visitor_hash, p_day, 1, greatest(0, p_prompt_tokens), greatest(0, p_completion_tokens), now())
+  on conflict (visitor_hash, usage_day) do update
+    set requests = public.mahki_usage.requests + 1,
+        prompt_tokens = public.mahki_usage.prompt_tokens + greatest(0, excluded.prompt_tokens),
+        completion_tokens = public.mahki_usage.completion_tokens + greatest(0, excluded.completion_tokens),
+        updated_at = now();
 end;
 $$;
 
