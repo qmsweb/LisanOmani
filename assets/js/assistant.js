@@ -297,22 +297,25 @@
 
   function errorMessage(raw) {
     const text = String(raw || '');
-    if (/budget|سقف|حدّ الخدمة/i.test(text)) {
-      return { text: 'بلغ المساعد حدّ الخدمة العامة. شكرًا لاستخدامك محكي عُمان.', quota: true };
+    if (/budget|حد الخدمة/i.test(text)) {
+      return { text: 'بلغ المساعد حد الخدمة العامة. شكرًا لاستعمالك مساعد محكي عُمان.', quota: true };
     }
     if (/origin/i.test(text)) {
-      return { text: 'هذا النطاق غير مسموح له باستخدام المساعد.', quota: false };
+      return { text: 'هذا النطاق غير مسموح له بالوصول إلى خدمة ابن فارس.', quota: false };
     }
     if (/upstream/i.test(text)) {
-      return { text: 'خدمة النموذج لم تستجب الآن؛ أعد المحاولة بعد لحظات.', quota: false };
+      return { text: 'خدمة ابن فارس الرئيسة لم تستجب الآن؛ أعد المحاولة بعد لحظات.', quota: false };
     }
     if (/rate|busy/i.test(text)) {
-      return { text: 'الخدمة مزدحمة الآن؛ أعد المحاولة بعد لحظات.', quota: false };
+      return { text: 'خدمة ابن فارس الرئيسة مزدحمة الآن؛ أعد المحاولة بعد لحظات.', quota: false };
+    }
+    if (/service_not_configured|invalid_api_key|method_not_allowed|invalid_json|invalid_messages|HTTP 5|status 5|1200/i.test(text)) {
+      return { text: 'توقفت الخدمة عن العمل (خطأ 1200).', quota: false };
     }
     if (/fetch|network/i.test(text)) {
-      return { text: 'تعذّر الوصول إلى الخدمة؛ تحقّق من اتصالك وأعد المحاولة.', quota: false };
+      return { text: 'تعذر الوصول إلى الخدمة؛ تحقق من اتصالك بالإنترنت وأعد المحاولة.', quota: false };
     }
-    return { text: 'تعذّر إكمال الطلب. أعد المحاولة بعد لحظات.', quota: false };
+    return { text: 'تعذر إكمال الطلب. أعد المحاولة بعد لحظات.', quota: false };
   }
 
   async function send(text) {
@@ -321,7 +324,7 @@
 
     hideAlert();
     if (!ENDPOINT || !API_KEY) {
-      showAlert('لم تُضبط خدمة المساعد بعد.');
+      showAlert('لم تضبط خدمة المساعد بعد.');
       return;
     }
 
@@ -383,12 +386,6 @@
             answer += payload.delta;
             updateMessage(node, answer, true);
           } else if (event === 'done') {
-            const budget = payload && payload.budget;
-            if (quotaNote && budget && typeof budget.remaining_usd === 'number') {
-              quotaNote.textContent = budget.remaining_usd <= 0.5
-                ? 'بقيت من ميزانية الخدمة ' + budget.remaining_usd.toFixed(2) + ' دولار.'
-                : '';
-            }
             if (payload && payload.truncated) cutShort = true;
             if (payload && Array.isArray(payload.followups)) followUps = payload.followups;
           } else if (event === 'error') {
@@ -405,7 +402,7 @@
       if (cutShort) {
         const note = document.createElement('p');
         note.className = 'mk-note';
-        note.textContent = 'اقتُصر الرد على الحد الأقصى.';
+        note.textContent = 'اقتصر الرد على الحد الأقصى.';
         node.querySelector('.mk-msg-body').appendChild(note);
       }
       state.messages.push({ role: 'assistant', content: answer });
@@ -419,7 +416,7 @@
         } else {
           node.el.remove();
         }
-        announce('أُوقف الطلب.');
+        announce('تم إيقاف الطلب.');
       } else {
         const failureInfo = errorMessage(error && error.message);
         if (answer) {
@@ -427,7 +424,7 @@
           updateMessage(node, answer, false);
           state.messages.push({ role: 'assistant', content: answer });
           saveThread();
-          showAlert('انقطع الرد: ' + failureInfo.text, failureInfo.quota);
+          showAlert('انقطع الرد لسبب مجهول.', failureInfo.quota);
         } else {
           node.el.remove();
           if (state.messages.length && state.messages[state.messages.length - 1].role === 'user') {
