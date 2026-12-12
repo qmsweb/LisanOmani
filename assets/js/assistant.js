@@ -23,7 +23,9 @@
 
   if (!log || !form || !input) return;
 
-  const state = { messages: [], streaming: false, controller: null };
+  const state = { messages: [], streaming: false, controller: null, mode: 'medium' };
+  const powerBtns = Array.from(document.querySelectorAll('.mk-power-btn'));
+  const MODE_KEY = 'mahki.assistant.mode.v1';
   const DEFAULT_NOTE = quotaNote ? quotaNote.textContent : '';
   const STORE_KEY = 'mahki.assistant.thread.v1';
   const THREAD_TTL_MS = 24 * 60 * 60 * 1000; // تنتهي صلاحية المحادثة المحفوظة بعد يوم
@@ -355,7 +357,7 @@
           'Content-Type': 'application/json',
           apikey: API_KEY
         },
-        body: JSON.stringify({ messages: buildHistory() }),
+        body: JSON.stringify({ messages: buildHistory(), mode: state.mode }),
         signal: controller.signal
       });
 
@@ -485,6 +487,30 @@
     });
   }
 
+  function applyMode(mode) {
+    powerBtns.forEach(function (btn) {
+      const active = btn.getAttribute('data-mode') === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function initMode() {
+    try {
+      const saved = localStorage.getItem(MODE_KEY);
+      if (saved === 'fast' || saved === 'medium') state.mode = saved;
+    } catch (error) { /* التخزين قد يكون معطلًا */ }
+    applyMode(state.mode);
+    powerBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.mode = btn.getAttribute('data-mode') === 'fast' ? 'fast' : 'medium';
+        try { localStorage.setItem(MODE_KEY, state.mode); } catch (error) { /* تجاهل */ }
+        applyMode(state.mode);
+      });
+    });
+  }
+
+  initMode();
   autosize();
   restoreThread();
   announce('المساعد جاهز.');

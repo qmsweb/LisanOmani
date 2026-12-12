@@ -32,9 +32,6 @@ const DEFAULT_PUBLISHABLE_KEY = "sb_publishable_oXDBwGE8QOVhj1sNsjK_rQ_hBva9IPm"
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_CHARS = 1_500;
 const MAX_TOTAL_CHARS = 12_000;
-const MAX_OUTPUT_TOKENS = 1400;
-// سقف أمان للكلمات المرسلة، إن تجاوزه النموذج نقطع البثّ ونعلّم الرد مقتطعًا.
-const MAX_ANSWER_WORDS = 320;
 const UPSTREAM_TIMEOUT_MS = 60_000;
 const DATA_CACHE_TTL_MS = 10 * 60 * 1000;
 const DATA_FETCH_TIMEOUT_MS = 5_000;
@@ -48,6 +45,13 @@ const DEEPSEEK_API_URL = Deno.env.get("DEEPSEEK_API_URL")?.trim() ||
 const DEEPSEEK_API_KEY = (Deno.env.get("MAHKI_DEEPSEEK_API_KEY")?.trim() ||
   Deno.env.get("DEEPSEEK_API_KEY")?.trim()) ?? "";
 const DEEPSEEK_MODEL = Deno.env.get("DEEPSEEK_MODEL")?.trim() || "deepseek-flash";
+
+// قوة النموذج: «سريع» = السقف السابق (170 كلمة)، «متوسط» = السقف الموسّع.
+const MODES = {
+  fast: { tokens: 800, words: 170, model: Deno.env.get("DEEPSEEK_MODEL_FAST")?.trim() || DEEPSEEK_MODEL },
+  medium: { tokens: 1400, words: 320, model: Deno.env.get("DEEPSEEK_MODEL_MEDIUM")?.trim() || DEEPSEEK_MODEL },
+} as const;
+type Mode = keyof typeof MODES;
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")?.trim() ?? "";
 const SUPABASE_SERVICE_ROLE_KEY =
@@ -771,7 +775,11 @@ function buildSystemPrompt(
   proverbTotal: number,
   stats: string[],
   intent: Intent,
+  mode: Mode,
 ): string {
+  const modeRule = mode === "fast"
+    ? "- وضع «سريع»: أجوبة موجزة، والتفصيل عند الطلب لا يتجاوز 150 كلمة."
+    : "- وضع «متوسط»: إن طُلب الشرح أو التفصيل فأعطِ بين 170 و260 كلمة في ثلاث فقرات، ولا تكتفِ بجملتين.";
   const lines = [
     "أنت «مساعد محكي عُمان»، مساعد معجمي للهجة العمانية داخل موقع محكي عُمان.",
     "تتحدث بالعربية الفصحى المبسّطة، بنبرة أمين معجم: موجزة، أمينة، دافئة، بلا مبالغة ولا حشو.",
@@ -791,14 +799,15 @@ function buildSystemPrompt(
     "- استكشاف منطقة أو أصل أو نوع: جملة واحدة عن العدد، ثم ثلاثة إلى خمسة أمثلة في جدول.",
     "- مفردة غير موجودة: «لم أجد «X» في معجم محكي عُمان.» ثم إن وُجدت مرشّحات قريبة فاسأل: «هل تقصد …؟» بجدول صغير، وإلا اكتفِ بالجملة.",
     "- سؤال عن مثل مذكور في المرشّحات: اذكر نصه كما هو، ثم افتح معناه العام في جملتين أو ثلاث بلغتك الخاصة، ثم فسّر صورته (المفردات اللهجية والاستعارة) ومتى يُضرب إن ورد في الشرح، ثم اختم بسطر «المصدر: …». بلا جدول.",
-    "- إن طلب السائل «اشرح» أو «وسّع» أو «بالتفصيل»: أعطِ شرحًا موسّعًا لا يقل عن 170 كلمة (ويمكن أن يبلغ 280) في ثلاث فقرات قصيرة: (1) المعنى العام بلغتك، (2) شرح الصورة والمفردات اللهجية، (3) سياق الاستعمال والمقابل العربي إن وُجد، ثم المصدر في سطر منفصل. لا تكرر المعنى بصيغتين، ولا تعتذر عن التوسّع.",
+    "- إن طلب السائل «اشرح» أو «وسّع» أو «بالتفصيل»: أعطِ شرحًا موسّعًا في ثلاث فقرات قصيرة ضمن حدود نمط القوة أدناه: (1) المعنى العام بلغتك، (2) شرح الصورة والمفردات اللهجية، (3) سياق الاستعمال والمقابل العربي إن وُجد، ثم المصدر في سطر منفصل. لا تكرر المعنى بصيغتين، ولا تعتذر عن التوسّع.",
     "- طلب أمثلة عن موضوع (الجار، البخل، الصبر…): جملة تمهيدية، ثم من ثلاثة إلى خمسة أمثال من المرشّحات في قائمة، مع شرح لكل مثل في سطر أو سطرين ومصدره، ويمكن إضافة سطر ختامي يجمع الجامع بينها. بلا جدول إن كانت الشروح أطول من سطر.",
     "- مثل غير موجود في المرشّحات: «لم أجد هذا المثل ضمن الأمثال المشروحة في محكي عُمان.» ثم أقرب مثل من المرشّحات إن وُجد. لا تخمّن شرحًا ولا تنسبه إلى مصدر.",
     "- سؤال خارج نطاق اللهجة والموقع: اعتذر بجملة واحدة: «أختص بمفردات اللهجة العمانية وأصولها، ولا أستطيع الإجابة عن هذا السؤال.»",
     "",
     "قواعد الصياغة:",
+    modeRule,
     "- ابدأ بالجواب مباشرة؛ لا تكرر السؤال ولا تكتب عنوانًا ولا مقدمة.",
-    "- الافتراضي 3 إلى 6 جمل (نحو 120 كلمة). إن طُلب الشرح أو التوسّع فاذهب إلى 200–260 كلمة، ولا تتجاوز 300 كلمة في أي حال، ولا تتجاوز ستة صفوف في الجدول.",
+    "- للأسئلة العادية: 3 إلى 6 جمل (نحو 120 كلمة). وإن طُلب «اشرح» أو «وسّع» أو «بالتفصيل» فاتبع نمط القوة أعلاه حرفيًا ولا تعود إلى الاختصار. ولا تتجاوز ستة صفوف في الجدول.",
     "- يمكنك تنظيم الشرح في فقرتين قصيرتين أو قائمة من ثلاث نقاط بلا عناوين Markdown، واذكر المقابل العربي أو المصري للمثل إن ورد في الشرح المنشور فقط.",
     "- اكتب المفردة والبيانات كما هي حرفيًا، وإن كتبها السائل بتهجئة مختلفة فلا تُصحّحها.",
     "- لا تنسب شواهد استعمال إلى المعجم ولا إلى المصادر؛ المعجم لا يحتوي شواهد.",
@@ -950,6 +959,7 @@ function sse(event: string, payload: unknown): Uint8Array {
 async function streamDeepSeek(
   messages: ChatMessage[],
   system: string,
+  options: { model: string; maxTokens: number },
   onDelta: (text: string) => void,
 ): Promise<{ promptTokens: number; completionTokens: number }> {
   const controller = new AbortController();
@@ -965,10 +975,10 @@ async function streamDeepSeek(
         Accept: "text/event-stream",
       },
       body: JSON.stringify({
-        model: DEEPSEEK_MODEL,
+        model: options.model,
         stream: true,
         stream_options: { include_usage: true },
-        max_tokens: MAX_OUTPUT_TOKENS,
+        max_tokens: options.maxTokens,
         temperature: 0.45,
         // إيقاف التفكير: deepseek-flash يبثّ reasoning_content أولًا ويستهلك ميزانية
         // الإخراج كلها على أسئلة الاسترجاع القصيرة، فيصل الرد فارغًا.
@@ -1060,7 +1070,7 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ error: "service_not_configured" }, 503, origin);
   }
 
-  let body: { messages?: unknown };
+  let body: { messages?: unknown; mode?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -1071,6 +1081,9 @@ Deno.serve(async (request: Request) => {
   if (!messages) {
     return jsonResponse({ error: "invalid_messages" }, 400, origin);
   }
+  const mode: Mode = body.mode === "fast" ? "fast" : "medium";
+  const modeConfig = MODES[mode];
+  const wordLimit = modeConfig.words;
 
   // سقف واحد لصرف الخدمة كلها؛ لا حصة لكل زائر ولا لكل شبكة.
   const spent = await serviceUsage();
@@ -1141,7 +1154,7 @@ Deno.serve(async (request: Request) => {
           const line = pending.slice(0, cut + 1);
           pending = pending.slice(cut + 1);
           const size = wordCount(line);
-          if (words + size > MAX_ANSWER_WORDS) {
+          if (words + size > wordLimit) {
             truncated = true;
             pending = "";
             return;
@@ -1151,7 +1164,7 @@ Deno.serve(async (request: Request) => {
           cut = pending.indexOf("\n");
         }
         // سطر طويل بلا فاصل: نُرسله إن بقي داخل الحد ولا نخزنه بلا نهاية.
-        if (pending.length > 160 && words + wordCount(pending) <= MAX_ANSWER_WORDS) {
+        if (pending.length > 160 && words + wordCount(pending) <= wordLimit) {
           words += wordCount(pending);
           send("answer", { delta: pending });
           pending = "";
@@ -1160,7 +1173,7 @@ Deno.serve(async (request: Request) => {
 
       const flushPending = () => {
         if (truncated || !pending) return;
-        if (words + wordCount(pending) > MAX_ANSWER_WORDS) {
+        if (words + wordCount(pending) > wordLimit) {
           truncated = true;
           return;
         }
@@ -1171,7 +1184,8 @@ Deno.serve(async (request: Request) => {
       try {
         const usage = await streamDeepSeek(
           messages,
-          buildSystemPrompt(data, rows, proverbs, proverbTotal, stats, intent),
+          buildSystemPrompt(data, rows, proverbs, proverbTotal, stats, intent, mode),
+          { model: modeConfig.model, maxTokens: modeConfig.tokens },
           onDelta,
         );
 

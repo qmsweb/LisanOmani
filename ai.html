@@ -40,6 +40,14 @@ scripts:
 
       <div class="mk-composer-shell">
         <div class="mk-composer-width">
+          <div class="mk-power" role="group" aria-labelledby="mk-power-label">
+            <span class="mk-power-label" id="mk-power-label">قوة النموذج</span>
+            <div class="mk-power-seg">
+              <button class="mk-power-btn" type="button" data-mode="fast" aria-pressed="false">سريع</button>
+              <button class="mk-power-btn is-active" type="button" data-mode="medium" aria-pressed="true">متوسط</button>
+            </div>
+          </div>
+
           <div class="mk-alert" id="mk-alert" role="alert" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
             <span id="mk-alert-text"></span>
