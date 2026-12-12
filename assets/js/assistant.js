@@ -26,6 +26,7 @@
   const state = { messages: [], streaming: false, controller: null };
   const DEFAULT_NOTE = quotaNote ? quotaNote.textContent : '';
   const STORE_KEY = 'mahki.assistant.thread.v1';
+  const THREAD_TTL_MS = 24 * 60 * 60 * 1000; // تنتهي صلاحية المحادثة المحفوظة بعد يوم
 
   function escapeHtml(text) {
     return String(text)
@@ -250,6 +251,10 @@
       return;
     }
     if (!saved || !Array.isArray(saved.messages) || !saved.messages.length) return;
+    if (!saved.at || Date.now() - Number(saved.at) > THREAD_TTL_MS) {
+      clearThread();
+      return;
+    }
 
     state.messages = saved.messages
       .filter(function (m) { return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; })
@@ -486,7 +491,7 @@
       showEmpty();
       input.value = '';
       autosize();
-      input.focus();
+      // لا نركّز الحقل تلقائيًا: التركيز يفتح لوحة المفاتيح على الهاتف بلا طلب المستخدم.
     });
   }
 
