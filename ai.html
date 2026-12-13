@@ -10,9 +10,24 @@ scripts:
   - /assets/js/assistant.js
 ---
 <section class="page-head assistant-head">
-  <div class="container">
+  <div class="container assistant-head-inner">
     <h1>المساعد <span class="assistant-tag">تجريبي</span></h1>
     <button class="mk-reset" id="mk-new" type="button">محادثة جديدة</button>
+    <button class="mk-reset" id="mk-model-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mk-model-menu">
+      <span id="mk-model-label">سريع</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="mk-model-menu" id="mk-model-menu" role="menu" aria-labelledby="mk-model-btn" hidden>
+      <p class="mk-model-title">قوة النموذج</p>
+      <button class="mk-model-option" type="button" role="menuitemradio" data-mode="fast" aria-checked="true">
+        <span>سريع</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+      </button>
+      <button class="mk-model-option" type="button" role="menuitemradio" data-mode="medium" aria-checked="false">
+        <span>متوسط</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -49,25 +64,6 @@ scripts:
             <label class="mk-sr-only" for="mk-input">سؤالك إلى محكي عُمان</label>
             <textarea class="mk-input" id="mk-input" name="message" rows="1" maxlength="1500" placeholder="اسأل"></textarea>
 
-            <div class="mk-model" id="mk-model">
-              <button class="mk-model-btn" id="mk-model-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mk-model-menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>
-                <span id="mk-model-label">سريع</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              <div class="mk-model-menu" id="mk-model-menu" role="menu" aria-labelledby="mk-model-btn" hidden>
-                <p class="mk-model-title">قوة النموذج</p>
-                <button class="mk-model-option" type="button" role="menuitemradio" data-mode="fast" aria-checked="true">
-                  <span>سريع</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
-                </button>
-                <button class="mk-model-option" type="button" role="menuitemradio" data-mode="medium" aria-checked="false">
-                  <span>متوسط</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
-                </button>
-              </div>
-            </div>
-
             <div class="mk-composer-actions">
               <button class="mk-stop" id="mk-stop" type="button" hidden>
                 <span class="mk-stop-square" aria-hidden="true"></span>
@@ -80,7 +76,7 @@ scripts:
           </form>
 
           <p class="mk-disclaimer">
-            المساعد في محكي عُمان قد تنتج عنه أخطاء.
+            ابن فارس في محكي عُمان قد تنتج عنه أخطاء.
             <span class="mk-disclaimer-sub" id="mk-disclaimer-sub"></span>
             <span class="mk-privacy-line">باستعمالك للمساعد الذكي فإنك توافق على <a class="mk-privacy-link" href="{{ '/privacy/' | relative_url }}">سياسة الخصوصية</a>.</span>
           </p>

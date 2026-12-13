@@ -499,13 +499,15 @@
     if (modelMenu.parentElement !== document.body) document.body.appendChild(modelMenu);
     // القائمة تُفتح فوق مربع الكتابة: نحسب موضعها من الزر ونرفعها فوق المحرر كله.
     const anchor = modelBtn.getBoundingClientRect();
-    const composer = modelBtn.closest('.mk-composer') || modelBtn;
-    const box = composer.getBoundingClientRect();
+    const composer = modelBtn.closest('.mk-composer');
     const width = modelMenu.offsetWidth;
     const height = modelMenu.offsetHeight;
     // القائمة تُحاذى إلى يمين الزر (بداية السطر في RTL) لا إلى يسار المحرر.
     const left = Math.max(10, Math.min(window.innerWidth - width - 10, anchor.right - width));
-    const top = Math.max(10, box.top - height - 8);
+    // إن كان الزر داخل المحرر تُفتح القائمة فوقه؛ وإن كان في رأس الصفحة فتُفتح تحته مباشرة.
+    const top = composer
+      ? Math.max(10, composer.getBoundingClientRect().top - height - 8)
+      : Math.min(window.innerHeight - height - 10, anchor.bottom + 8);
     modelMenu.style.left = left + 'px';
     modelMenu.style.top = top + 'px';
   }

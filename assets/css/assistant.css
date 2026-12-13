@@ -25,7 +25,27 @@
   .mk-chat { padding-bottom: 132px; }
 }
 
-/* رأس الصفحة: زر محادثة جديدة أسفل الوصف */
+/* رأس الصفحة: محادثة جديدة يمينًا، وزر قوة النموذج في اليسار مقابلًا له */
+.assistant-head-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.assistant-head-inner h1 { margin: 0; }
+#mk-model-btn {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#mk-model-btn svg { width: 13px; height: 13px; }
+#mk-model-btn[aria-expanded="true"] {
+  border-color: #a33a2b;
+  color: #7d2b20;
+  background: #fbeeeb;
+}
+
 .mk-reset {
   margin-top: 4px;
   padding: 8px 14px;
@@ -351,9 +371,7 @@
 
 .mk-composer-width { width: 100%; max-width: 720px; margin: 0 auto; }
 
-/* قوة النموذج: زر النموذج داخل المحرر مع قائمة اختيار */
-.mk-model { grid-area: model; position: relative; justify-self: start; margin: 0 0 1px 1px; }
-
+/* قوة النموذج: زر في رأس الصفحة مع قائمة اختيار */
 .mk-model-btn {
   display: inline-flex;
   align-items: center;
@@ -431,9 +449,7 @@
 .mk-composer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "input actions"
-    "model actions";
+  grid-template-areas: "input actions";
   align-items: end;
   gap: 6px;
   padding: 6px;
