@@ -9,7 +9,7 @@
 - label: المساعد
   href: /ai/
   nav: assistant
-  icon: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>'
+  image: /assets/img/ibnfaris-mark.png
 - label: الخريطة
   href: /map/
   nav: map
