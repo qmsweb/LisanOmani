@@ -519,8 +519,9 @@ body.menu-open {
   object-fit: contain;
 }
 .bottom-nav a.bottom-nav-assistant .bottom-nav-icon img {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
 }
 
 .bottom-nav a.bottom-nav-assistant:active .bottom-nav-icon { transform: translateX(-50%) scale(.94); }
