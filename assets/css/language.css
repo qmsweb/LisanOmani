@@ -485,7 +485,7 @@ textarea:focus {
 
 /* شريط سفلي */
 .bottom-nav {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .5));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .93), rgba(255, 255, 255, .87));
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border-top-color: var(--glass-line);
