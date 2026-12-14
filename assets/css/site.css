@@ -1857,15 +1857,17 @@ tbody tr:last-child td { border-bottom: 0; }
 
 .word-share .share-icon { padding-inline: 12px; }
 .word-share .share-icon svg { width: 20px; height: 20px; }
-/* زر المساعد الذكي: دائرة حمراء بأيقونة ابن فارس البيضاء */
+/* زر المساعد الذكي: كبسولة حمراء بأيقونة ابن فارس البيضاء ونصّها */
 .word-share .share-assist {
   flex: 0 0 auto;
-  width: 44px;
+  gap: 8px;
   height: 44px;
-  padding: 0;
-  border-radius: 50%;
+  padding: 0 16px;
+  border-radius: 999px;
   border-color: var(--accent);
   background: var(--accent);
+  color: #fff;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1874,10 +1876,11 @@ tbody tr:last-child td { border-bottom: 0; }
 .word-share .share-assist:focus-visible {
   border-color: var(--accent-ink);
   background: var(--accent-ink);
+  color: #fff;
 }
 .word-share .share-assist img {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   flex: 0 0 auto;
 }
