@@ -32,13 +32,13 @@
 <meta name="twitter:title" content="{{ page.og_title | default: page_title }}">
 <meta name="twitter:description" content="{{ page_desc }}">
 <meta name="twitter:image" content="{{ '/assets/img/og-cover.png' | absolute_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 {%- if page.leaflet %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 {%- endif %}
 {%- for css in page.extra_css %}
-<link rel="stylesheet" href="{{ css | relative_url }}">
+<link rel="stylesheet" href="{{ css | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 {%- endfor %}
-<link rel="stylesheet" href="{{ '/assets/css/language.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/language.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="{{ '/assets/fonts/readex/ReadexPro-var.woff2' | relative_url }}">
