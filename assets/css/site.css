@@ -1862,8 +1862,8 @@ tbody tr:last-child td { border-bottom: 0; }
   flex: 0 0 auto;
   gap: 8px;
   height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
+  padding: 0 18px;
+  border-radius: 8px;
   border-color: var(--accent);
   background: var(--accent);
   color: #fff;
@@ -1871,6 +1871,18 @@ tbody tr:last-child td { border-bottom: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+/* زر المشاركة أفتح من خلفية الصفحة ليكون واضحًا */
+.word-share .btn-ghost {
+  background: #fff;
+  border-color: #ddd9cf;
+  color: var(--ink);
+}
+.word-share .btn-ghost:hover,
+.word-share .btn-ghost:focus-visible {
+  background: #fff;
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 .word-share .share-assist:hover,
 .word-share .share-assist:focus-visible {
