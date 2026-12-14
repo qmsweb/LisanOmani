@@ -1857,6 +1857,30 @@ tbody tr:last-child td { border-bottom: 0; }
 
 .word-share .share-icon { padding-inline: 12px; }
 .word-share .share-icon svg { width: 20px; height: 20px; }
+/* زر المساعد الذكي: دائرة حمراء بأيقونة ابن فارس البيضاء */
+.word-share .share-assist {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border-color: var(--accent);
+  background: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.word-share .share-assist:hover,
+.word-share .share-assist:focus-visible {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+}
+.word-share .share-assist img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
 
 .region-word-all {
   border-style: solid;

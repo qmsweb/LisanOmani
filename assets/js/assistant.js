@@ -560,5 +560,29 @@
   initMode();
   autosize();
   restoreThread();
+
+  // فتح المساعد من صفحة مفردة أو مثل: محادثة جديدة يبدأها السؤال الجاهز من الرابط.
+  (function seedFromQuery() {
+    let seed = '';
+    try {
+      seed = (new URLSearchParams(location.search).get('ask') || '').trim();
+    } catch (error) {
+      return;
+    }
+    if (!seed) return;
+    if (state.controller) state.controller.abort();
+    state.messages = [];
+    clearThread();
+    log.innerHTML = '';
+    hideAlert();
+    if (quotaNote) quotaNote.textContent = DEFAULT_NOTE;
+    showEmpty();
+    input.value = '';
+    autosize();
+    // يُزال المعامل من العنوان كي لا يتكرر الإرسال عند إعادة التحميل.
+    try { history.replaceState(null, '', location.pathname); } catch (error) { /* تجاهل */ }
+    send(seed);
+  })();
+
   announce('المساعد جاهز.');
 })();
