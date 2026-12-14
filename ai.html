@@ -12,11 +12,15 @@ scripts:
 <section class="page-head assistant-head">
   <div class="container assistant-head-inner">
     <h1>المساعد <span class="assistant-tag">تجريبي</span></h1>
-    <button class="mk-reset" id="mk-new" type="button">محادثة جديدة</button>
-    <button class="mk-reset" id="mk-model-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mk-model-menu">
-      <span id="mk-model-label">سريع</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </button>
+    <div class="assistant-head-row">
+      <button class="mk-reset mk-icon-btn" id="mk-new" type="button" aria-label="محادثة جديدة" title="محادثة جديدة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg>
+      </button>
+      <button class="mk-reset" id="mk-model-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mk-model-menu">
+        <span id="mk-model-label">سريع</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
     <div class="mk-model-menu" id="mk-model-menu" role="menu" aria-labelledby="mk-model-btn" hidden>
       <p class="mk-model-title">قوة النموذج</p>
       <button class="mk-model-option" type="button" role="menuitemradio" data-mode="fast" aria-checked="true">

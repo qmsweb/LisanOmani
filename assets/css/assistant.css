@@ -28,13 +28,32 @@
 /* رأس الصفحة: محادثة جديدة يمينًا، وزر قوة النموذج في اليسار مقابلًا له */
 .assistant-head-inner {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
 }
 .assistant-head-inner h1 { margin: 0; }
+/* محادثة جديدة أسفل الاسم في اليمين، وقوة النموذج في اليسار مقابلها */
+.assistant-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+.mk-icon-btn {
+  margin-top: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mk-icon-btn { color: #6a655d; }
+.mk-icon-btn svg { width: 19px; height: 19px; }
 #mk-model-btn {
-  margin-inline-start: auto;
+  margin-top: 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
