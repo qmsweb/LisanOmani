@@ -407,6 +407,15 @@ function toRow(raw: Record<string, unknown>): Row | null {
   };
 }
 
+// صف من ملف المعجم مباشرة، مع دمج الشرح الإضافي في الملاحظة ليصل إلى المرشّحات.
+function entryRow(entry: LexiconEntry, data: LexiconData): Row | null {
+  const sourceShort = entry.sharhSource ? data.sources?.[entry.sharhSource]?.short : "";
+  const note = entry.note || (entry.sharh
+    ? `شرح إضافي: ${entry.sharh}${sourceShort ? ` (${sourceShort})` : ""}`
+    : undefined);
+  return toRow({ ...entry, note, source_short: data.sources?.[entry.source ?? ""]?.short });
+}
+
 // بحث محلي احتياطي إن تعذّر الوصول إلى الجدول.
 function localRows(question: string, data: LexiconData): Row[] {
   const tokens = norm(question).split(/[^\p{L}\p{N}]+/u).filter((t) => t.length >= 3 && !AR_STOP.has(t));
@@ -414,7 +423,7 @@ function localRows(question: string, data: LexiconData): Row[] {
     const word = norm(entry.word ?? "");
     return tokens.some((token) => word.includes(token) || token.includes(word));
   });
-  return hits.slice(0, 8).map((entry) => toRow({ ...entry, source_short: data.sources?.[entry.source ?? ""]?.short }))
+  return hits.slice(0, 8).map((entry) => entryRow(entry, data))
     .filter((row): row is Row => Boolean(row));
 }
 
@@ -523,7 +532,7 @@ function matchRows(data: LexiconData, tokens: string[]): Row[] {
       const word = norm(entry.word ?? "");
       if (!word) continue;
       if (word === token || (token.length >= 3 && (word.startsWith(token) || token.startsWith(word)))) {
-        const row = toRow({ ...entry, source_short: data.sources?.[entry.source ?? ""]?.short });
+        const row = entryRow(entry, data);
         if (row) out.push(row);
       }
     }
@@ -672,7 +681,7 @@ async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> 
     if (intent.type) {
       for (const entry of data.entries) {
         if ((entry.type || "").trim() !== intent.type) continue;
-        add({ ...entry, source_short: data.sources?.[entry.source ?? ""]?.short });
+        add({ ...entry, source_short: data.sources?.[entry.source ?? ""]?.short, note: entry.note || (entry.sharh ? `شرح إضافي: ${entry.sharh}${entry.sharhSource && data.sources?.[entry.sharhSource]?.short ? ` (${data.sources[entry.sharhSource].short})` : ""}` : undefined) });
         if (seen.size >= 10) break;
       }
     }
