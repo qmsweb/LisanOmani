@@ -49,7 +49,6 @@ button.mk-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #4a453f;
 }
 button.mk-icon-btn svg { width: 26px; height: 26px; flex: 0 0 auto; }
 #mk-model-btn {
