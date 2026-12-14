@@ -565,8 +565,8 @@ button.mk-icon-btn svg { width: 26px; height: 26px; flex: 0 0 auto; }
 /* فوق شريط التنقل السفلي في الجوال */
 @media (max-width: 899.98px) {
   .mk-composer-shell {
-    /* فوق الشريط السفلي للتنقل */
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    /* ملاصق لشريط التنقل السفلي بلا فراغ (ارتفاعه 58px) */
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
     padding-block: 8px;
   }
   .mk-disclaimer {
