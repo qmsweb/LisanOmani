@@ -191,8 +191,7 @@
   }
 
   function updateMessage(node, text, streaming) {
-    node.content.innerHTML = render(text) +
-      (streaming ? '<span class="mk-caret" aria-hidden="true"></span>' : '');
+    node.content.innerHTML = render(text);
     atBottom();
   }
 
