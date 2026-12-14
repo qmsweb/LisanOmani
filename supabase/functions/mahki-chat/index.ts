@@ -349,7 +349,9 @@ let syncedHash = "";
 // نحفظ نسخة قابلة للاستعلام في Postgres عند تغيّر ملف المعجم، ونحذف ما أُزيل منه.
 async function syncLexicon(data: LexiconData): Promise<void> {
   if (!admin) return;
-  const hash = `${data.entries.length}:${data.entries[0]?.id ?? ""}:${data.entries.at(-1)?.id ?? ""}`;
+  const hash = `${data.entries.length}:` + data.entries
+    .map((entry) => [entry.id, entry.word, entry.meaning, entry.origin, entry.region, entry.type, entry.source, ...(entry.also ?? []), entry.page, entry.note].join("~"))
+    .join("|");
   if (hash === syncedHash) return;
 
   const mark = new Date().toISOString();
