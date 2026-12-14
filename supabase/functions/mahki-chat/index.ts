@@ -93,6 +93,8 @@ type LexiconEntry = {
   page?: string;
   source?: string;
   also?: string[];
+  sharh?: string;
+  sharhSource?: string;
   example?: string;
   type?: string;
   originLang?: string;
@@ -350,7 +352,7 @@ let syncedHash = "";
 async function syncLexicon(data: LexiconData): Promise<void> {
   if (!admin) return;
   const hash = `${data.entries.length}:` + data.entries
-    .map((entry) => [entry.id, entry.word, entry.meaning, entry.origin, entry.region, entry.type, entry.source, ...(entry.also ?? []), entry.page, entry.note].join("~"))
+    .map((entry) => [entry.id, entry.word, entry.meaning, entry.origin, entry.region, entry.type, entry.source, ...(entry.also ?? []), entry.page, entry.note, entry.sharh, entry.sharhSource].join("~"))
     .join("|");
   if (hash === syncedHash) return;
 
@@ -371,7 +373,9 @@ async function syncLexicon(data: LexiconData): Promise<void> {
         .filter(Boolean)
         .join("؛ ") || null,
       page: entry.page ?? null,
-      note: entry.note ?? null,
+      note: entry.note || (entry.sharh
+        ? `شرح إضافي: ${entry.sharh}${entry.sharhSource && data.sources?.[entry.sharhSource]?.short ? ` (${data.sources[entry.sharhSource].short})` : ""}`
+        : null),
       updated_at: mark,
       synced_at: mark,
     }));

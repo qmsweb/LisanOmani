@@ -28,6 +28,16 @@ layout: default
         <h2 class="word-label">المعنى</h2>
         <p class="word-meaning">{{ w.meaning }}</p>
       </div>
+      {%- if w.sharh and w.sharh != "" %}
+      {%- assign sharh_src = site.data.sources[w.sharhSource] %}
+      <div class="word-block">
+        <h2 class="word-label">شرح إضافي</h2>
+        <p class="word-meaning">{{ w.sharh }}</p>
+        {%- if sharh_src %}
+        <p class="word-source">المصدر: {% if sharh_src.url %}<a href="{{ sharh_src.url }}" target="_blank" rel="noopener">{{ sharh_src.short }}</a>{% else %}{{ sharh_src.short }}{% endif %}</p>
+        {%- endif %}
+      </div>
+      {%- endif %}
       {%- if w.example %}
       <div class="word-block">
         <h2 class="word-label">الشاهد</h2>

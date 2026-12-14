@@ -35,7 +35,7 @@
       if (origin && entry.originLang !== origin) return false;
       if (!query) return true;
       const haystack = normalizeArabic(
-        [entry.word, entry.meaning, entry.origin, entry.note].join(' ')
+        [entry.word, entry.meaning, entry.origin, entry.note, entry.sharh].join(' ')
       );
       return haystack.includes(query);
     });
@@ -58,7 +58,8 @@
         : '';
       const source = entry.source === 'samarrai' && entry.page
         ? `<p class="entry-note">السمرائي، إبراهيم، ص ${escapeHtml(entry.page)}</p>`
-        : (entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : '');
+        : (entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>`
+          : (entry.sharh ? `<p class="entry-note">${escapeHtml(entry.sharh)}</p>` : ''));
 
       return `
         <article class="entry">

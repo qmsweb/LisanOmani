@@ -1306,6 +1306,8 @@
   region: ظفار
   note: ''
   source: dhofar-sablah
+  sharh: 'في لهجة حضر صلالة: شحبل = ضب.'
+  sharhSource: dhofar-urban
   also: [dhofar-kalimat]
 - id: '143'
   word: 'بوبناه'
@@ -1568,6 +1570,8 @@
   region: ظفار
   note: ''
   source: dhofar-sablah
+  sharh: 'البوني: باب سدّة (رواية «طفلة»، ص69).'
+  sharhSource: awal-amushush
 - id: '172'
   word: 'الشرفة'
   meaning: 'الشباك (الدريشة)'
@@ -1577,6 +1581,8 @@
   region: ظفار
   note: ''
   source: dhofar-sablah
+  sharh: 'في لهجة حضر صلالة: شرفه = دريشة.'
+  sharhSource: dhofar-urban
 - id: '173'
   word: 'بشرف'
   meaning: 'سترى من الشباك'
@@ -1659,6 +1665,8 @@
   region: ظفار
   note: ''
   source: dhofar-sablah
+  sharh: 'في لهجة حضر صلالة: يغبز = يملّ.'
+  sharhSource: dhofar-urban
 - id: '182'
   word: 'حاموه'
   meaning: 'ليش'
@@ -1882,6 +1890,8 @@
   region: ظفار
   note: ''
   source: dhofar-kalimat
+  sharh: 'اسم محلي باللهجة الظفارية يطلق على الساحة أو الميدان، ويسمى أيضًا الصرفة وسمحان.'
+  sharhSource: riya-ghabb
 - id: '206'
   word: 'الجابية'
   meaning: 'مكان يتجمع فيه الماء لسقي الأشجار'
@@ -1891,6 +1901,8 @@
   region: ظفار
   note: ''
   source: dhofar-kalimat
+  sharh: 'الجابية: البركة.'
+  sharhSource: awal-amushush
 - id: '207'
   word: 'الغارف'
   meaning: 'المزرعة'
@@ -1900,6 +1912,8 @@
   region: ظفار
   note: ''
   source: dhofar-kalimat
+  sharh: 'يطلق أهل ظفار اسم الغارف على مزارعهم، وجمعه غوارف، وأصله من غرف الماء.'
+  sharhSource: riya-gharif
   also: [dhofar-nabd]
 - id: '208'
   word: 'الدوم (علب)'
@@ -2343,6 +2357,8 @@
   region: ظفار
   note: ''
   source: dhofar-nabd
+  sharh: 'وشاح المرأة (رواية «طفلة»، ص20).'
+  sharhSource: awal-amushush
 - id: '257'
   word: 'حيسة'
   meaning: 'وجع شديد في البطن'

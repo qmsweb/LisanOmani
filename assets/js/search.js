@@ -63,7 +63,8 @@
       : '';
     const source = entry.source === 'samarrai' && entry.page
       ? `<p class="entry-note">السمرائي، إبراهيم، ص ${escapeHtml(entry.page)}</p>`
-      : (entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : '');
+      : (entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>`
+        : (entry.sharh ? `<p class="entry-note">${escapeHtml(entry.sharh)}</p>` : ''));
 
     return `
       <article class="entry">
@@ -129,7 +130,7 @@
       if (params.region && entry.region !== params.region) return false;
       if (params.type && entry.type !== params.type) return false;
       if (!query) return true;
-      return normalizeArabic([entry.word, entry.meaning, entry.origin, entry.note].join(' ')).includes(query);
+      return normalizeArabic([entry.word, entry.meaning, entry.origin, entry.note, entry.sharh].join(' ')).includes(query);
     });
 
     if (query) {
