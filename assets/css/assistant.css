@@ -568,6 +568,8 @@ button.mk-icon-btn svg { width: 26px; height: 26px; flex: 0 0 auto; }
     /* ملاصق لشريط التنقل السفلي بلا فراغ (ارتفاعه 58px) */
     bottom: calc(58px + env(safe-area-inset-bottom, 0px));
     padding-block: 8px;
+    /* يكفي لارتفاع زر المساعد الدائري البارز فوق الشريط (18px) */
+    padding-bottom: 26px;
   }
   .mk-disclaimer {
     display: block;
