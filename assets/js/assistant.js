@@ -218,6 +218,11 @@
     if (!Array.isArray(list) || !list.length) return;
     const body = node.el.querySelector('.mk-msg-body');
     if (!body) return;
+    const next = list.slice(0, 3).map(String);
+    const current = Array.from(body.querySelectorAll('.mk-followups .mk-followup')).map(function (btn) {
+      return btn.textContent;
+    });
+    if (current.length === next.length && current.every(function (text, i) { return text === next[i]; })) return;
     body.querySelectorAll('.mk-followups').forEach(function (el) { el.remove(); });
     addFollowUps(node, list);
   }
@@ -418,7 +423,10 @@
             updateMessage(node, answer, true);
           } else if (event === 'done') {
             if (payload && payload.truncated) cutShort = true;
-            if (payload && Array.isArray(payload.followups)) followUps = payload.followups;
+            if (payload && Array.isArray(payload.followups)) {
+              followUps = payload.followups;
+              setFollowUps(node, followUps);
+            }
           } else if (event === 'followups') {
             if (payload && Array.isArray(payload.followups)) {
               followUps = payload.followups;
