@@ -74,7 +74,7 @@
         </div>
         <p class="entry-meaning">${escapeHtml(entry.meaning)}</p>
         ${example}
-        <div class="entry-meta">${originBadge}</div>
+        ${originBadge ? `<div class="entry-meta">${originBadge}</div>` : ''}
         ${source}
       </article>`;
   }

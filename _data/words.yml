@@ -1300,8 +1300,8 @@
 - id: '142'
   word: 'شحبل'
   meaning: 'الحرباء'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1310,8 +1310,8 @@
 - id: '143'
   word: 'بوبناه'
   meaning: 'أرجوك'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1319,8 +1319,8 @@
 - id: '144'
   word: 'فذرة'
   meaning: 'رعب'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1328,8 +1328,8 @@
 - id: '145'
   word: 'نكع'
   meaning: 'تعال'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1337,8 +1337,8 @@
 - id: '146'
   word: 'إنداه'
   meaning: 'تعال (ويروى: أعطني)'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1346,8 +1346,8 @@
 - id: '147'
   word: 'تحالي'
   meaning: 'شوف'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1355,8 +1355,8 @@
 - id: '148'
   word: 'خبور'
   meaning: 'كيف أخبارك؟ / ما الأخبار؟'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1364,8 +1364,8 @@
 - id: '149'
   word: 'خبور خير'
   meaning: 'الحمد لله، الأخبار سارة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1373,8 +1373,8 @@
 - id: '150'
   word: 'عادوه'
   meaning: 'كيف'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1382,8 +1382,8 @@
 - id: '151'
   word: 'يقوع لي'
   meaning: 'يكن هني'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1391,8 +1391,8 @@
 - id: '152'
   word: 'شعي'
   meaning: 'رحِيم'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1400,8 +1400,8 @@
 - id: '153'
   word: 'أمبير'
   meaning: 'ولد'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1409,8 +1409,8 @@
 - id: '154'
   word: 'أمبيري'
   meaning: 'ولد'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1418,8 +1418,8 @@
 - id: '155'
   word: 'غابجوت'
   meaning: 'بنت'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1427,8 +1427,8 @@
 - id: '156'
   word: 'قمبع'
   meaning: 'ثور'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1436,8 +1436,8 @@
 - id: '157'
   word: 'نثرور'
   meaning: 'طفل صغير'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1445,8 +1445,8 @@
 - id: '158'
   word: 'يحاكمني'
   meaning: 'ينازعني'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1454,8 +1454,8 @@
 - id: '159'
   word: 'غضنة'
   meaning: 'حبوب'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1463,8 +1463,8 @@
 - id: '160'
   word: 'كيرح'
   meaning: 'حمار'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1472,8 +1472,8 @@
 - id: '161'
   word: 'عادو'
   meaning: 'بعده'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1481,8 +1481,8 @@
 - id: '162'
   word: 'خبسون'
   meaning: 'خايس'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1490,8 +1490,8 @@
 - id: '163'
   word: 'تهباع'
   meaning: 'مرتخٍ'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1499,8 +1499,8 @@
 - id: '164'
   word: 'بقعة'
   meaning: 'مكان'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1508,8 +1508,8 @@
 - id: '165'
   word: 'زحمت'
   meaning: 'جئت'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1517,8 +1517,8 @@
 - id: '166'
   word: 'ياخة'
   meaning: 'شايف نفسه'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1526,8 +1526,8 @@
 - id: '167'
   word: 'جيت'
   meaning: 'فهمت'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1535,8 +1535,8 @@
 - id: '168'
   word: 'كيه'
   meaning: 'كيف'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1544,8 +1544,8 @@
 - id: '169'
   word: 'مقي'
   meaning: 'تملّق'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1553,8 +1553,8 @@
 - id: '170'
   word: 'خاس'
   meaning: 'خايس'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1562,8 +1562,8 @@
 - id: '171'
   word: 'البوني'
   meaning: 'الباب'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1571,8 +1571,8 @@
 - id: '172'
   word: 'الشرفة'
   meaning: 'الشباك (الدريشة)'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1580,8 +1580,8 @@
 - id: '173'
   word: 'بشرف'
   meaning: 'سترى من الشباك'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1589,8 +1589,8 @@
 - id: '174'
   word: 'أستحول'
   meaning: 'يفهم'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1599,8 +1599,8 @@
 - id: '175'
   word: 'يك'
   meaning: 'أنت'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1608,8 +1608,8 @@
 - id: '176'
   word: 'يش'
   meaning: 'أنتِ'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1617,8 +1617,8 @@
 - id: '177'
   word: 'وارك'
   meaning: 'ماذا بك؟'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1626,8 +1626,8 @@
 - id: '178'
   word: 'الكوهي'
   meaning: 'البغيض'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1635,8 +1635,8 @@
 - id: '179'
   word: 'الغبري'
   meaning: 'العفريت'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1644,8 +1644,8 @@
 - id: '180'
   word: 'الجوهري'
   meaning: 'الجني الأزرق'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1653,8 +1653,8 @@
 - id: '181'
   word: 'يغبز'
   meaning: 'يقف يبصبص ويستمع إلى حديث الآخرين (فضولي)'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1662,8 +1662,8 @@
 - id: '182'
   word: 'حاموه'
   meaning: 'ليش'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1671,8 +1671,8 @@
 - id: '183'
   word: 'نوبه'
   meaning: 'لا'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1680,8 +1680,8 @@
 - id: '184'
   word: 'مستن'
   meaning: 'مسرع'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1690,8 +1690,8 @@
 - id: '185'
   word: 'شقع'
   meaning: 'نائم على ظهره'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1700,8 +1700,8 @@
 - id: '186'
   word: 'السحناة'
   meaning: 'عصارة من ماء وليمون وملح وسمك'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1709,8 +1709,8 @@
 - id: '187'
   word: 'تو'
   meaning: 'الآن'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1719,8 +1719,8 @@
 - id: '188'
   word: 'الشدغ'
   meaning: 'الخد'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1728,8 +1728,8 @@
 - id: '189'
   word: 'يشدخ'
   meaning: 'ينتشر'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1737,8 +1737,8 @@
 - id: '190'
   word: 'تروم'
   meaning: 'هل تستطيع؟'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1746,8 +1746,8 @@
 - id: '191'
   word: 'دوك'
   meaning: 'انظر / طالع'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1755,8 +1755,8 @@
 - id: '192'
   word: 'تتون'
   meaning: 'صغير، ويقال غالبًا للأطفال'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1764,8 +1764,8 @@
 - id: '193'
   word: 'جيب'
   meaning: 'هات'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1774,8 +1774,8 @@
 - id: '194'
   word: 'اندرّ'
   meaning: 'اخرج'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1783,8 +1783,8 @@
 - id: '195'
   word: 'أحيد'
   meaning: 'أعرف'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1792,8 +1792,8 @@
 - id: '196'
   word: 'عسب'
   meaning: 'عشان'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1801,8 +1801,8 @@
 - id: '197'
   word: 'هت'
   meaning: 'أعطني'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1811,8 +1811,8 @@
 - id: '198'
   word: 'غاوي'
   meaning: 'جميل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1821,8 +1821,8 @@
 - id: '199'
   word: 'إمبونه'
   meaning: 'كعادته'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1830,8 +1830,8 @@
 - id: '200'
   word: 'هاعه'
   meaning: 'لا، أداة نفي'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1840,8 +1840,8 @@
 - id: '201'
   word: 'مقمشة'
   meaning: 'ملعقة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1849,8 +1849,8 @@
 - id: '202'
   word: 'قحم'
   meaning: 'انزل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1858,8 +1858,8 @@
 - id: '203'
   word: 'نوبه ني'
   meaning: 'حتى أنا'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1867,8 +1867,8 @@
 - id: '204'
   word: 'الشيّاب'
   meaning: 'كبار السن، مفردها شيبة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1876,8 +1876,8 @@
 - id: '205'
   word: 'الغب'
   meaning: 'المكان الفسيح الفاضي'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1885,8 +1885,8 @@
 - id: '206'
   word: 'الجابية'
   meaning: 'مكان يتجمع فيه الماء لسقي الأشجار'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1894,8 +1894,8 @@
 - id: '207'
   word: 'الغارف'
   meaning: 'المزرعة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1904,8 +1904,8 @@
 - id: '208'
   word: 'الدوم (علب)'
   meaning: 'شجرة النبق'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1913,8 +1913,8 @@
 - id: '209'
   word: 'الفليع'
   meaning: 'الشخص المرح السريع البديهة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1922,8 +1922,8 @@
 - id: '210'
   word: 'ما قتيت'
   meaning: 'لا أعتقد'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1932,8 +1932,8 @@
 - id: '211'
   word: 'السنارة'
   meaning: 'القطة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1941,8 +1941,8 @@
 - id: '212'
   word: 'الجمز'
   meaning: 'السحلية'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1950,8 +1950,8 @@
 - id: '213'
   word: 'الدجوجة'
   meaning: 'الدجاجة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1959,8 +1959,8 @@
 - id: '214'
   word: 'الموتر'
   meaning: 'السيارة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1968,8 +1968,8 @@
 - id: '215'
   word: 'العنفيطة'
   meaning: 'بوق السيارة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1977,8 +1977,8 @@
 - id: '216'
   word: 'الغشيم'
   meaning: 'غير الواعي بالمسؤولية'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1986,8 +1986,8 @@
 - id: '217'
   word: 'صعنت'
   meaning: 'يزعم الشيء (أوين)'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -1995,8 +1995,8 @@
 - id: '218'
   word: 'أحميدون'
   meaning: 'تخيل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2004,8 +2004,8 @@
 - id: '219'
   word: 'يلش'
   meaning: 'نداء للفتاة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2013,8 +2013,8 @@
 - id: '220'
   word: 'خُي'
   meaning: 'أخي'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2022,8 +2022,8 @@
 - id: '221'
   word: 'خِتي'
   meaning: 'أختي'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2031,8 +2031,8 @@
 - id: '222'
   word: 'أوبي'
   meaning: 'أبي'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2040,8 +2040,8 @@
 - id: '223'
   word: 'أومي'
   meaning: 'أمي'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2049,8 +2049,8 @@
 - id: '224'
   word: 'مغصوص'
   meaning: 'الزقاق / الممر الضيق'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2058,8 +2058,8 @@
 - id: '225'
   word: 'فهقة'
   meaning: 'الزغطة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2067,8 +2067,8 @@
 - id: '226'
   word: 'حزقت'
   meaning: 'نظرت ورأيت'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2076,8 +2076,8 @@
 - id: '227'
   word: 'فيهان'
   meaning: 'أين المكان؟'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2085,8 +2085,8 @@
 - id: '228'
   word: 'فيشت الله'
   meaning: 'كثير (واجد)'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2094,8 +2094,8 @@
 - id: '229'
   word: 'سهجة'
   meaning: 'حماس'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2103,8 +2103,8 @@
 - id: '230'
   word: 'عكضة'
   meaning: 'عجلة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2112,8 +2112,8 @@
 - id: '231'
   word: 'نثيرور'
   meaning: 'قليل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2121,8 +2121,8 @@
 - id: '232'
   word: 'دويل'
   meaning: 'قديم'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2130,8 +2130,8 @@
 - id: '233'
   word: 'استوقع'
   meaning: 'اجلس'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2139,8 +2139,8 @@
 - id: '234'
   word: 'سبيتار'
   meaning: 'مستشفى'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2148,8 +2148,8 @@
 - id: '235'
   word: 'نقّيت'
   meaning: 'اخترت'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2157,8 +2157,8 @@
 - id: '236'
   word: 'كفيس'
   meaning: 'كرسي'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2166,8 +2166,8 @@
 - id: '237'
   word: 'عشية'
   meaning: 'ما بعد صلاة العصر'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2175,8 +2175,8 @@
 - id: '238'
   word: 'جودري'
   meaning: 'الدوشق (الفراش)'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2184,8 +2184,8 @@
 - id: '239'
   word: 'قليت'
   meaning: 'مفتاح'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2193,8 +2193,8 @@
 - id: '240'
   word: 'تانكي'
   meaning: 'سمين'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2202,8 +2202,8 @@
 - id: '241'
   word: 'فهيدة'
   meaning: 'شبه مليانة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2211,8 +2211,8 @@
 - id: '242'
   word: 'قمقمة'
   meaning: 'كلام بصوت واطئ'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2220,8 +2220,8 @@
 - id: '243'
   word: 'معصد'
   meaning: 'من يلف ويدور ولا يعرف كيف يتصرف'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2229,8 +2229,8 @@
 - id: '244'
   word: 'سنطور'
   meaning: 'غبي / خبل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2238,8 +2238,8 @@
 - id: '245'
   word: 'غادي'
   meaning: 'بعيد'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2247,8 +2247,8 @@
 - id: '246'
   word: 'روزنة'
   meaning: 'رف'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2256,8 +2256,8 @@
 - id: '247'
   word: 'يصوع'
   meaning: 'يرمي الشيء من يده'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2265,8 +2265,8 @@
 - id: '248'
   word: 'دغمة'
   meaning: 'وجه'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2274,8 +2274,8 @@
 - id: '249'
   word: 'يخبش'
   meaning: 'يغسل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2283,8 +2283,8 @@
 - id: '250'
   word: 'ريوق'
   meaning: 'فطور'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2292,8 +2292,8 @@
 - id: '251'
   word: 'صفة'
   meaning: 'غرفة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2301,8 +2301,8 @@
 - id: '252'
   word: 'غدون'
   meaning: 'يالله نروح'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2310,8 +2310,8 @@
 - id: '253'
   word: 'جسيس'
   meaning: 'ظلام'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2319,8 +2319,8 @@
 - id: '254'
   word: 'القهد'
   meaning: 'الأرق'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2328,8 +2328,8 @@
 - id: '255'
   word: 'دهج'
   meaning: 'عديم التصرف'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2337,8 +2337,8 @@
 - id: '256'
   word: 'ليسو'
   meaning: 'اللحاف الطويل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2346,8 +2346,8 @@
 - id: '257'
   word: 'حيسة'
   meaning: 'وجع شديد في البطن'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2355,8 +2355,8 @@
 - id: '258'
   word: 'دوشج'
   meaning: 'سرير النوم'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2364,8 +2364,8 @@
 - id: '259'
   word: 'شمبعانة'
   meaning: 'السرعوف (حشرة)'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2373,8 +2373,8 @@
 - id: '260'
   word: 'كرياس'
   meaning: 'فهامة ودراية بالشيء'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2382,8 +2382,8 @@
 - id: '261'
   word: 'توب ذحي'
   meaning: 'أهلًا وسهلًا'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2391,8 +2391,8 @@
 - id: '262'
   word: 'تيث'
   meaning: 'امرأة'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2400,8 +2400,8 @@
 - id: '263'
   word: 'غاج'
   meaning: 'رجل'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
@@ -2409,8 +2409,8 @@
 - id: '264'
   word: 'كوهيت'
   meaning: 'أيش فيك؟'
-  origin: لهجية
-  originLang: لهجية
+  origin: ''
+  originLang: ''
   type: لهجي
   region: ظفار
   note: ''
