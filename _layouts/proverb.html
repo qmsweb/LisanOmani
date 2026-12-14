@@ -29,8 +29,7 @@ layout: default
       <p class="word-source">الشرح{% if p.source_label and p.source_label != '' %} من: <strong>{{ p.source_label }}</strong>{% endif %}{% if src.url %} — <a href="{{ src.url }}" target="_blank" rel="noopener">المصدر</a>{% else %} — <a href="{{ '/sources/' | relative_url }}">المصادر</a>{% endif %}</p>
 
       <div class="word-share" aria-label="مشاركة المثل">
-        <button type="button" class="btn word-share-btn" data-copy-link>نسخ الرابط</button>
-        <button type="button" class="btn btn-ghost word-share-btn" data-share-link hidden>مشاركة</button>
+        <button type="button" class="btn btn-ghost word-share-btn" data-share-link>مشاركة</button>
         <a class="btn word-share-btn share-icon share-assist" href="{{ '/ai/' | relative_url }}?ask={{ 'اشرح لي هذا المثل العماني شرحًا مختصرًا: «' | append: p.text | append: '»' | url_encode }}" aria-label="اسأل المساعد الذكي" title="اسأل المساعد الذكي">
           <img src="{{ '/assets/img/ibnfaris-mark.png' | relative_url }}" width="22" height="22" alt="" aria-hidden="true" decoding="async">
           <span>اسأل المساعد</span>

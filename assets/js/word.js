@@ -1,8 +1,7 @@
-/* صفحة المفردة — نسخ الرابط والمشاركة */
+/* صفحة المفردة/المثل — المشاركة: Web Share، وإن لم يكن متاحًا ينسخ الرابط */
 (function () {
   'use strict';
 
-  const copyBtn = document.querySelector('[data-copy-link]');
   const shareBtn = document.querySelector('[data-share-link]');
   const status = document.querySelector('[data-share-status]');
   const canonical = document.querySelector('link[rel="canonical"]');
@@ -35,51 +34,41 @@
     return copied;
   }
 
-  function announceCopied() {
-    if (copyBtn) {
-      if (!copyBtn.dataset.label) copyBtn.dataset.label = copyBtn.textContent;
-      copyBtn.textContent = 'نُسخ الرابط';
-    }
-    setStatus('نُسخ الرابط');
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(function () {
-      if (copyBtn && copyBtn.dataset.label) copyBtn.textContent = copyBtn.dataset.label;
-      setStatus('');
-    }, 2000);
-  }
-
   function afterCopy(copied) {
     if (copied) {
-      announceCopied();
+      setStatus('نُسخ الرابط');
     } else {
       setStatus('تعذّر النسخ تلقائيًا، حدّد الرابط من شريط العنوان.');
     }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () { setStatus(''); }, 2000);
   }
 
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(function () {
-          afterCopy(true);
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(function () {
+        afterCopy(true);
+      }).catch(function () {
+        afterCopy(fallbackCopy(shareUrl));
+      });
+    } else {
+      afterCopy(fallbackCopy(shareUrl));
+    }
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({
+          title: document.title,
+          text: document.title,
+          url: shareUrl
         }).catch(function () {
-          afterCopy(fallbackCopy(shareUrl));
+          /* إلغاء المشاركة من المستخدم ليس خطأ. */
         });
       } else {
-        afterCopy(fallbackCopy(shareUrl));
+        copyLink();
       }
-    });
-  }
-
-  if (shareBtn && navigator.share) {
-    shareBtn.hidden = false;
-    shareBtn.addEventListener('click', function () {
-      navigator.share({
-        title: document.title,
-        text: document.title,
-        url: shareUrl
-      }).catch(function () {
-        /* إلغاء المشاركة من المستخدم ليس خطأ. */
-      });
     });
   }
 })();

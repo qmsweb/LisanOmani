@@ -44,8 +44,7 @@ layout: default
       {%- endif %}
 
       <div class="word-share" aria-label="مشاركة المفردة">
-        <button type="button" class="btn word-share-btn" data-copy-link>نسخ الرابط</button>
-        <button type="button" class="btn btn-ghost word-share-btn" data-share-link hidden>مشاركة</button>
+        <button type="button" class="btn btn-ghost word-share-btn" data-share-link>مشاركة</button>
         <a class="btn word-share-btn share-icon share-assist" href="{{ '/ai/' | relative_url }}?ask={{ 'عرّفني بالمفردة «' | append: w.word | append: '» في اللهجة العمانية شرحًا مختصرًا.' | url_encode }}" aria-label="اسأل المساعد الذكي" title="اسأل المساعد الذكي">
           <img src="{{ '/assets/img/ibnfaris-mark.png' | relative_url }}" width="22" height="22" alt="" aria-hidden="true" decoding="async">
           <span>اسأل المساعد</span>
