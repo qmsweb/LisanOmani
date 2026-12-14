@@ -21,9 +21,9 @@ regions:
   capital: صلالة
   lat: 17.015
   lng: 54.092
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: المفردات الموثّقة من لهجة ظفار، مجمّعة من خمسة مواضيع منتديات عمانية (2003–2010).
+  source: dhofar-sablah
 - id: musandam
   name: مسندم
   capital: خصب

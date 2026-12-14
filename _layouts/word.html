@@ -3,7 +3,7 @@ layout: default
 ---
 {%- assign w = page.word -%}
 {%- assign src = page.source_info -%}
-{%- capture source_text -%}{{ src.short }}{% if w.page and w.page != "" %}، ص {{ w.page }}{% endif %}{%- endcapture -%}
+{%- capture source_text -%}{{ src.short }}{% if w.page and w.page != "" %}، ص {{ w.page }}{% endif %}{% if w.also and w.also != empty %}{% for key in w.also %}؛ {{ site.data.sources[key].short }}{% endfor %}{% endif %}{%- endcapture -%}
 {%- capture share_text -%}«{{ w.word }}» — {{ site.title }}&#10;{{ page.canonical }}{%- endcapture -%}
 <section class="page-head">
   <div class="container">

@@ -7,6 +7,7 @@
   const regionsCount = document.getElementById('about-regions-count');
   const loanCount = document.getElementById('sources-loan-count');
   const classicalCount = document.getElementById('sources-classical-count');
+  const dhofarCount = document.getElementById('sources-dhofar-count');
 
   async function updateCounts() {
     try {
@@ -31,12 +32,16 @@
         const classical = entries.filter(function (entry) { return entry.type === 'فصيح'; }).length;
         classicalCount.textContent = classical + ' مفردة';
       }
+      if (dhofarCount) {
+        const dhofar = entries.filter(function (entry) { return entry.region === 'ظفار'; }).length;
+        dhofarCount.textContent = dhofar + ' مفردة';
+      }
 
       if (wordsCount) wordsCount.textContent = words + ' مفردة';
       if (regionsCount) {
         regionsCount.textContent = documented === 1
           ? 'منطقة موثّقة واحدة'
-          : documented + ' مناطق موثّقة';
+          : (documented === 2 ? 'منطقتان موثّقتان' : documented + ' مناطق موثّقة');
       }
     } catch (error) {
       /* نبقي الأعداد الثابتة في الصفحة إن تعذّر تحميل البيانات. */

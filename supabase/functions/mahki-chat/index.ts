@@ -92,6 +92,7 @@ type LexiconEntry = {
   note?: string;
   page?: string;
   source?: string;
+  also?: string[];
   example?: string;
   type?: string;
   originLang?: string;
@@ -363,7 +364,10 @@ async function syncLexicon(data: LexiconData): Promise<void> {
       region: entry.region ?? null,
       type: entry.type ?? null,
       source: entry.source ?? null,
-      source_short: data.sources?.[entry.source ?? ""]?.short ?? null,
+      source_short: [entry.source, ...(entry.also ?? [])]
+        .map((key) => data.sources?.[key ?? ""]?.short)
+        .filter(Boolean)
+        .join("؛ ") || null,
       page: entry.page ?? null,
       note: entry.note ?? null,
       updated_at: mark,
@@ -461,6 +465,9 @@ function regionValue(name: string, data: LexiconData): string {
   if (documented.has(name)) return name;
   if (name === "جنوب الشرقية" || name === "الشرقية" || name === "صور") {
     return documented.has("صور") ? "صور" : name;
+  }
+  if (name === "ظفار" || name === "صلالة" || name === "صلاله" || name === "ظفار الجنوبية") {
+    return documented.has("ظفار") ? "ظفار" : name;
   }
   return name;
 }
@@ -865,7 +872,7 @@ function aboutFacts(proverbTotal: number): string[] {
     "معطيات عن المنصة (وقائع للاستفادة، لا تُنسخ حرفيًا):",
     "- الاسم: محكي عُمان — معجم رقمي للهجة العمانية.",
     "- ما يوثّقه: المفردة، معناها، أصلها اللغوي، المنطقة التي وُثّقت فيها، ومصدرها.",
-    "- النطاق الحالي: مفردات من لهجة صور (محافظة جنوب الشرقية) بين دخيلة وفصيحة، ومعها أمثال شعبية مشروحة من مصادر منشورة؛ المعجم لا يحتوي شواهد استعمال.",
+    "- النطاق الحالي: مفردات من لهجة صور (محافظة جنوب الشرقية) بين دخيلة وفصيحة، ومفردات من لهجة ظفار (محافظة ظفار) من مصادر منتديات عمانية، ومعها أمثال شعبية مشروحة من مصادر منشورة؛ المعجم لا يحتوي شواهد استعمال.",
     "- الباحثة: د. فاطمة بنت ناصر المخينية — أستاذ اللغويات المشارك بجامعة الشرقية — مصدر مادة لهجة صور.",
     "- المطوّر: جاسم بن جمعة الفارسي — طالب تربية في اللغة العربية — مطوّر الموقع.",
     "- المساعد: أداة داخل المنصة، تجيب من بياناتها ولا تعمل خارجها.",

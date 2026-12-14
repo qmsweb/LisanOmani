@@ -22,8 +22,11 @@
 
     const shown = words.slice(0, 12);
     const rest = words.length - shown.length;
+    const filterValue = entries.some(function (entry) { return entry.region === region.name; })
+      ? region.name
+      : (region.capital || region.name);
     const more = rest > 0
-      ? `<a class="region-word region-word-all" href="${url('dialect/?region=' + encodeURIComponent(region.capital || region.name))}">اعرض الكل في المعجم</a>`
+      ? `<a class="region-word region-word-all" href="${url('dialect/?region=' + encodeURIComponent(filterValue))}">اعرض الكل في المعجم</a>`
       : '';
 
     return `

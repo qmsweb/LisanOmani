@@ -37,3 +37,33 @@ foula:
   where: foulaquote.com — صفحة الأمثال العُمانية
   short: FoulaQuote
   url: 'https://foulaquote.com/proverb-categories'
+dhofar-sablah:
+  title: 'مصطلحات ظفارية'
+  author: أعضاء منتدى سبلة عمان — سبلة ترويح القلوب
+  where: سبلة عمان، 18 ديسمبر 2010
+  short: سبلة عمان، مصطلحات ظفارية
+  url: 'https://www.s-oman.net/avb/archive/index.php/t-996157.html'
+dhofar-qamus:
+  title: 'قاموس ظفار المجد للكلمات العمانية'
+  author: أعضاء منتدى ظفار المجد
+  where: منتدى ظفار المجد، 7 مارس 2008
+  short: ظفار المجد، قاموس ظفار المجد
+  url: 'https://www.dhofari.com/vb/archive/index.php/t-44472.html'
+dhofar-kalimat:
+  title: 'كلمات شعبية ظفارية'
+  author: أعضاء منتدى ظفار المجد
+  where: منتدى ظفار المجد، 25 يوليو 2003
+  short: ظفار المجد، كلمات شعبية ظفارية
+  url: 'https://www.dhofari.com/vb/archive/index.php/t-2489.html'
+dhofar-archive:
+  title: 'أرشيف كلمات ظفارية (قح ظفار)'
+  author: أعضاء منتدى ظفار المجد
+  where: منتدى ظفار المجد، 18 أبريل 2009
+  short: ظفار المجد، أرشيف كلمات ظفارية
+  url: 'https://www.dhofari.com/vb/archive/index.php/t-68398.html'
+dhofar-nabd:
+  title: 'كلمات عمانية وظفارية وجبالية'
+  author: أعضاء منتدى نبض المعاني
+  where: منتدى نبض المعاني، 17 مارس 2003
+  short: نبض المعاني، كلمات عمانية وظفارية وجبالية
+  url: 'https://www.nabdh-alm3ani.net/nabdhat/archive/index.php/t-3763.html'
