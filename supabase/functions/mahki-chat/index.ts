@@ -946,6 +946,95 @@ function buildFollowUps(rows: Row[], proverbs: ProverbRow[], intent: Intent): st
   return out.slice(0, 3);
 }
 
+// تنظيف أسئلة المتابعة المولّدة: نص قصير، سؤال فعلي، بلا تكرار.
+function cleanFollowUps(raw: unknown[], fallback: string[]): string[] {
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    let q = item.replace(/[\r\n\t]+/g, " ").replace(/^[\s"'«»\-•\d.]+/, "").trim();
+    if (q.length < 6) continue;
+    q = q.slice(0, 80);
+    if (!/[؟?]$/.test(q)) q += "؟";
+    if (out.some((existing) => existing === q) || fallback.includes(q)) continue;
+    out.push(q);
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+// طلب قصير منفصل بعد الجواب: يقترح 3 أسئلة متابعة مبنية على آخر رد.
+async function generateFollowUps(
+  question: string,
+  answer: string,
+  fallback: string[],
+): Promise<{ items: string[]; promptTokens: number; completionTokens: number }> {
+  const none = { items: fallback, promptTokens: 0, completionTokens: 0 };
+  const answerText = answer.trim().slice(-4000);
+  if (!answerText) return none;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(DEEPSEEK_API_URL, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: MODES.fast.model,
+        max_tokens: 600,
+        temperature: 0.3,
+        messages: [
+          {
+            role: "system",
+            content: [
+              "أنت تولّد اقتراحات أسئلة متابعة للمساعد الذكي في محكي عُمان (معجم لهجة عمانية، وأمثال شعبية مشروحة).",
+              "اقرأ سؤال المستخدم وجواب المساعد، ثم أنتج 3 أسئلة قصيرة جدًا (من 4 إلى 9 كلمات لكل سؤال) يطرحها المستخدم بعد قراءة الجواب، متصلة مباشرة بما ذكره الجواب: مفردة وردت فيه، منطقة، أصل لغوي، مثل، أو مقارنة.",
+              "كل سؤال بالعربية الفصحى المبسّطة، بصيغة سؤال مباشر مختصر مناسب لزر، وينتهي بعلامة استفهام.",
+              "فضّل ما يمكن الإجابة عنه من المعجم أو الأمثال: معنى مفردة وردت في الجواب، مفردات أخرى في المنطقة نفسها، مقارنة، أو مثل مشروح.",
+              "لا تسأل عن أصل مفردة لم يذكر الجواب أصلًا لها، ولا عن معلومة لا يشير إليها الجواب، ولا عن موضوع خارج المعجم والأمثال.",
+              "أعد JSON فقط بالشكل: {\"followups\":[\"السؤال الأول؟\",\"السؤال الثاني؟\",\"السؤال الثالث؟\"]}",
+            ].join("\n"),
+          },
+          {
+            role: "user",
+            content: `سؤال المستخدم: ${question}\n\nجواب المساعد:\n${answerText}`,
+          },
+        ],
+      }),
+    });
+    if (!response.ok) {
+      console.error("mahki followups upstream failed", response.status);
+      return none;
+    }
+    const payload = await response.json() as {
+      choices?: Array<{ message?: { content?: string } }>;
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+    };
+    const usage = {
+      promptTokens: Number(payload.usage?.prompt_tokens) || 0,
+      completionTokens: Number(payload.usage?.completion_tokens) || 0,
+    };
+    const content = payload.choices?.[0]?.message?.content ?? "";
+    let parsed: { followups?: unknown } = {};
+    try {
+      const json = content.match(/\{[\s\S]*\}/)?.[0] ?? content;
+      parsed = JSON.parse(json);
+    } catch {
+      console.error("mahki followups parse failed", content.slice(0, 200));
+      return { items: fallback, ...usage };
+    }
+    const items = cleanFollowUps(Array.isArray(parsed.followups) ? parsed.followups : [], fallback);
+    return { items: items.length ? items : fallback, ...usage };
+  } catch {
+    return none;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // ============================================================
 // الرسائل
 // ============================================================
@@ -1136,12 +1225,12 @@ Deno.serve(async (request: Request) => {
   let rows: Row[] = [];
   let proverbs: ProverbRow[] = [];
   let stats: string[] = [];
+  const lastUser = messages.filter((m) => m.role === "user").at(-1)?.content ?? "";
   let intent = analyzeQuestion("", "", { sources: {}, entries: [] });
   if (data) {
     try {
       await syncLexicon(data);
       const userTurns = messages.filter((m) => m.role === "user");
-      const lastUser = userTurns.at(-1)?.content ?? "";
       const prevUser = userTurns.at(-2)?.content ?? "";
       intent = analyzeQuestion(lastUser, prevUser, data);
       rows = await candidateRows(intent, data);
@@ -1149,7 +1238,6 @@ Deno.serve(async (request: Request) => {
       stats = await statsLines(data);
     } catch (error) {
       console.error("mahki index preparation failed", error);
-      const lastUser = messages[messages.length - 1]?.content ?? "";
       intent = analyzeQuestion(lastUser, "", data);
       rows = localRows(lastUser, data);
       proverbs = pickProverbs(proverbsData, lastUser, "");
@@ -1173,6 +1261,11 @@ Deno.serve(async (request: Request) => {
       let words = 0;
       let truncated = false;
       let pending = "";
+      let answerText = "";
+      const emitAnswer = (chunk: string) => {
+        answerText += chunk;
+        send("answer", { delta: chunk });
+      };
       // نُرسل أسطرًا كاملة فقط، حتى لا يقع القطع في منتصف خلية جدول.
       const wordCount = (line: string) =>
         line.trim().split(/\s+/).filter(Boolean).length;
@@ -1191,13 +1284,13 @@ Deno.serve(async (request: Request) => {
             return;
           }
           words += size;
-          send("answer", { delta: line });
+          emitAnswer(line);
           cut = pending.indexOf("\n");
         }
         // سطر طويل بلا فاصل: نُرسله إن بقي داخل الحد ولا نخزنه بلا نهاية.
         if (pending.length > 160 && words + wordCount(pending) <= wordLimit) {
           words += wordCount(pending);
-          send("answer", { delta: pending });
+          emitAnswer(pending);
           pending = "";
         }
       };
@@ -1208,7 +1301,7 @@ Deno.serve(async (request: Request) => {
           truncated = true;
           return;
         }
-        send("answer", { delta: pending });
+        emitAnswer(pending);
         pending = "";
       };
 
@@ -1222,10 +1315,20 @@ Deno.serve(async (request: Request) => {
 
         flushPending();
         await recordUsage(usage.promptTokens, usage.completionTokens);
+
+        // اقتراحات المتابعة: من النموذج بناءً على آخر جواب، مع رجوع إلى القواعد عند التعذّر.
+        const fallbackFollowUps = data ? buildFollowUps(rows, proverbs, intent) : [];
+        const remaining = SERVICE_BUDGET_USD > 0 ? SERVICE_BUDGET_USD - (await serviceUsage()).usd : 1;
+        const follow = remaining > 0.005
+          ? await generateFollowUps(lastUser, answerText, fallbackFollowUps)
+          : { items: fallbackFollowUps, promptTokens: 0, completionTokens: 0 };
+        if (follow.promptTokens || follow.completionTokens) {
+          await recordUsage(follow.promptTokens, follow.completionTokens);
+        }
         const after = await serviceUsage();
         send("done", {
           truncated,
-          followups: data ? buildFollowUps(rows, proverbs, intent) : [],
+          followups: follow.items,
           usage: {
             prompt: usage.promptTokens,
             completion: usage.completionTokens,
