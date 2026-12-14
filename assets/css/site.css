@@ -160,12 +160,27 @@ code {
 
 .header-nav a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 0;
   color: var(--muted);
   font-size: .92rem;
   font-weight: 500;
   text-decoration: none;
   transition: color .18s var(--ease-out);
+}
+
+.header-nav-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+.header-nav-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .header-nav a:hover { color: var(--ink); }

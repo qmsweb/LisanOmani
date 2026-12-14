@@ -7,8 +7,12 @@
     </a>
 
     <nav class="header-nav" aria-label="التنقل الرئيسي">
-      {%- for item in site.data.nav offset:1 limit:5 %}
-      <a class="header-nav-item header-nav-{{ item.nav }}" href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- for item in site.data.nav offset:1 limit:4 %}
+      {%- assign bn = site.data.bottom_nav | where: "nav", item.nav | first %}
+      <a class="header-nav-item header-nav-{{ item.nav }}" href="{{ item.href | relative_url }}"{% if item.nav == page.nav %} aria-current="page"{% endif %}>
+        {%- if bn.image %}<img class="header-nav-img" src="{{ bn.image | relative_url }}" alt="" width="20" height="20" decoding="async" aria-hidden="true">{% elsif bn.icon %}<svg class="header-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ bn.icon }}</svg>{% endif %}
+        <span>{{ item.label }}</span>
+      </a>
       {%- endfor %}
     </nav>
 

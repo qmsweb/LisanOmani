@@ -11,9 +11,9 @@
 {{ content }}
 </main>
 
-{%- if page.footer %}
+{%- unless page.footer == false %}
 {% include footer.html %}
-{%- endif %}
+{%- endunless %}
 {%- include bottom-nav.html %}
 {%- include scripts.html %}
 </body>
