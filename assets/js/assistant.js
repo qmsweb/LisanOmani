@@ -20,10 +20,13 @@
   const newBtn = document.getElementById('mk-new');
   const live = document.getElementById('mk-live');
   const quotaNote = document.getElementById('mk-disclaimer-sub');
+  const micBtn = document.getElementById('mk-mic');
+  const speakBtn = document.getElementById('mk-speak');
+  const VOICE = window.MAHKI_VOICE || {};
 
   if (!log || !form || !input) return;
 
-  const state = { messages: [], streaming: false, controller: null, mode: 'fast' };
+  const state = { messages: [], streaming: false, controller: null, mode: 'fast', speakReplies: true, voiceReplyPending: false };
   const modelBtn = document.getElementById('mk-model-btn');
   const modelMenu = document.getElementById('mk-model-menu');
   const modelLabel = document.getElementById('mk-model-label');
@@ -238,6 +241,7 @@
     input.disabled = busy;
     if (sendBtn) sendBtn.disabled = busy;
     if (stopBtn) stopBtn.hidden = !busy;
+    if (micBtn && !recording) micBtn.disabled = busy || transcribing;
     if (!busy) autosize();
   }
 
@@ -259,6 +263,172 @@
 
   function announce(text) {
     if (live) live.textContent = text;
+  }
+
+  // ---------------- الصوت: تسجيل ← تفريغ على VPS ← إرسال ← نطق الجواب ----------------
+  let recorder = null;
+  let recording = false;
+  let transcribing = false;
+  let audioPlayer = null;
+  let audioUrl = '';
+
+  function voiceAvailable() {
+    return Boolean(VOICE.baseUrl && VOICE.key && navigator.mediaDevices &&
+      navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  }
+
+  function updateVoiceUI() {
+    if (micBtn) {
+      micBtn.classList.toggle('is-recording', recording);
+      micBtn.disabled = transcribing || state.streaming;
+      micBtn.setAttribute('aria-label', recording ? 'أوقف التسجيل' : 'اسأل بصوتك');
+      micBtn.title = recording ? 'أوقف التسجيل' : 'اسأل بصوتك';
+    }
+    if (speakBtn) speakBtn.setAttribute('aria-pressed', state.speakReplies ? 'true' : 'false');
+  }
+
+  function stopSpeech() {
+    if (!audioPlayer) return;
+    try { audioPlayer.pause(); } catch (error) { /* تجاهل */ }
+    audioPlayer = null;
+    if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = ''; }
+  }
+
+  function speechText(content) {
+    if (!content) return '';
+    const clone = content.cloneNode(true);
+    clone.querySelectorAll('.mk-link-btn, .mk-followups, .mk-note').forEach(function (el) { el.remove(); });
+    const parts = [];
+    Array.from(clone.children).forEach(function (el) {
+      if (el.classList.contains('mk-table-wrap')) {
+        el.querySelectorAll('.mk-tr').forEach(function (row) {
+          const cells = Array.from(row.querySelectorAll('.mk-th, .mk-td'))
+            .map(function (cell) { return (cell.textContent || '').trim(); })
+            .filter(Boolean);
+          if (cells.length) parts.push(cells.join('، '));
+        });
+      } else {
+        const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (text) parts.push(text);
+      }
+    });
+    return parts.join('. ').replace(/\*\*/g, '').slice(0, 1700);
+  }
+
+  async function speakAnswer(node) {
+    if (!state.speakReplies || !VOICE.baseUrl || !VOICE.key) return;
+    const text = speechText(node && node.content);
+    if (!text) return;
+    try {
+      stopSpeech();
+      const response = await fetch(VOICE.baseUrl + '/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Voice-Key': VOICE.key },
+        body: JSON.stringify({ text: text, voice: VOICE.voice || '' })
+      });
+      if (!response.ok) return;
+      const blob = await response.blob();
+      audioUrl = URL.createObjectURL(blob);
+      audioPlayer = new Audio(audioUrl);
+      audioPlayer.play().catch(function () { /* المتصفح منع التشغيل التلقائي */ });
+    } catch (error) {
+      /* النطق اختياري */
+    }
+  }
+
+  async function transcribeAudio(blob) {
+    transcribing = true;
+    updateVoiceUI();
+    const previousPlaceholder = input.getAttribute('placeholder') || '';
+    input.setAttribute('placeholder', 'جارٍ تفريغ الصوت…');
+    try {
+      const response = await fetch(VOICE.baseUrl + '/stt', {
+        method: 'POST',
+        headers: { 'Content-Type': blob.type || 'audio/webm', 'X-Voice-Key': VOICE.key },
+        body: blob
+      });
+      if (!response.ok) throw new Error('stt ' + response.status);
+      const data = await response.json();
+      const text = String((data && data.text) || '').trim();
+      if (!text) {
+        showAlert('لم أسمع سؤالًا واضحًا؛ أعد المحاولة.');
+        return;
+      }
+      input.value = text;
+      autosize();
+      if (!state.speakReplies) state.speakReplies = true;
+      state.voiceReplyPending = true;
+      updateVoiceUI();
+      send(text);
+    } catch (error) {
+      showAlert('تعذّر تفريغ الصوت؛ حاول مرة أخرى.');
+    } finally {
+      transcribing = false;
+      input.setAttribute('placeholder', previousPlaceholder);
+      updateVoiceUI();
+    }
+  }
+
+  async function toggleRecording() {
+    if (transcribing) return;
+    if (recording && recorder) {
+      try { recorder.stop(); } catch (error) { /* تجاهل */ }
+      return;
+    }
+    if (state.streaming) return;
+    stopSpeech();
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true }
+      });
+    } catch (error) {
+      showAlert('تعذّر الوصول إلى الميكروفون؛ تحقّق من إذن المتصفح.');
+      return;
+    }
+    const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    const mime = candidates.find(function (type) {
+      return window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(type);
+    }) || '';
+    try {
+      recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    } catch (error) {
+      stream.getTracks().forEach(function (track) { track.stop(); });
+      showAlert('تعذّر بدء التسجيل على هذا المتصفح.');
+      return;
+    }
+    const chunks = [];
+    recorder.ondataavailable = function (event) {
+      if (event.data && event.data.size) chunks.push(event.data);
+    };
+    recorder.onstop = function () {
+      stream.getTracks().forEach(function (track) { track.stop(); });
+      recording = false;
+      updateVoiceUI();
+      const blob = new Blob(chunks, { type: recorder.mimeType || mime || 'audio/webm' });
+      if (blob.size > 400) transcribeAudio(blob);
+      else showAlert('التسجيل قصير جدًا؛ اضغط الميكروفون وتحدّث.');
+    };
+    recorder.start();
+    recording = true;
+    state.speakReplies = true;
+    updateVoiceUI();
+    announce('جارٍ التسجيل…');
+  }
+
+  function initVoice() {
+    if (!voiceAvailable() || !micBtn) return;
+    micBtn.hidden = false;
+    if (speakBtn) speakBtn.hidden = false;
+    micBtn.addEventListener('click', toggleRecording);
+    if (speakBtn) {
+      speakBtn.addEventListener('click', function () {
+        state.speakReplies = !state.speakReplies;
+        if (!state.speakReplies) stopSpeech();
+        updateVoiceUI();
+      });
+    }
+    updateVoiceUI();
   }
 
   // حفظ صامت لآخر محادثة على الجهاز، واستعادتها عند العودة.
@@ -452,7 +622,12 @@
       state.messages.push({ role: 'assistant', content: answer });
       saveThread();
       announce('انتهت الإجابة.');
+      if (state.voiceReplyPending) {
+        state.voiceReplyPending = false;
+        speakAnswer(node);
+      }
     } catch (error) {
+      state.voiceReplyPending = false;
       if (error && error.name === 'AbortError') {
         if (answer) {
           updateMessage(node, answer, false);
@@ -500,6 +675,7 @@
 
   if (stopBtn) {
     stopBtn.addEventListener('click', function () {
+      stopSpeech();
       if (state.controller) state.controller.abort();
     });
   }
@@ -516,6 +692,7 @@
 
   if (newBtn) {
     newBtn.addEventListener('click', function () {
+      stopSpeech();
       if (state.controller) state.controller.abort();
       state.messages = [];
       clearThread();
@@ -597,6 +774,7 @@
   }
 
   initMode();
+  initVoice();
   autosize();
   restoreThread();
 
