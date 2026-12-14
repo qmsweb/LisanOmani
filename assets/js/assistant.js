@@ -213,6 +213,15 @@
     keepDisclaimerLast(node);
   }
 
+  // استبدال الاقتراحات إن وصلت نسخة سياقية أحدث من الخادم بعد ظهور الأولى.
+  function setFollowUps(node, list) {
+    if (!Array.isArray(list) || !list.length) return;
+    const body = node.el.querySelector('.mk-msg-body');
+    if (!body) return;
+    body.querySelectorAll('.mk-followups').forEach(function (el) { el.remove(); });
+    addFollowUps(node, list);
+  }
+
   // تنبيه الخطأ يبقى في آخر الرد بعد رقاع المتابعة والملاحظات.
   function keepDisclaimerLast(node) {
     const body = node.el.querySelector('.mk-msg-body');
@@ -410,6 +419,11 @@
           } else if (event === 'done') {
             if (payload && payload.truncated) cutShort = true;
             if (payload && Array.isArray(payload.followups)) followUps = payload.followups;
+          } else if (event === 'followups') {
+            if (payload && Array.isArray(payload.followups)) {
+              followUps = payload.followups;
+              setFollowUps(node, followUps);
+            }
           } else if (event === 'error') {
             failure = (payload && (payload.error || payload.message)) || 'error';
           }
@@ -420,7 +434,7 @@
       if (!answer) throw new Error('empty');
 
       updateMessage(node, answer, false);
-      addFollowUps(node, followUps);
+      setFollowUps(node, followUps);
       if (cutShort) {
         const note = document.createElement('p');
         note.className = 'mk-note';

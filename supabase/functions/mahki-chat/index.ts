@@ -1316,19 +1316,12 @@ Deno.serve(async (request: Request) => {
         flushPending();
         await recordUsage(usage.promptTokens, usage.completionTokens);
 
-        // اقتراحات المتابعة: من النموذج بناءً على آخر جواب، مع رجوع إلى القواعد عند التعذّر.
+        // نُرسل الرد فورًا مع الاقتراحات الجاهزة كي تظهر الأزرار بلا انتظار.
         const fallbackFollowUps = data ? buildFollowUps(rows, proverbs, intent) : [];
-        const remaining = SERVICE_BUDGET_USD > 0 ? SERVICE_BUDGET_USD - (await serviceUsage()).usd : 1;
-        const follow = remaining > 0.005
-          ? await generateFollowUps(lastUser, answerText, fallbackFollowUps)
-          : { items: fallbackFollowUps, promptTokens: 0, completionTokens: 0 };
-        if (follow.promptTokens || follow.completionTokens) {
-          await recordUsage(follow.promptTokens, follow.completionTokens);
-        }
         const after = await serviceUsage();
         send("done", {
           truncated,
-          followups: follow.items,
+          followups: fallbackFollowUps,
           usage: {
             prompt: usage.promptTokens,
             completion: usage.completionTokens,
@@ -1341,6 +1334,18 @@ Deno.serve(async (request: Request) => {
             }
             : undefined,
         });
+
+        // ثم نولّد اقتراحات سياقية من آخر جواب ونحدّث الأزرار عند وصولها (حدث مستقلّ).
+        const remaining = SERVICE_BUDGET_USD > 0 ? SERVICE_BUDGET_USD - after.usd : 1;
+        if (remaining > 0.005 && answerText.trim()) {
+          const follow = await generateFollowUps(lastUser, answerText, fallbackFollowUps);
+          if (follow.promptTokens || follow.completionTokens) {
+            await recordUsage(follow.promptTokens, follow.completionTokens);
+          }
+          if (follow.items.length && follow.items.join("|") !== fallbackFollowUps.join("|")) {
+            send("followups", { followups: follow.items });
+          }
+        }
       } catch (error) {
         console.error("mahki_chat_failed", error);
         send("error", { message: "تعذّر توليد الرد الآن. حاول مرة أخرى." });
