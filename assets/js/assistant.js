@@ -30,6 +30,7 @@
   const modelOptions = Array.from(document.querySelectorAll('.mk-model-option'));
   const MODE_KEY = 'mahki.assistant.mode.v1';
   const DEFAULT_NOTE = quotaNote ? quotaNote.textContent : '';
+  const DISCLAIMER_TEXT = 'ابن فارس في محكي عُمان قد تنتج عنه أخطاء.';
   const STORE_KEY = 'mahki.assistant.thread.v1';
   const THREAD_TTL_MS = 24 * 60 * 60 * 1000; // تنتهي صلاحية المحادثة المحفوظة بعد يوم
 
@@ -175,6 +176,14 @@
     content.innerHTML = text ? render(text) : '<span class="mk-typing"><i></i><i></i><i></i></span>';
 
     body.appendChild(content);
+
+    if (role === 'assistant') {
+      const disclaimer = document.createElement('p');
+      disclaimer.className = 'mk-msg-disclaimer';
+      disclaimer.textContent = DISCLAIMER_TEXT;
+      body.appendChild(disclaimer);
+    }
+
     article.appendChild(body);
     log.appendChild(article);
     atBottom();
@@ -201,6 +210,14 @@
       wrap.appendChild(btn);
     });
     node.el.querySelector('.mk-msg-body').appendChild(wrap);
+    keepDisclaimerLast(node);
+  }
+
+  // تنبيه الخطأ يبقى في آخر الرد بعد رقاع المتابعة والملاحظات.
+  function keepDisclaimerLast(node) {
+    const body = node.el.querySelector('.mk-msg-body');
+    const disclaimer = body && body.querySelector('.mk-msg-disclaimer');
+    if (body && disclaimer && body.lastElementChild !== disclaimer) body.appendChild(disclaimer);
   }
 
   function setBusy(busy) {
@@ -409,6 +426,7 @@
         note.className = 'mk-note';
         note.textContent = 'اقتصر الرد على الحد الأقصى.';
         node.querySelector('.mk-msg-body').appendChild(note);
+        keepDisclaimerLast(node);
       }
       state.messages.push({ role: 'assistant', content: answer });
       saveThread();

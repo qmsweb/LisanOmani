@@ -199,6 +199,14 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
   font-size: .82rem;
 }
 
+/* تنبيه الخطأ أسفل كل رد للمساعد */
+.mk-msg-disclaimer {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 /* اقتراحات المتابعة تحت الجواب */
 .mk-followups {
   display: flex;
