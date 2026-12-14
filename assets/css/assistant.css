@@ -50,7 +50,7 @@ button.mk-icon-btn {
   align-items: center;
   justify-content: center;
 }
-button.mk-icon-btn svg { width: 26px; height: 26px; flex: 0 0 auto; }
+button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
 #mk-model-btn {
   margin-top: 0;
   display: inline-flex;
