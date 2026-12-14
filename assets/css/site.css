@@ -542,6 +542,8 @@ body.menu-open {
 
 @media (max-width: 899.98px) {
   body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0)); }
+  /* الفوتر لسطح المكتب فقط؛ في الجوال يكفي شريط التنقل السفلي */
+  .site-footer { display: none; }
 }
 
 @media (min-width: 900px) {
