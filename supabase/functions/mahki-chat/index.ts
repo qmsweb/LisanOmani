@@ -74,6 +74,13 @@ const USAGE_ROW_KEY = "service";
 const PRICE_INPUT_PER_M = readFloatEnv("MAHKI_FLASH_INPUT_USD_PER_M", 0.30);
 const PRICE_OUTPUT_PER_M = readFloatEnv("MAHKI_FLASH_OUTPUT_USD_PER_M", 1.20);
 
+// تنبيهات الميزانية إلى مالك الخدمة عبر تلغرام (عند 75% و100% فقط).
+const TELEGRAM_BOT_TOKEN = (Deno.env.get("MAHKI_TELEGRAM_BOT_TOKEN")?.trim() ||
+  Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim()) ?? "";
+const TELEGRAM_CHAT_ID = (Deno.env.get("MAHKI_TELEGRAM_CHAT_ID")?.trim() ||
+  Deno.env.get("TELEGRAM_HOME_CHANNEL")?.trim()) ?? "";
+const BUDGET_ALERT_THRESHOLDS = [75, 100] as const;
+
 const admin = SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY
   ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -212,6 +219,62 @@ async function recordUsage(
     p_completion_tokens: Math.max(0, Math.round(completionTokens)),
   });
   if (error) console.error("mahki_record_usage failed", error.message);
+}
+
+async function sendTelegram(text: string): Promise<void> {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+  try {
+    const response = await fetch(
+      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text,
+          parse_mode: "HTML",
+          disable_web_page_preview: true,
+        }),
+        signal: AbortSignal.timeout(8_000),
+      },
+    );
+    if (!response.ok) console.error("telegram alert failed", response.status);
+  } catch (error) {
+    console.error("telegram alert error", error);
+  }
+}
+
+// يرسل التنبيه مرة واحدة لكل عتبة ولكل سقف ميزانية.
+async function maybeAlertBudget(usedUsd: number): Promise<void> {
+  if (!admin || SERVICE_BUDGET_USD <= 0) return;
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+  const pct = (usedUsd / SERVICE_BUDGET_USD) * 100;
+  const limit = Number(SERVICE_BUDGET_USD.toFixed(2));
+  for (const threshold of BUDGET_ALERT_THRESHOLDS) {
+    if (pct < threshold) continue;
+    const { data, error } = await admin.rpc("mahki_mark_alert", {
+      p_limit_usd: limit,
+      p_threshold: threshold,
+      p_used_usd: Number(usedUsd.toFixed(4)),
+    });
+    if (error) {
+      console.error("mahki_mark_alert failed", error.message);
+      continue;
+    }
+    if (data !== true) continue;
+    const used = usedUsd.toFixed(2);
+    const total = SERVICE_BUDGET_USD.toFixed(2);
+    const remaining = Math.max(0, SERVICE_BUDGET_USD - usedUsd).toFixed(2);
+    if (threshold >= 100) {
+      await sendTelegram(
+        `🛑 <b>محكي عُمان</b>\nنفدت ميزانية المساعد: ${used}$ من ${total}$.\nتوقّف المساعد حتى رفع السقف.`,
+      );
+    } else {
+      await sendTelegram(
+        `⚠️ <b>محكي عُمان</b>\nاستُهلك ${threshold}% من ميزانية المساعد: ${used}$ من ${total}$.\nالمتبقي: ${remaining}$.`,
+      );
+    }
+  }
 }
 
 async function serviceUsage(): Promise<{ requests: number; usd: number }> {
@@ -1208,14 +1271,10 @@ Deno.serve(async (request: Request) => {
   // سقف واحد لصرف الخدمة كلها؛ لا حصة لكل زائر ولا لكل شبكة.
   const spent = await serviceUsage();
   if (SERVICE_BUDGET_USD > 0 && spent.usd >= SERVICE_BUDGET_USD) {
+    await maybeAlertBudget(spent.usd);
     return jsonResponse({
       error: "service_budget_exceeded",
       message: "بلغ المساعد حدّ الخدمة العامة. شكرًا لاستخدامك محكي عُمان.",
-      budget: {
-        limit_usd: SERVICE_BUDGET_USD,
-        used_usd: Number(spent.usd.toFixed(4)),
-        remaining_usd: 0,
-      },
     }, 429, origin);
   }
 
@@ -1322,18 +1381,8 @@ Deno.serve(async (request: Request) => {
         send("done", {
           truncated,
           followups: fallbackFollowUps,
-          usage: {
-            prompt: usage.promptTokens,
-            completion: usage.completionTokens,
-          },
-          budget: SERVICE_BUDGET_USD > 0
-            ? {
-              limit_usd: SERVICE_BUDGET_USD,
-              used_usd: Number(after.usd.toFixed(4)),
-              remaining_usd: Number(Math.max(0, SERVICE_BUDGET_USD - after.usd).toFixed(4)),
-            }
-            : undefined,
         });
+        await maybeAlertBudget(after.usd);
 
         // ثم نولّد اقتراحات سياقية من آخر جواب ونحدّث الأزرار عند وصولها (حدث مستقلّ).
         const remaining = SERVICE_BUDGET_USD > 0 ? SERVICE_BUDGET_USD - after.usd : 1;
