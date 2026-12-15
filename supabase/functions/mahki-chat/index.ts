@@ -69,6 +69,12 @@ const ALLOWED_ORIGINS = new Set(
 // السعر الافتراضي هو سعر deepseek-flash في الذروة (أعلى سعر) تحوّطًا:
 // إدخال 0.30$ / مليون ورمز، إخراج 1.20$ / مليون رمز.
 const SERVICE_BUDGET_USD = readFloatEnv("MAHKI_SERVICE_BUDGET_USD", 2);
+// سقف خاص بيوم واحد (يوم التدشين) ثم يعود السقف الأساسي تلقائيًا.
+const EVENT_BUDGET_DATE = Deno.env.get("MAHKI_EVENT_BUDGET_DATE")?.trim() || "2026-12-21";
+const EVENT_BUDGET_USD = readFloatEnv("MAHKI_EVENT_BUDGET_USD", 3);
+function budgetUsd(): number {
+  return todayInMuscat() === EVENT_BUDGET_DATE ? EVENT_BUDGET_USD : SERVICE_BUDGET_USD;
+}
 // صفّ تجميعي واحد للاستخدام، بلا ربط بأي زائر.
 const USAGE_ROW_KEY = "service";
 const PRICE_INPUT_PER_M = readFloatEnv("MAHKI_FLASH_INPUT_USD_PER_M", 0.30);
@@ -246,10 +252,11 @@ async function sendTelegram(text: string): Promise<void> {
 
 // يرسل التنبيه مرة واحدة لكل عتبة ولكل سقف ميزانية.
 async function maybeAlertBudget(usedUsd: number): Promise<void> {
-  if (!admin || SERVICE_BUDGET_USD <= 0) return;
+  const budget = budgetUsd();
+  if (!admin || budget <= 0) return;
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
-  const pct = (usedUsd / SERVICE_BUDGET_USD) * 100;
-  const limit = Number(SERVICE_BUDGET_USD.toFixed(2));
+  const pct = (usedUsd / budget) * 100;
+  const limit = Number(budget.toFixed(2));
   for (const threshold of BUDGET_ALERT_THRESHOLDS) {
     if (pct < threshold) continue;
     const { data, error } = await admin.rpc("mahki_mark_alert", {
@@ -263,8 +270,8 @@ async function maybeAlertBudget(usedUsd: number): Promise<void> {
     }
     if (data !== true) continue;
     const used = usedUsd.toFixed(2);
-    const total = SERVICE_BUDGET_USD.toFixed(2);
-    const remaining = Math.max(0, SERVICE_BUDGET_USD - usedUsd).toFixed(2);
+    const total = budget.toFixed(2);
+    const remaining = Math.max(0, budget - usedUsd).toFixed(2);
     if (threshold >= 100) {
       await sendTelegram(
         `🛑 <b>محكي عُمان</b>\nنفدت ميزانية المساعد: ${used}$ من ${total}$.\nتوقّف المساعد حتى رفع السقف.`,
@@ -1270,7 +1277,8 @@ Deno.serve(async (request: Request) => {
 
   // سقف واحد لصرف الخدمة كلها؛ لا حصة لكل زائر ولا لكل شبكة.
   const spent = await serviceUsage();
-  if (SERVICE_BUDGET_USD > 0 && spent.usd >= SERVICE_BUDGET_USD) {
+  const budget = budgetUsd();
+  if (budget > 0 && spent.usd >= budget) {
     await maybeAlertBudget(spent.usd);
     return jsonResponse({
       error: "service_budget_exceeded",
@@ -1385,7 +1393,7 @@ Deno.serve(async (request: Request) => {
         await maybeAlertBudget(after.usd);
 
         // ثم نولّد اقتراحات سياقية من آخر جواب ونحدّث الأزرار عند وصولها (حدث مستقلّ).
-        const remaining = SERVICE_BUDGET_USD > 0 ? SERVICE_BUDGET_USD - after.usd : 1;
+        const remaining = budget > 0 ? budget - after.usd : 1;
         if (remaining > 0.005 && answerText.trim()) {
           const follow = await generateFollowUps(lastUser, answerText, fallbackFollowUps);
           if (follow.promptTokens || follow.completionTokens) {
