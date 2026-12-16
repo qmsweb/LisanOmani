@@ -91,3 +91,22 @@ dhofar-urban:
   where: منتدى ظفار المجد، 15 مارس 2012
   short: ظفار المجد، لهجة حضر صلالة
   url: 'https://www.dhofari.com/vb/archive/index.php/t-172546.html'
+
+lombezzi:
+  title: 'The Spoken Omani Arabic of ‘Ibrī: A “Crossing Point” in Gulf Dialects'
+  author: Letizia Lombezzi
+  where: 'Studies on Arabic Dialectology and Sociolinguistics — Proceedings of the 12th International Conference of AIDA (Marseille 2017)، Institut de recherches et d’études sur les mondes arabes et musulmans، 2019م'
+  short: لومبيزي، لهجة عبري (2019)
+  url: 'https://books.openedition.org/iremam/4536'
+grunbichler:
+  title: 'Linguistic Remarks on the Dialect of al-Buraymi, Oman'
+  author: Elisabeth Grünbichler
+  where: 'Arabic Varieties: Far and Wide — Proceedings of the 11th International Conference of AIDA (Bucharest 2015)، Editura Universității din București، 2016م'
+  short: غرونبيشلر، لهجة البريمي (2016)
+  url: 'https://www.academia.edu/22281997'
+oman-speech:
+  title: 'OMAN-SPEECH: A Multi-Layer Annotated Speech Corpus for Omani Arabic Dialects'
+  author: 'Rayyan Al Khadhuri et al.'
+  where: 'Proceedings of the 2026 Workshop on Arabic Natural Language Processing (AbjadNLP)، 2026م'
+  short: 'OMAN-SPEECH (2026)'
+  url: 'https://aclanthology.org/2026.abjadnlp-1.31.pdf'

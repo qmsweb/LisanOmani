@@ -77,9 +77,9 @@ regions:
   capital: عبري
   lat: 23.23
   lng: 56.5
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: المفردات الموثّقة من لهجة عبري في دراسة أكاديمية ميدانية، ومن لهجة البريمي في دراسة أكاديمية مقارنة، ومن نصّ متحدث من عبري في كوربس صوتي.
+  source: lombezzi
 - id: wusta
   name: الوسطى
   capital: هيما
