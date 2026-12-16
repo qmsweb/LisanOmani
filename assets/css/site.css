@@ -1857,6 +1857,52 @@ tbody tr:last-child td { border-bottom: 0; }
 .source-meta { margin: 0 0 8px; font-size: .85rem; }
 .source-count { margin: 10px 0 0; }
 
+/* سهم المصدر: يفتح صفحة المصادر ويحدد المصدر المشار إليه */
+.source-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-inline-start: 4px;
+  border-radius: 50%;
+  color: inherit;
+  vertical-align: middle;
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease;
+}
+.source-arrow svg { display: block; width: 14px; height: 14px; }
+.source-arrow:hover, .source-arrow:focus-visible { color: var(--accent); background: rgba(163, 58, 43, .08); }
+.word-source a.source-arrow { border-bottom: 0; text-decoration: none; }
+.proverb-card-single .word-source a.source-arrow { border-bottom: 0; }
+
+/* تحديد المصدر القادم من صفحة المفردة/المثل */
+[data-source-key] { scroll-margin-top: 96px; }
+.source-item.is-target,
+.source-list li.is-target {
+  background: rgba(163, 58, 43, .07);
+  box-shadow: inset -3px 0 0 var(--accent), 0 0 0 1px rgba(163, 58, 43, .16);
+  animation: source-flash 1.6s ease-out 1;
+}
+.source-item.is-target {
+  padding-inline: 14px;
+  margin-inline: -14px;
+  border-radius: 12px;
+}
+.source-list li.is-target {
+  padding: 4px 12px;
+  margin-inline-start: -12px;
+  border-radius: 8px;
+}
+@keyframes source-flash {
+  0% { box-shadow: 0 0 0 0 rgba(163, 58, 43, .4), inset -3px 0 0 var(--accent); }
+  100% { box-shadow: 0 0 0 14px rgba(163, 58, 43, 0), inset -3px 0 0 var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .source-item.is-target, .source-list li.is-target { animation: none; }
+  .source-arrow { transition: none; }
+}
+
 .word-share .share-icon { padding-inline: 12px; }
 .word-share .share-icon svg { width: 20px; height: 20px; }
 /* زر المساعد الذكي: كبسولة حمراء بأيقونة ابن فارس البيضاء ونصّها */

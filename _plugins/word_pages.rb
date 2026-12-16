@@ -24,6 +24,7 @@ module MahkiOman
         page.data['scripts'] = ['/assets/js/word.js']
         page.data['word'] = word
         page.data['source_info'] = sources[word['source']] || {}
+        page.data['source_key'] = word['source']
         page.data['prev_word'] = index.positive? ? words[index - 1] : nil
         page.data['next_word'] = (index + 1 < words.length) ? words[index + 1] : nil
 

@@ -34,7 +34,7 @@ layout: default
         <h2 class="word-label">شرح إضافي</h2>
         <p class="word-meaning">{{ w.sharh }}</p>
         {%- if sharh_src %}
-        <p class="word-source">المصدر: {% if sharh_src.url %}<a href="{{ sharh_src.url }}" target="_blank" rel="noopener">{{ sharh_src.short }}</a>{% else %}{{ sharh_src.short }}{% endif %}</p>
+        <p class="word-source">المصدر: {% if sharh_src.url %}<a href="{{ sharh_src.url }}" target="_blank" rel="noopener">{{ sharh_src.short }}</a>{% else %}{{ sharh_src.short }}{% endif %}{% include source-arrow.html key=w.sharhSource %}</p>
         {%- endif %}
       </div>
       {%- endif %}
@@ -52,7 +52,7 @@ layout: default
       {%- endif %}
       {%- if source_text != '' %}
 
-      <p class="word-source">المصدر: {{ source_text }}</p>
+      <p class="word-source">المصدر: {{ source_text }}{% include source-arrow.html key=page.source_key %}</p>
       {%- endif %}
 
       <div class="word-share" aria-label="مشاركة المفردة">
