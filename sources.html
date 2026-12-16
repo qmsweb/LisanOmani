@@ -2,105 +2,105 @@
 layout: default
 nav: sources
 title: "المصادر — محكي عُمان"
-description: "مصادر مادة محكي عُمان: بحث لهجة صور، ومصادر لهجة ظفار، وكتاب السمرائي، ونصوص الأمثال وشروحها المنشورة."
+description: "المصادر المباشرة لمفردات معجم محكي عُمان وأمثاله الشعبية."
 scripts:
   - /assets/js/counts.js
   - /assets/js/sources.js
 footer: true
 ---
+{%- assign n_jayakar = site.data.proverbs.entries | where: "source", "jayakar" | size -%}
+{%- assign n_mtwsf = site.data.proverbs.entries | where: "source", "mtwsf" | size -%}
+{%- assign n_foula = site.data.proverbs.entries | where: "source", "foula" | size -%}
+{%- assign n_fawry = site.data.proverbs.entries | where: "source", "fawry" | size -%}
+{%- assign acad_l = site.data.words | where: "source", "lombezzi" | size -%}
+{%- assign acad_g = site.data.words | where: "source", "grunbichler" | size -%}
+{%- assign acad_o = site.data.words | where: "source", "oman-speech" | size -%}
+{%- assign acad_total = acad_l | plus: acad_g | plus: acad_o -%}
 <section class="page-head">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="مسار التصفح">
-          <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><span>المصادر</span>
-        </nav>
-        <h1>المصادر</h1>
-        <p>من أين جاءت مفردات المعجم والأمثال الشعبية.</p>
-      </div>
-    </section>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="مسار التصفح">
+      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><span>المصادر</span>
+    </nav>
+    <h1>المصادر</h1>
+    <p>المراجع التي تستند إليها مفردات المعجم والأمثال.</p>
+  </div>
+</section>
 
-    <section class="tool-shell">
-      <div class="container">
+<section class="tool-shell">
+  <div class="container">
+    <div class="panel sources-panel">
 
-        <div class="panel">
-          <h2 style="font-size:1.2rem">المصادر</h2>
+      <div class="source-group">
+        <h2 class="source-group-title">مصادر المعجم</h2>
 
-          <div class="source-item" id="src-mukhaini" data-source-key="mukhaini">
-            <h3 class="source-title">تأثير اللغات الأجنبية في اللهجة الصورية العُمانية: دراسة صوتية معجمية</h3>
-            <p class="muted source-meta">د. فاطمة بنت ناصر المخينية · أستاذ اللغويات المشارك بجامعة الشرقية · بحث مقدَّم لمؤتمر صور</p>
-            <p class="muted">مصدر مفردات اللهجة الصورية الدخيلة: الكلمة، واللغة التي جاءت منها، والمعنى كما ورد في جدول «جذور بعض الكلمات في اللهجة الصورية».</p>
-            <p class="source-count"><span class="badge" id="sources-loan-count">113 مفردة</span> <span class="small muted">منسوبة إلى منطقة صور</span></p>
-          </div>
-
-          <div class="source-item" id="src-sablat-alarab" data-source-key="sablat-alarab">
-            <h3 class="source-title"><a href="https://om.s-oman.net/showthread.php?t=128632" target="_blank" rel="noopener">أمثال شعبية عمانية — منتدى سبلة العرب</a></h3>
-            <p class="muted source-meta">أعضاء منتدى سبلة العرب · الإنترنت · om.s-oman.net — الموضوع رقم 128632</p>
-            <p class="muted">مصدر <strong>نصوص</strong> الأمثال في قسم <a href="{{ '/proverbs/' | relative_url }}">الأمثال</a>: نُقّحت شكليًا (توحيد المسافات والترقيم، وإزالة التكرار) دون تغيير نص المثل. أُبقي هنا فقط ما وُجد له شرح منشور؛ والقائمة الكاملة (697 مثلًا) محفوظة في أرشيف المشروع. ما حجبه المنتدى من كلمات يظهر «…». النص كما ورد في نسخة مؤرشفة بتاريخ 2017-10-29.</p>
-            <p class="source-count"><span class="badge">{{ site.data.proverbs.entries | size }} مثلًا</span> <span class="small muted">مشروحة وموثّقة</span></p>
-          </div>
-
-          <div class="source-item">
-            <h3 class="source-title">شروح الأمثال</h3>
-            <p class="muted source-meta">مصادر الشروح المذكورة في كل صفحة مثل</p>
-            <p class="muted">اختيار الشرح مبني على مصدر منشور، ولا يُنشر شرح بلا مرجع. التوزيع: كتاب جاياكا ({{ site.data.proverbs.entries | where: "source", "jayakar" | size }})، قاموس المتوصف ({{ site.data.proverbs.entries | where: "source", "mtwsf" | size }})، FoulaQuote ({{ site.data.proverbs.entries | where: "source", "foula" | size }})، صحيفة فوري ({{ site.data.proverbs.entries | where: "source", "fawry" | size }}).</p>
-            <ul class="muted source-list">
-              <li id="src-jayakar" data-source-key="jayakar"><strong>لفتنانت كولونيل آي. إس. جي. جاياكا</strong>، «العمانيون حكمهم وأمثالهم الشعبية»، ترجمة محمد أمين عبد الله، وزارة التراث القومي والثقافة، سلسلة «تراثنا»، ط2، 1980 — النص الكامل على <a href="https://ibadi-library.pages.dev" target="_blank" rel="noopener">المكتبة الإباضية الرقمية</a>.</li>
-              <li id="src-mtwsf" data-source-key="mtwsf"><strong>عبد الله بن دلموك</strong>، <a href="https://almtwssf.com" target="_blank" rel="noopener">المتوصف — قاموس الأمثال العربية</a>: أمثال خليجية تُذكر عند تطابق الصيغة والمعنى.</li>
-              <li id="src-foula" data-source-key="foula"><a href="https://foulaquote.com/proverb-categories" target="_blank" rel="noopener">FoulaQuote</a> — صفحة الأمثال العُمانية (45 مثلًا بمعانيها).</li>
-              <li id="src-fawry" data-source-key="fawry"><a href="https://www.fawry.news/321934" target="_blank" rel="noopener">صحيفة فوري</a> — «أمثال عمانية شعبية ومعانيها»، 2023.</li>
-            </ul>
-          </div>
-
-          <div class="source-item">
-            <h3 class="source-title">مفردات اللهجة الظفارية</h3>
-            <p class="muted source-meta">خمسة مواضيع من منتديات عمانية · 2003–2010</p>
-            <p class="muted">مصدر مفردات لهجة <strong>ظفار</strong> في <a href="{{ '/dialect/' | relative_url }}?region={{ 'ظفار' | url_encode }}">المعجم</a>: الكلمة ومعناها كما وردت في المواضيع التالية. حين وردت المفردة في أكثر من مصدر نُسبت إليها جميعًا.</p>
-            <ul class="muted source-list">
-              <li id="src-dhofar-sablah" data-source-key="dhofar-sablah"><a href="https://www.s-oman.net/avb/archive/index.php/t-996157.html" target="_blank" rel="noopener">«مصطلحات ظفارية»</a>، سبلة عمان (سبلة ترويح القلوب)، 18 ديسمبر 2010.</li>
-              <li id="src-dhofar-qamus" data-source-key="dhofar-qamus"><a href="https://www.dhofari.com/vb/archive/index.php/t-44472.html" target="_blank" rel="noopener">«قاموس ظفار المجد للكلمات العمانية»</a>، منتدى ظفار المجد، 7 مارس 2008.</li>
-              <li id="src-dhofar-kalimat" data-source-key="dhofar-kalimat"><a href="https://www.dhofari.com/vb/archive/index.php/t-2489.html" target="_blank" rel="noopener">«كلمات شعبية ظفارية»</a>، منتدى ظفار المجد، 25 يوليو 2003.</li>
-              <li id="src-dhofar-archive" data-source-key="dhofar-archive"><a href="https://www.dhofari.com/vb/archive/index.php/t-68398.html" target="_blank" rel="noopener">«أرشيف كلمات ظفارية (قح ظفار)»</a>، منتدى ظفار المجد، 18 أبريل 2009.</li>
-              <li id="src-dhofar-nabd" data-source-key="dhofar-nabd"><a href="https://www.nabdh-alm3ani.net/nabdhat/archive/index.php/t-3763.html" target="_blank" rel="noopener">«كلمات عمانية وظفارية وجبالية»</a>، منتدى نبض المعاني، 17 مارس 2003.</li>
-            </ul>
-            <p class="muted source-meta" style="margin-top:14px">مصادر الشروح الإضافية لبعض مفردات ظفار</p>
-            <ul class="muted source-list">
-              <li id="src-riya-ghabb" data-source-key="riya-ghabb"><a href="https://alroya.om/post/293937" target="_blank" rel="noopener">«الغب والدكة.. قيم أصيلة»</a>، خالد بن سعد الشنفري، جريدة الرؤية، 2 يناير 2022.</li>
-              <li id="src-riya-gharif" data-source-key="riya-gharif"><a href="https://alroya.om/post/369831" target="_blank" rel="noopener">«مشروع الغارف.. إحياء لموروث وترسيخ لهوية»</a>، خالد بن سعد الشنفري، جريدة الرؤية، 26 يوليو 2025.</li>
-              <li id="src-awal-amushush" data-source-key="awal-amushush"><a href="https://al-awal.net/7484" target="_blank" rel="noopener">«كلمات عامية مشتركة بين اللهجتين الظفارية والحضرمية»</a>، مسعود عمشوش، موقع الأول.</li>
-              <li id="src-dhofar-urban" data-source-key="dhofar-urban"><a href="https://www.dhofari.com/vb/archive/index.php/t-172546.html" target="_blank" rel="noopener">«أفعال وأسماء خاصة بلهجة الحضر في صلالة»</a>، منتدى ظفار المجد، 15 مارس 2012.</li>
-            </ul>
-            <p class="muted source-meta" style="margin-top:14px">مصادر إضافية عن لهجة ظفار (للاطلاع، لا تُنسب إليها مفردات في المعجم)</p>
-            <ul class="muted source-list">
-              <li><a href="https://lahajat.blogspot.com/2014/12/blog-post_68.html" target="_blank" rel="noopener">«اللغة الجبالية في محافظة ظفار»</a>، مدونة لهجات.</li>
-              <li>«مفردات من اللهجة الشحرية» (ملف PDF، موقع السعيدية alsaidia.com).</li>
-              <li><a href="https://alwatan.om/details/182475" target="_blank" rel="noopener">«الدارجة الظفارية» لسعيد الدارودي</a>، جريدة الوطن.</li>
-              <li><a href="https://alkhalil.unizwa.edu.om/alls?article=205&amp;page_id=273" target="_blank" rel="noopener">«ألفاظ من اللهجة الظفارية في شعر جرير»</a> (بحث محكم)، مجلة الخليل.</li>
-            </ul>
-            <p class="source-count"><span class="badge" id="sources-dhofar-count">123 مفردة</span> <span class="small muted">منسوبة إلى لهجة ظفار</span></p>
-          </div>
-
-          <div class="source-item" id="src-samarrai" data-source-key="samarrai">
-            <h3 class="source-title">العربية تاريخ وتطور</h3>
-            <p class="muted source-meta">د. إبراهيم السمرائي · مكتبة المعارف، بيروت · الطبعة الأولى، 1993م</p>
-            <p class="muted">مصدر المفردات الفصيحة التي جرى تتبع أصولها العربية، مع رقم الصفحة لكل مفردة. الكتاب لا يحصر هذه المفردات في منطقة، فوسمناها «عامة».</p>
-            <p class="source-count"><span class="badge" id="sources-classical-count">28 مفردة</span> <span class="small muted">مفردات فصيحة</span></p>
-          </div>
-
-          <div class="source-item" id="src-academic-dialects">
-            <h3 class="source-title">دراسات أكاديمية في لهجات عُمان</h3>
-            <p class="muted source-meta">دراسات لسانية ومدوّنة صوتية عن لهجات الظاهرة والبريمي</p>
-            <p class="muted">مصدر المفردات اللهجية المنسوبة إلى محافظة <strong>الظاهرة</strong> في <a href="{{ '/dialect/' | relative_url }}?region={{ 'الظاهرة' | url_encode }}">المعجم</a>.</p>
-            <ul class="muted source-list">
-              <li id="src-lombezzi" data-source-key="lombezzi"><strong>Letizia Lombezzi</strong>، «The Spoken Omani Arabic of ‘Ibrī: A “Crossing Point” in Gulf Dialects»، ضمن Proceedings of the 12th International Conference of AIDA (Marseille 2017)، 2019م — <a href="https://books.openedition.org/iremam/4536" target="_blank" rel="noopener">النص الكامل</a>.</li>
-              <li id="src-grunbichler" data-source-key="grunbichler"><strong>Elisabeth Grünbichler</strong>، «Linguistic Remarks on the Dialect of al-Buraymi, Oman»، ضمن Proceedings of the 11th International Conference of AIDA (Bucharest 2015)، 2016م — <a href="https://www.academia.edu/22281997" target="_blank" rel="noopener">النص الكامل</a>.</li>
-              <li id="src-oman-speech" data-source-key="oman-speech"><strong>Rayyan Al Khadhuri et al.</strong>، «OMAN-SPEECH: A Multi-Layer Annotated Speech Corpus for Omani Arabic Dialects»، Proceedings of the 2026 Workshop on Arabic Natural Language Processing (AbjadNLP)، 2026م — <a href="https://aclanthology.org/2026.abjadnlp-1.31.pdf" target="_blank" rel="noopener">النص الكامل</a>.</li>
-            </ul>
-            {%- assign acad_count = site.data.words | where: "source", "lombezzi" | size -%}
-            {%- assign acad_g = site.data.words | where: "source", "grunbichler" | size -%}
-            {%- assign acad_o = site.data.words | where: "source", "oman-speech" | size -%}
-            {%- assign acad_total = acad_count | plus: acad_g | plus: acad_o -%}
-            <p class="source-count"><span class="badge">{{ acad_total }} مفردة</span> <span class="small muted">منسوبة إلى محافظة الظاهرة</span></p>
-          </div>
+        <div class="source-item" id="src-mukhaini" data-source-key="mukhaini">
+          <h3 class="source-title">تأثير اللغات الأجنبية في اللهجة الصورية العُمانية: دراسة صوتية معجمية</h3>
+          <p class="source-meta">د. فاطمة بنت ناصر المخينية · جامعة الشرقية · بحث مقدَّم لمؤتمر صور</p>
+          <p class="source-desc">مفردات لهجة صور الدخيلة ومعانيها.</p>
+          <p class="source-count"><span class="badge" id="sources-loan-count">113 مفردة</span></p>
         </div>
 
+        <div class="source-item" id="src-dhofar">
+          <h3 class="source-title">لهجة ظفار</h3>
+          <p class="source-meta">خمسة مواضيع من منتديات عمانية · 2003–2010</p>
+          <ul class="source-list">
+            <li id="src-dhofar-sablah" data-source-key="dhofar-sablah"><a href="https://www.s-oman.net/avb/archive/index.php/t-996157.html" target="_blank" rel="noopener">«مصطلحات ظفارية»</a>، سبلة عمان، 18 ديسمبر 2010.</li>
+            <li id="src-dhofar-qamus" data-source-key="dhofar-qamus"><a href="https://www.dhofari.com/vb/archive/index.php/t-44472.html" target="_blank" rel="noopener">«قاموس ظفار المجد للكلمات العمانية»</a>، ظفار المجد، 7 مارس 2008.</li>
+            <li id="src-dhofar-kalimat" data-source-key="dhofar-kalimat"><a href="https://www.dhofari.com/vb/archive/index.php/t-2489.html" target="_blank" rel="noopener">«كلمات شعبية ظفارية»</a>، ظفار المجد، 25 يوليو 2003.</li>
+            <li id="src-dhofar-archive" data-source-key="dhofar-archive"><a href="https://www.dhofari.com/vb/archive/index.php/t-68398.html" target="_blank" rel="noopener">«أرشيف كلمات ظفارية (قح ظفار)»</a>، ظفار المجد، 18 أبريل 2009.</li>
+            <li id="src-dhofar-nabd" data-source-key="dhofar-nabd"><a href="https://www.nabdh-alm3ani.net/nabdhat/archive/index.php/t-3763.html" target="_blank" rel="noopener">«كلمات عمانية وظفارية وجبالية»</a>، نبض المعاني، 17 مارس 2003.</li>
+          </ul>
+
+          <p class="source-sub">شروح إضافية</p>
+          <ul class="source-list">
+            <li id="src-riya-ghabb" data-source-key="riya-ghabb"><a href="https://alroya.om/post/293937" target="_blank" rel="noopener">«الغب والدكة.. قيم أصيلة»</a>، خالد بن سعد الشنفري، جريدة الرؤية، 2 يناير 2022.</li>
+            <li id="src-riya-gharif" data-source-key="riya-gharif"><a href="https://alroya.om/post/369831" target="_blank" rel="noopener">«مشروع الغارف.. إحياء لموروث وترسيخ لهوية»</a>، خالد بن سعد الشنفري، جريدة الرؤية، 26 يوليو 2025.</li>
+            <li id="src-awal-amushush" data-source-key="awal-amushush"><a href="https://al-awal.net/7484" target="_blank" rel="noopener">«كلمات عامية مشتركة بين اللهجتين الظفارية والحضرمية»</a>، مسعود عمشوش، موقع الأول.</li>
+            <li id="src-dhofar-urban" data-source-key="dhofar-urban"><a href="https://www.dhofari.com/vb/archive/index.php/t-172546.html" target="_blank" rel="noopener">«أفعال وأسماء خاصة بلهجة الحضر في صلالة»</a>، ظفار المجد، 15 مارس 2012.</li>
+          </ul>
+          <p class="source-count"><span class="badge" id="sources-dhofar-count">123 مفردة</span></p>
+        </div>
+
+        <div class="source-item" id="src-academic-dialects">
+          <h3 class="source-title">لهجة الظاهرة والبريمي</h3>
+          <p class="source-meta">دراسات أكاديمية محكَّمة</p>
+          <ul class="source-list">
+            <li id="src-lombezzi" data-source-key="lombezzi"><a class="source-foreign" dir="ltr" lang="en" href="https://books.openedition.org/iremam/4536" target="_blank" rel="noopener">The Spoken Omani Arabic of ‘Ibrī: A “Crossing Point” in Gulf Dialects</a><span class="source-byline">Letizia Lombezzi · وقائع AIDA 12، مرسيليا 2017 · 2019</span></li>
+            <li id="src-grunbichler" data-source-key="grunbichler"><a class="source-foreign" dir="ltr" lang="en" href="https://www.academia.edu/22281997" target="_blank" rel="noopener">Linguistic Remarks on the Dialect of al-Buraymi, Oman</a><span class="source-byline">Elisabeth Grünbichler · وقائع AIDA 11، بوخارست 2015 · 2016</span></li>
+            <li id="src-oman-speech" data-source-key="oman-speech"><a class="source-foreign" dir="ltr" lang="en" href="https://aclanthology.org/2026.abjadnlp-1.31.pdf" target="_blank" rel="noopener">OMAN-SPEECH: A Multi-Layer Annotated Speech Corpus for Omani Arabic Dialects</a><span class="source-byline">Rayyan Al Khadhuri et al. · وقائع AbjadNLP 2026</span></li>
+          </ul>
+          <p class="source-count"><span class="badge">{{ acad_total }} مفردة</span></p>
+        </div>
+
+        <div class="source-item" id="src-samarrai" data-source-key="samarrai">
+          <h3 class="source-title">العربية تاريخ وتطور</h3>
+          <p class="source-meta">د. إبراهيم السمرائي · مكتبة المعارف، بيروت · ط1، 1993م</p>
+          <p class="source-desc">المفردات الفصيحة وأصولها العربية، بأرقام الصفحات.</p>
+          <p class="source-count"><span class="badge" id="sources-classical-count">28 مفردة</span></p>
+        </div>
       </div>
-    </section>
+
+      <div class="source-group">
+        <h2 class="source-group-title">مصادر الأمثال</h2>
+
+        <div class="source-item" id="src-sablat-alarab" data-source-key="sablat-alarab">
+          <h3 class="source-title"><a href="https://om.s-oman.net/showthread.php?t=128632" target="_blank" rel="noopener">أمثال شعبية عمانية — منتدى سبلة العرب</a></h3>
+          <p class="source-meta">أعضاء منتدى سبلة العرب · الموضوع رقم 128632 · نسخة مؤرشفة 2017-10-29</p>
+          <p class="source-desc">نصوص الأمثال. نُقّحت شكليًا دون تغيير نص المثل.</p>
+          <p class="source-count"><span class="badge">{{ site.data.proverbs.entries | size }} مثلًا</span></p>
+        </div>
+
+        <div class="source-item" id="src-sharh">
+          <h3 class="source-title">شروح الأمثال</h3>
+          <ul class="source-list">
+            <li id="src-jayakar" data-source-key="jayakar"><strong>آي. إس. جي. جاياكا</strong>، <a href="https://ibadi-library.pages.dev" target="_blank" rel="noopener">«العمانيون حكمهم وأمثالهم الشعبية»</a>، ترجمة محمد أمين عبد الله، وزارة التراث القومي والثقافة، ط2، 1980 <span class="source-n">{{ n_jayakar }} مثلًا</span></li>
+            <li id="src-mtwsf" data-source-key="mtwsf"><strong>عبد الله بن دلموك</strong>، <a href="https://almtwssf.com" target="_blank" rel="noopener">المتوصف — قاموس الأمثال العربية</a> <span class="source-n">{{ n_mtwsf }} مثلًا</span></li>
+            <li id="src-foula" data-source-key="foula"><a href="https://foulaquote.com/proverb-categories" target="_blank" rel="noopener">FoulaQuote — الأمثال العُمانية</a> <span class="source-n">{{ n_foula }} مثلًا</span></li>
+            <li id="src-fawry" data-source-key="fawry"><a href="https://www.fawry.news/321934" target="_blank" rel="noopener">صحيفة فوري — «أمثال عمانية شعبية ومعانيها»</a>، 2023 <span class="source-n">{{ n_fawry }} مثلًا</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
