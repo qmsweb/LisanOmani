@@ -575,8 +575,19 @@
     }
   }
 
+  function showStarters() {
+    if (!suggestions) return;
+    suggestions.classList.remove('is-loading', 'is-ready');
+    void suggestions.offsetWidth;
+    suggestions.classList.add('is-ready');
+  }
+
   function refreshStarters() {
-    if (!suggestions || !window.Lisan || !window.Lisan.fetchJSON) return;
+    if (!suggestions) return;
+    if (!window.Lisan || !window.Lisan.fetchJSON) {
+      showStarters();
+      return;
+    }
     window.Lisan.fetchJSON(window.Lisan.url('data/dialect.json')).then(function (data) {
       var entries = (data && data.entries) || [];
       var words = entries.filter(function (entry) {
@@ -638,8 +649,10 @@
         btn.setAttribute('data-ask', card.ask);
         btn.textContent = card.label;
       });
+      showStarters();
     }).catch(function () {
       /* تبقى البطاقات الافتراضية المكتوبة في الصفحة */
+      showStarters();
     });
   }
 
