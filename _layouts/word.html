@@ -19,6 +19,9 @@ layout: default
       <header class="word-head">
         <h1 class="word-title">{{ w.word }}</h1>
         <span class="badge badge-soft">{{ w.region }}</span>
+        {%- if w.category and w.category != "" %}
+        <span class="badge badge-soft">{{ w.category }}</span>
+        {%- endif %}
         {%- if w.origin and w.origin != "" %}
         <span class="badge">{{ w.origin }}</span>
         {%- endif %}

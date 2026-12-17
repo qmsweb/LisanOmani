@@ -2437,6 +2437,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: عبارة
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2446,6 +2447,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2455,6 +2457,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: omandaily-tayara
@@ -2464,6 +2467,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: alroya-bir
@@ -2473,6 +2477,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: alroya-may
@@ -2482,6 +2487,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'لفظها في عبري (بْرة) بحذف الهمزة.'
   source: lombezzi
@@ -2491,6 +2497,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: atlas-dha
@@ -2500,6 +2507,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: atlas-dha
@@ -2509,6 +2517,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2518,6 +2527,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2527,6 +2537,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2536,6 +2547,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lahajat-suwaiq
@@ -2545,6 +2557,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'تُلفظ القاف گافًا.'
   source: alroya-jal
@@ -2554,6 +2567,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'أصلها (قَسَم)، وتُلفظ القاف گافًا.'
   source: lombezzi
@@ -2563,6 +2577,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'تُلفظ القاف گافًا.'
   source: lombezzi
@@ -2572,6 +2587,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'تُلفظ الجيم گافًا.'
   source: lombezzi
@@ -2581,6 +2597,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: ظرف
   region: الظاهرة
   note: 'تُلفظ القاف كافًا في الريف.'
   source: lombezzi
@@ -2590,6 +2607,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'وهي (واجد/وايد) في لهجات الخليج، وتُلفظ الجيم گافًا.'
   source: muscat-mojam
@@ -2599,6 +2617,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2608,6 +2627,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'وللمؤنثة (رابيه)، وللجمع (رابوه)، وللجمع المؤنث (رابنّه).'
   source: lombezzi
@@ -2617,6 +2637,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: oman-glossary
@@ -2626,6 +2647,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2635,6 +2657,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2644,6 +2667,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: ''
   source: oman-glossary
@@ -2653,6 +2677,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2662,6 +2687,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2671,6 +2697,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'مفردها نعل.'
   source: muscat-mojam
@@ -2680,6 +2707,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: ظرف
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2689,6 +2717,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: ظرف
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2698,6 +2727,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: حرف
   region: الظاهرة
   note: 'بحسب السياق.'
   source: atlas-bas
@@ -2707,6 +2737,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2716,6 +2747,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2725,6 +2757,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2734,6 +2767,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'للتحفيز على البدء.'
   source: lombezzi
@@ -2743,6 +2777,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2752,6 +2787,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'للمؤنثة؛ ويقال للمذكر (باي) ونحوه.'
   source: lombezzi
@@ -2761,6 +2797,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2770,6 +2807,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: حرف
   region: الظاهرة
   note: 'مثل: (حال عمتي) أي لعمتي.'
   source: lombezzi
@@ -2779,6 +2817,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: ظرف
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2788,6 +2827,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'الهاء في أول المضارع تدلّ على الاستقبال.'
   source: lombezzi
@@ -2797,6 +2837,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: حرف
   region: الظاهرة
   note: 'مثل: (مال الملابس) أي قسم الملابس.'
   source: lombezzi
@@ -2806,6 +2847,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: ظرف
   region: الظاهرة
   note: ''
   source: surcity-qamus
@@ -2815,6 +2857,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'مثل: (صبري شويّة) أي انتظري قليلًا.'
   source: alroya-sabr
@@ -2824,6 +2867,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: حرف
   region: الظاهرة
   note: 'مثل: (عاد نص الليل) أي فقد انتصف الليل.'
   source: lombezzi
@@ -2833,6 +2877,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: lombezzi
@@ -2842,6 +2887,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'يقال: (رام يروم).'
   source: buraimi-qamus
@@ -2851,6 +2897,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: oman-glossary
@@ -2860,6 +2907,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: oman-glossary
@@ -2869,6 +2917,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: ''
   source: oman-glossary
@@ -2878,6 +2927,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: 'يقال: (بغى يبغي).'
   source: muscat-mojam
@@ -2887,6 +2937,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: فعل
   region: الظاهرة
   note: ''
   source: grunbichler
@@ -2896,6 +2947,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'وردت في أطلس الواژهات، ولم يسمعها الباحث مستعملة في البريمي.'
   source: grunbichler
@@ -2905,6 +2957,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: حرف
   region: الظاهرة
   note: 'مثل: (صاه ما عندهم ف غرفة قبل يدرسوا) أي أصلًا لم يكن عندهم غرفة يدرسون فيها سابقًا.'
   source: oman-speech
@@ -2914,6 +2967,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: اسم
   region: الظاهرة
   note: 'مثل: (مو فصول؟) أي ماذا تُسمّى؟'
   source: om77-moo
@@ -2923,6 +2977,7 @@
   origin: ''
   originLang: ''
   type: لهجي
+  category: ظرف
   region: الظاهرة
   note: ''
   source: oman-speech
