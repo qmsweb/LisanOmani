@@ -123,26 +123,33 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
 }
 
 .mk-suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  max-width: 620px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
   margin-top: 4px;
 }
 
 .mk-suggestion {
-  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 48px;
+  padding: 10px 14px;
   border: 1px solid var(--mk-mist);
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--card);
   color: var(--mk-graphite);
   font-family: inherit;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.6;
+  text-align: start;
   cursor: pointer;
   transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
+.mk-suggestions button.mk-suggestion { border-radius: 12px; }
+
 .mk-suggestion:hover,
 .mk-suggestion:focus-visible {
   border-color: var(--mk-red);
@@ -151,17 +158,9 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
   outline: none;
 }
 
-.mk-empty-hint {
-  max-width: 520px;
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
 @media (max-width: 560px) {
-  .mk-suggestions { gap: 6px; }
-  .mk-suggestion { padding: 7px 11px; font-size: 12px; }
+  .mk-suggestions { gap: 8px; }
+  .mk-suggestion { padding: 9px 12px; font-size: 12px; }
 }
 
 /* ---------- الرسائل: سؤال عنوان، إجابة نصّ ---------- */

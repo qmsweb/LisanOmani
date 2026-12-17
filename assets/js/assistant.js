@@ -504,6 +504,93 @@
     });
   }
 
+  // أسئلة البداية: أسئلة حقيقية تُختار عشوائيًا من المعجم وتتغير مع كل زيارة
+  function stripDiacritics(value) {
+    return String(value || '').replace(/[\u064B-\u0652\u0640]/g, '').trim();
+  }
+
+  function isNearPair(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var previous = [];
+    var current = [];
+    for (var j = 0; j <= b.length; j += 1) current[j] = j;
+    for (var i = 1; i <= a.length; i += 1) {
+      previous = current.slice();
+      current[0] = i;
+      var rowMin = current[0];
+      for (var k = 1; k <= b.length; k += 1) {
+        var cost = a.charAt(i - 1) === b.charAt(k - 1) ? 0 : 1;
+        current[k] = Math.min(previous[k] + 1, current[k - 1] + 1, previous[k - 1] + cost);
+        if (current[k] < rowMin) rowMin = current[k];
+      }
+      if (rowMin > 1) return false;
+    }
+    return current[b.length] <= 1;
+  }
+
+  function randomItem(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function refreshStarters() {
+    if (!suggestions || !window.Lisan || !window.Lisan.fetchJSON) return;
+    window.Lisan.fetchJSON(window.Lisan.url('data/dialect.json')).then(function (data) {
+      var entries = (data && data.entries) || [];
+      var words = entries.filter(function (entry) {
+        return entry && entry.word && entry.meaning;
+      });
+      if (!words.length) return;
+
+      var questions = {};
+
+      questions.meaning = 'ما معنى «' + randomItem(words).word + '»؟';
+
+      var loanWords = words.filter(function (entry) {
+        return entry.originLang && entry.originLang !== 'فصيح' && entry.originLang !== 'عامة';
+      });
+      if (loanWords.length) {
+        questions.origin = 'من أي لغة جاءت كلمة «' + randomItem(loanWords).word + '»؟';
+      }
+
+      var pairs = [];
+      for (var i = 0; i < words.length; i += 1) {
+        for (var j = i + 1; j < words.length; j += 1) {
+          if (words[i].meaning === words[j].meaning) continue;
+          var first = stripDiacritics(words[i].word);
+          var second = stripDiacritics(words[j].word);
+          if (!first || !second || first === second) continue;
+          if (first.length < 3 || second.length < 3) continue;
+          if (isNearPair(first, second)) pairs.push([words[i].word, words[j].word]);
+        }
+      }
+      if (pairs.length) {
+        var pair = randomItem(pairs);
+        questions.compare = 'ما الفرق بين «' + pair[0] + '» و«' + pair[1] + '»؟';
+      }
+
+      var regions = [];
+      words.forEach(function (entry) {
+        if (entry.region && entry.region !== 'عامة' && regions.indexOf(entry.region) === -1) {
+          regions.push(entry.region);
+        }
+      });
+      if (regions.length) {
+        questions.region = 'أي المفردات وُثّقت في ' + randomItem(regions) + '؟';
+      }
+
+      Array.from(suggestions.querySelectorAll('.mk-suggestion')).forEach(function (btn) {
+        var question = questions[btn.getAttribute('data-kind')];
+        if (!question) return;
+        btn.setAttribute('data-ask', question);
+        btn.textContent = question;
+      });
+    }).catch(function () {
+      /* تبقى الأسئلة الافتراضية المكتوبة في الصفحة */
+    });
+  }
+
+  refreshStarters();
+
   if (suggestions) {
     suggestions.addEventListener('click', function (event) {
       const btn = event.target.closest('[data-ask]');
