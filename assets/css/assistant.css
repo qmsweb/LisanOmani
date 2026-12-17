@@ -148,7 +148,7 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
 .mk-suggestion {
   padding: 8px 13px;
   border: 1px solid var(--mk-mist);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 8px);
   background: var(--card);
   color: var(--mk-graphite);
   font-family: inherit;
@@ -157,8 +157,6 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
   cursor: pointer;
   transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
-
-.mk-suggestions button.mk-suggestion { border-radius: 999px; }
 
 .mk-suggestion:hover,
 .mk-suggestion:focus-visible {
