@@ -1851,9 +1851,6 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* تصنيفات صفحة المصادر: كبسولات لتصفية المصادر وتسهيل التنقل */
 .source-cats {
-  position: sticky;
-  top: calc(var(--header-h) + 8px);
-  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -1865,7 +1862,6 @@ tbody tr:last-child td { border-bottom: 0; }
   background: rgba(247, 246, 242, .97);
   -webkit-backdrop-filter: saturate(160%) blur(16px);
   backdrop-filter: saturate(160%) blur(16px);
-  box-shadow: 0 6px 18px -14px rgba(27, 29, 26, .35);
 }
 .source-cats .chip { background: rgba(255, 255, 255, .55); }
 .source-cats .chip.is-active {
