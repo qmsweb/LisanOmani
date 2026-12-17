@@ -1,3 +1,4 @@
-# اللسان العماني — منع الزحف
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://mahkioman.basirah.me/sitemap.xml

@@ -1,0 +1,16 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages -%}
+{%- assign u = p.url -%}
+{%- unless u == '/404.html' or u == '/sitemap.xml' or u == '/robots.txt' or u == '/assistant/' or p.sitemap == false -%}
+{%- assign is_data = u | slice: 0, 6 -%}
+{%- unless is_data == '/data/' or u == '/manifest.json' -%}
+  <url><loc>{{ p.url | absolute_url }}</loc></url>
+{%- endunless -%}
+{%- endunless -%}
+{%- endfor -%}
+</urlset>
