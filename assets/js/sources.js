@@ -45,14 +45,13 @@
 
   catButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      /* النقر على التصنيف المفعّل مرة أخرى يعيد عرض كل المصادر */
-      if (btn.classList.contains('is-active')) {
-        applyCategory('all');
-      } else {
-        applyCategory(btn.getAttribute('data-cat'));
-      }
+      applyCategory(btn.getAttribute('data-cat'));
     });
   });
+
+  /* لا يُعرض «الكل»: يبدأ التصنيف الأول مفعّلًا */
+  var initial = catButtons.filter(function (b) { return b.classList.contains('is-active'); })[0] || catButtons[0];
+  if (initial) applyCategory(initial.getAttribute('data-cat'));
 
   function highlight(key, shouldScroll) {
     var target = findSource(key);
