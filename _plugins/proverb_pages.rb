@@ -13,6 +13,16 @@ module MahkiOman
       Digest::MD5.hexdigest(text)[0, 8]
     end
 
+    # مقتطف قصير من الشرح لقائمة الأمثال (يُعرض كاملًا في صفحة المثل).
+    def snippet(text, limit = 110)
+      value = text.to_s.strip
+      return value if value.length <= limit
+      cut = value[0, limit]
+      space = cut.rindex(' ')
+      cut = cut[0, space] if space && space > limit / 2
+      "#{cut.rstrip}…"
+    end
+
     def generate(site)
       proverbs = site.data['proverbs'] || {}
       entries = proverbs['entries'] || []
@@ -54,7 +64,7 @@ module MahkiOman
       end
 
       # ملفات التقسيم: /data/proverbs/page-N.json
-      payload = items.map { |item| { 'id' => item['id'], 'text' => item['text'], 'sharh' => item['sharh'], 'source' => item['source'], 'source_label' => item['source_label'] } }
+      payload = items.map { |item| { 'id' => item['id'], 'text' => item['text'], 'sharh' => snippet(item['sharh']) } }
       pages = (payload.length.to_f / PER_PAGE).ceil
       (1..pages).each do |number|
         slice = payload[(number - 1) * PER_PAGE, PER_PAGE] || []
@@ -75,13 +85,19 @@ module MahkiOman
         site.pages << json_page
       end
 
-      # فهرس كامل للبحث المحلي
+      # فهرس كامل للبحث المحلي والمساعد (بالشرح الكامل)
+      full_payload = items.map do |item|
+        {
+          'id' => item['id'], 'text' => item['text'], 'sharh' => item['sharh'],
+          'source' => item['source'], 'source_label' => item['source_label']
+        }
+      end
       all_page = Jekyll::PageWithoutAFile.new(site, site.source, File.join('data', 'proverbs'), 'all.json')
       all_page.content = JSON.generate({
         'total' => payload.length,
         'source' => source_key,
         'source_label' => source_info['short'],
-        'entries' => payload
+        'entries' => full_payload
       })
       all_page.data['layout'] = nil
       all_page.data['sitemap'] = false

@@ -27,19 +27,24 @@
     }).join('');
   }
 
+  function excerpt(text, limit) {
+    const value = String(text || '').trim();
+    if (value.length <= limit) return value;
+    let cut = value.slice(0, limit);
+    const space = cut.lastIndexOf(' ');
+    if (space > limit / 2) cut = cut.slice(0, space);
+    return cut.trim() + '…';
+  }
+
   function itemHtml(entry, index) {
     const href = window.Lisan.url('proverb/' + entry.id + '/');
     const sharh = entry.sharh
-      ? `<p class="proverb-meaning">${escapeHtml(entry.sharh)}</p>`
-      : '';
-    const src = entry.source_label
-      ? `<span class="proverb-src">${escapeHtml(entry.source_label)}</span>`
+      ? `<p class="proverb-meaning">${escapeHtml(excerpt(entry.sharh, 110))}</p>`
       : '';
     return `
         <article class="proverb">
           <div class="proverb-head">
             <span class="proverb-num">${String(index + 1).padStart(2, '0')}</span>
-            ${src}
           </div>
           <h2 class="proverb-text"><a href="${href}">${escapeHtml(entry.text)}</a></h2>
           ${sharh}
