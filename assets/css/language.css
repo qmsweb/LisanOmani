@@ -901,3 +901,7 @@ body.install-sheet-open { overflow: hidden; }
   .install-sheet-panel { animation: none; }
   .install-btn:active { transform: none; }
 }
+
+/* الخلفية الزجاجية للوحة الأدوات تمتد إلى أسفل الصفحة القصيرة بدل أن تنقطع في منتصفها */
+main { display: flex; flex-direction: column; }
+.tool-shell { flex: 1 0 auto; }
