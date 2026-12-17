@@ -621,6 +621,7 @@
           var second = stripDiacritics(words[j].word);
           if (!first || !second || first === second) continue;
           if (first.length < 3 || second.length < 3) continue;
+          if (first.replace(/^ال/, '') === second.replace(/^ال/, '')) continue;
           if (isNearPair(first, second)) pairs.push([words[i].word, words[j].word]);
         }
       }

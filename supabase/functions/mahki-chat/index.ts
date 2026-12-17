@@ -716,6 +716,78 @@ function proverbsBlock(rows: ProverbRow[], total: number): string[] {
   return lines;
 }
 
+// ربط المعجم بالأمثال: أمثال وردت فيها مفردات من مرشّحات المعجم (مطابقة كلمة كاملة بلا أداة التعريف).
+function proverbsForRows(
+  data: ProverbData | null,
+  rows: Row[],
+  existing: ProverbRow[],
+  limit = 5,
+): ProverbRow[] {
+  if (!data || !rows.length) return existing;
+  const out = [...existing];
+  const seen = new Set(out.map((row) => row.id));
+  if (out.length >= limit) return out;
+  const words = [...new Set(rows
+    .map((row) => stemToken(norm(row.word)))
+    .filter((word) => word.length >= 3))];
+  if (!words.length) return out;
+  for (const entry of data.entries) {
+    if (out.length >= limit) break;
+    const row = toProverbRow(entry);
+    if (!row || seen.has(row.id)) continue;
+    const tokens = new Set(norm(row.text).split(/[^\p{L}\p{N}]+/u).map(stemToken));
+    if (words.some((word) => tokens.has(word))) {
+      out.push(row);
+      seen.add(row.id);
+    }
+  }
+  return out;
+}
+
+// ربط الأمثال بالمعجم: مفردات المعجم التي وردت في نص أي مثل من المرشّحات.
+function rowsForProverbs(
+  data: LexiconData | null,
+  proverbs: ProverbRow[],
+  existing: Row[],
+  limit = 10,
+): Row[] {
+  if (!data || !proverbs.length) return existing;
+  const out = [...existing];
+  const seen = new Set(out.map((row) => row.id));
+  if (out.length >= limit) return out;
+  const tokens = new Set<string>();
+  for (const proverb of proverbs) {
+    for (const token of norm(proverb.text).split(/[^\p{L}\p{N}]+/u)) {
+      const stem = stemToken(token);
+      if (stem.length >= 3 && !AR_STOP.has(stem) && !PROVERB_STOP.has(stem) && !PROVERB_STOP.has(token)) {
+        tokens.add(stem);
+      }
+    }
+  }
+  if (!tokens.size) return out;
+  for (const entry of data.entries) {
+    if (out.length >= limit) break;
+    const word = stemToken(norm(entry.word ?? ""));
+    if (word.length >= 3 && tokens.has(word)) {
+      const row = entryRow(entry, data);
+      if (row && !seen.has(row.id)) {
+        out.push(row);
+        seen.add(row.id);
+      }
+    }
+  }
+  return out;
+}
+
+// سؤال مقارنة لا فرق فيه إلا «ال» التعريف: «ما الفرق بين X والX؟» — يُرفض ولا يُقترح.
+function isArticleOnlyCompare(question: string): boolean {
+  const match = /الفرق\s+بين\s+«?([^»\s؟?]+)»?\s+و\s*«?([^»\s؟?]+)»?/.exec(question);
+  if (!match) return false;
+  const first = norm(match[1]).replace(/^ال/, "");
+  const second = norm(match[2]).replace(/^ال/, "");
+  return first.length > 0 && first === second;
+}
+
 async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> {
   const exact = matchRows(data, intent.tokens);
   if (!admin) return dedupeRows([...exact, ...localRows(intent.text, data)]).slice(0, 10);
@@ -916,6 +988,9 @@ function buildSystemPrompt(
     "- إذا طُلب وضع المفردة في جملة أو سياق صراحةً فزد بعد المثال مثالًا ثانيًا قصيرًا إن أفاد، بالشروط نفسها.",
     "- لا تُنشئ جدولًا فارغًا ولا صفًّا بالشرطات أو «—»؛ إن لم تصلح البيانات لجدول فاكتب جملة.",
     "- «صور» مدينة ومركز محافظة جنوب الشرقية. في جواب المفردة الواحدة اكتب سطر المنطقة هكذا: «المنطقة: صور (محافظة جنوب الشرقية)»، وفي صفوف الجداول اكتب «صور» وحدها واذكر المحافظة مرة واحدة في الجملة التمهيدية.",
+    "- إذا سأل عن أمثال فيها كلمة معيّنة ولم يرد في «مرشّحات الأمثال» مثل يحملها فابدأ جملة صريحة: «لا توجد أمثال مشروحة في محكي عُمان تتضمن كلمة «…»» ثم — إن وُجدت المفردة في مرشّحات المعجم — عرّفها بإيجاز. لا تكتفِ بمعنى المفردة دون الإجابة عن سؤال الأمثال.",
+    "- اربط المصدرين: إن ذكرت مثلًا من «مرشّحات الأمثال» ووردت فيه مفردة من «مرشّحات المعجم» فاذكر معناها بإيجاز واربط رابطها؛ وإن ذكرت مفردة من المعجم وورد مثلها في «مرشّحات الأمثال» فاذكر المثل ونصّه. اجعل الربط في جملة أو سطر قصير بلا تكرار.",
+    "- «ال» التعريف ليست فرقًا معجميًا: إن سأل عن الفرق بين «X» و«الX» أو نحوها فبيّن أنهما المفردة نفسها مع أداة التعريف، ثم اذكر معناها وأصلها إن وُجدا، بلا جدول مقارنة.",
     "- يجوز تعريض المفردة بـ **، وقائمة قصيرة بثلاث نقاط كحد أقصى عند الحاجة، بلا عناوين Markdown.",
     "- عند المقارنة اذكر الفرق في جملة واحدة، ثم الجدول.",
     "- إن كان السؤال متابعة (مثل «وأصلها؟»)، فاعتمد على المفردة أو الموضوع في السؤال السابق.",
@@ -1025,6 +1100,7 @@ function cleanFollowUps(raw: unknown[], fallback: string[]): string[] {
     if (q.length < 6) continue;
     q = q.slice(0, 80);
     if (!/[؟?]$/.test(q)) q += "؟";
+    if (isArticleOnlyCompare(q)) continue;
     if (out.some((existing) => existing === q) || fallback.includes(q)) continue;
     out.push(q);
     if (out.length >= 3) break;
@@ -1065,6 +1141,7 @@ async function generateFollowUps(
               "كل سؤال بالعربية الفصحى المبسّطة، بصيغة سؤال مباشر مختصر مناسب لزر، وينتهي بعلامة استفهام.",
               "فضّل ما يمكن الإجابة عنه من المعجم أو الأمثال: معنى مفردة وردت في الجواب، مفردات أخرى في المنطقة نفسها، مقارنة، أو مثل مشروح.",
               "لا تسأل عن أصل مفردة لم يذكر الجواب أصلًا لها، ولا عن معلومة لا يشير إليها الجواب، ولا عن موضوع خارج المعجم والأمثال.",
+              "لا تقترح مقارنة بين مفردة وصيغتها المعرّفة بـ«ال» (مثل: ما الفرق بين هوش والهوش؟)، فهما كلمة واحدة.",
               "أعد JSON فقط بالشكل: {\"followups\":[\"السؤال الأول؟\",\"السؤال الثاني؟\",\"السؤال الثالث؟\"]}",
             ].join("\n"),
           },
@@ -1302,12 +1379,16 @@ Deno.serve(async (request: Request) => {
       intent = analyzeQuestion(lastUser, prevUser, data);
       rows = await candidateRows(intent, data);
       proverbs = pickProverbs(proverbsData, lastUser, prevUser);
+      proverbs = proverbsForRows(proverbsData, rows, proverbs);
+      rows = rowsForProverbs(data, proverbs, rows);
       stats = await statsLines(data);
     } catch (error) {
       console.error("mahki index preparation failed", error);
       intent = analyzeQuestion(lastUser, "", data);
       rows = localRows(lastUser, data);
       proverbs = pickProverbs(proverbsData, lastUser, "");
+      proverbs = proverbsForRows(proverbsData, rows, proverbs);
+      rows = rowsForProverbs(data, proverbs, rows);
       stats = buildStats(data);
     }
   } else {
