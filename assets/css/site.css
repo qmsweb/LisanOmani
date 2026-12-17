@@ -1692,11 +1692,9 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 
 .intro p,
-.page-head h1,
 .page-head p {
   animation: rise .5s var(--ease) backwards;
 }
-.page-head h1 { animation-delay: .04s; }
 .page-head p { animation-delay: .1s; }
 
 .card { animation: rise .55s var(--ease) backwards; }
