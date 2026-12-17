@@ -259,7 +259,7 @@ code {
   right: 0;
   bottom: 0;
   z-index: 120;
-  width: min(86vw, 336px);
+  width: min(66vw, 240px);
   height: 100vh;
   height: 100dvh;
   display: flex;
