@@ -16,7 +16,8 @@
 
   function wordsHtml(region) {
     const words = entries.filter(function (entry) {
-      return entry.region === region.name || entry.region === region.capital;
+      return entry.region === region.name || entry.region === region.capital ||
+        (Array.isArray(region.wilayas) && region.wilayas.indexOf(entry.region) !== -1);
     });
     if (!words.length) return '';
 

@@ -6,7 +6,10 @@ regions:
   lat: 22.567
   lng: 59.529
   coverage: documented
-  note: المفردات الموثّقة من صور، مركز المحافظة.
+  note: المفردات الموثّقة من صور، مركز المحافظة، ومن لهجة مصيرة في المحافظة نفسها.
+  wilayas:
+  - صور
+  - مصيرة
   source: mukhaini
 - id: muscat
   name: مسقط
