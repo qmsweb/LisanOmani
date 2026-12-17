@@ -715,7 +715,7 @@ a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
   }
 }
 
-/* ---------- زر «أضف إلى الشاشة الرئيسة» ---------- */
+/* ---------- زر (أضف إلى الشاشة الرئيسة) ---------- */
 
 .install-btn {
   display: inline-flex;

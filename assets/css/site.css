@@ -1950,7 +1950,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .proverb-card-single .word-source a.source-arrow { border-bottom: 0; }
 
 /* تحديد المصدر القادم من صفحة المفردة/المثل:
-   وسم «المصدر المحدد» + سطح accent-soft بحدّ شعري وزوايا 7px (لغة الهوية)،
+   وسم (المصدر المحدد) + سطح accent-soft بحدّ شعري وزوايا 7px (لغة الهوية)،
    بلا هالة ولا نبض ولا شريط ملتصق. */
 [data-source-key] { scroll-margin-top: 96px; }
 .source-item.is-target,

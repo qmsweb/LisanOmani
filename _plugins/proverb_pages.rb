@@ -51,7 +51,7 @@ module MahkiOman
         page = Jekyll::PageWithoutAFile.new(site, site.source, File.join('proverb', item['id']), 'index.html')
         page.data['layout'] = 'proverb'
         page.data['nav'] = 'proverbs'
-        page.data['title'] = "«#{item['text']}» — #{site.config['title']}"
+        page.data['title'] = "(#{item['text']}) — #{site.config['title']}"
         page.data['description'] = item['sharh'].empty? ? item['text'] : item['sharh']
         page.data['og_type'] = 'article'
         page.data['canonical'] = "#{base}/proverb/#{item['id']}/"

@@ -4,7 +4,7 @@ layout: default
 {%- assign p = page.proverb -%}
 {%- assign src = page.source_info -%}
 {%- capture source_text -%}{{ src.short | default: 'سبلة العرب — الإنترنت' }}{%- endcapture -%}
-{%- capture share_text -%}«{{ p.text }}» — {{ site.title }}&#10;{{ page.canonical }}{%- endcapture -%}
+{%- capture share_text -%}({{ p.text }}) — {{ site.title }}&#10;{{ page.canonical }}{%- endcapture -%}
 <section class="page-head">
   <div class="container">
     <nav class="breadcrumbs" aria-label="مسار التصفح">
@@ -30,7 +30,7 @@ layout: default
 
       <div class="word-share" aria-label="مشاركة المثل">
         <button type="button" class="btn btn-ghost word-share-btn" data-share-link>مشاركة</button>
-        <a class="btn word-share-btn share-icon share-assist" href="{{ '/ai/' | relative_url }}?ask={{ 'اشرح لي هذا المثل شرحًا مختصرًا: «' | append: p.text | append: '»' | url_encode }}" aria-label="اسأل المساعد الذكي" title="اسأل المساعد الذكي">
+        <a class="btn word-share-btn share-icon share-assist" href="{{ '/ai/' | relative_url }}?ask={{ 'اشرح لي هذا المثل شرحًا مختصرًا: (' | append: p.text | append: ')' | url_encode }}" aria-label="اسأل المساعد الذكي" title="اسأل المساعد الذكي">
           <img src="{{ '/assets/img/ibnfaris-mark.png' | relative_url }}" width="22" height="22" alt="" aria-hidden="true" decoding="async">
           <span>اسأل المساعد</span>
         </a>

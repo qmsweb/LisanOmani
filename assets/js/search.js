@@ -177,7 +177,7 @@
         words.length,
         words.length
           ? `<div class="entry-grid">${words.map(wordCard).join('')}</div>`
-          : `<p class="search-empty">لا توجد مفردة تطابق «${escapeHtml(params.q)}»${hasFilters ? ' بهذه التصفية' : ''}.</p>`,
+          : `<p class="search-empty">لا توجد مفردة تطابق (${escapeHtml(params.q)})${hasFilters ? ' بهذه التصفية' : ''}.</p>`,
         hasFilters ? 'التصفية مطبقة' : ''
       ));
     } else {

@@ -17,7 +17,7 @@ module MahkiOman
 
         page.data['layout'] = 'word'
         page.data['nav'] = 'dialect'
-        page.data['title'] = "«#{word['word']}» — #{site.config['title']}"
+        page.data['title'] = "(#{word['word']}) — #{site.config['title']}"
         page.data['description'] = description
         page.data['og_type'] = 'article'
         page.data['canonical'] = "#{base}/word/#{id}/"
