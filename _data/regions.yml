@@ -72,9 +72,17 @@ regions:
   capital: إبراء
   lat: 22.69
   lng: 58.54
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: مادة أولية من لهجة بدو رمال آل وهيبة (بدية والمضيبي) ونطق أهل إبراء، من دراسة وبستر (1991) ومقال الرؤية.
+  wilayas:
+  - إبراء
+  - المضيبي
+  - بدية
+  - القابل
+  - دماء والطائيين
+  - سناو
+  - وادي بني خالد
+  source: webster-wahiba
 - id: dhahirah
   name: الظاهرة
   capital: عبري

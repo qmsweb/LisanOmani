@@ -4861,3 +4861,133 @@
   region: مصيرة
   note: ''
   source: masirah
+- id: '526'
+  word: 'هين'
+  meaning: 'أين'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: ظرف
+  region: شمال الشرقية
+  note: ''
+  source: webster-wahiba
+- id: '527'
+  word: 'هيش'
+  meaning: 'ماذا'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: ''
+  source: webster-wahiba
+- id: '528'
+  word: 'إبل'
+  meaning: 'الجمال التي يُنتفع بها في الغذاء'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: 'تمييزًا لها عن جمال الترحال'
+  source: webster-wahiba
+- id: '529'
+  word: 'دلايل'
+  meaning: 'جمال الترحال وحمل البضائع'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: ''
+  source: webster-wahiba
+- id: '530'
+  word: 'هيين'
+  meaning: 'جمال السباق (الهجن)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: ''
+  source: webster-wahiba
+- id: '531'
+  word: 'بيوتا'
+  meaning: 'الخيام (بيوت الشعر)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: ''
+  source: webster-wahiba
+- id: '532'
+  word: 'داموس'
+  meaning: 'مستودع المؤونة من التمور والأسماك المجففة والحبوب'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: 'من جذوع النخيل الثقيلة'
+  source: webster-wahiba
+- id: '533'
+  word: 'يردا'
+  meaning: 'مستودع المؤونة'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: 'مرادف «داموس»'
+  source: webster-wahiba
+- id: '534'
+  word: 'فريج'
+  meaning: 'تجمع سكاني وموقع خيام شبه دائمة'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: ''
+  source: webster-wahiba
+- id: '535'
+  word: 'ذرا'
+  meaning: 'خيام مؤقتة من ثلاث أو أربع أعمدة'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: 'تُغطى بألياف النخيل أو الأغطية'
+  source: webster-wahiba
+- id: '536'
+  word: 'ديران'
+  meaning: 'الأماكن المهجورة من الخيام'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: 'مفردها «دار»'
+  source: webster-wahiba
+- id: '537'
+  word: 'كوس الخراف'
+  meaning: 'رياح موسمية جنوبية غربية'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: عبارة
+  region: شمال الشرقية
+  note: 'تهب أواخر موسم الصيد'
+  source: webster-wahiba
+- id: '538'
+  word: 'برا'
+  meaning: 'إبراء (اسم الولاية)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  category: اسم
+  region: شمال الشرقية
+  note: 'نطق أهل إبراء بإسقاط الهمزتين'
+  source: alroya-bir
