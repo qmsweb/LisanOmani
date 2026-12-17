@@ -24,19 +24,28 @@ footer: true
 
 <section class="tool-shell">
   <div class="container">
+    <nav class="source-cats" aria-label="تصنيفات المصادر">
+        <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">الكل</button>
+        <button type="button" class="chip" data-cat="sur" aria-pressed="false">لهجة صور</button>
+        <button type="button" class="chip" data-cat="dhofar" aria-pressed="false">لهجة ظفار</button>
+        <button type="button" class="chip" data-cat="muscat" aria-pressed="false">مسقط</button>
+        <button type="button" class="chip" data-cat="fasih" aria-pressed="false">الفصيح والكتب</button>
+        <button type="button" class="chip" data-cat="amthal" aria-pressed="false">الأمثال</button>
+    </nav>
+
     <div class="panel sources-panel">
 
       <div class="source-group">
         <h2 class="source-group-title">مصادر المعجم</h2>
 
-        <div class="source-item" id="src-mukhaini" data-source-key="mukhaini">
+        <div class="source-item" id="src-mukhaini" data-cat="sur" data-source-key="mukhaini">
           <h3 class="source-title">تأثير اللغات الأجنبية في اللهجة الصورية العُمانية: دراسة صوتية معجمية</h3>
           <p class="source-meta">د. فاطمة بنت ناصر المخينية · جامعة الشرقية · بحث مقدَّم لمؤتمر صور</p>
           <p class="source-desc">مفردات لهجة صور الدخيلة ومعانيها.</p>
           <p class="source-count"><span class="badge" id="sources-loan-count">113 مفردة</span></p>
         </div>
 
-        <div class="source-item" id="src-dhofar">
+        <div class="source-item" id="src-dhofar" data-cat="dhofar">
           <h3 class="source-title">لهجة ظفار</h3>
           <p class="source-meta">خمسة مواضيع من منتديات عمانية · 2003–2010</p>
           <ul class="source-list">
@@ -57,14 +66,14 @@ footer: true
           <p class="source-count"><span class="badge" id="sources-dhofar-count">123 مفردة</span></p>
         </div>
 
-        <div class="source-item" id="src-samarrai" data-source-key="samarrai">
+        <div class="source-item" id="src-samarrai" data-cat="fasih" data-source-key="samarrai">
           <h3 class="source-title">العربية تاريخ وتطور</h3>
           <p class="source-meta">د. إبراهيم السمرائي · مكتبة المعارف، بيروت · ط1، 1993م</p>
           <p class="source-desc">المفردات الفصيحة وأصولها العربية، بأرقام الصفحات.</p>
           <p class="source-count"><span class="badge" id="sources-classical-count">28 مفردة</span></p>
         </div>
 
-        <div class="source-item" id="src-muscat">
+        <div class="source-item" id="src-muscat" data-cat="muscat">
           <h3 class="source-title">لهجات محافظة مسقط</h3>
           <p class="source-meta">مصادر عربية · مقالات عُمانية ومنتديات ودراسة محكّمة</p>
           <p class="source-desc">مفردات مسقط ومطرح ومسقط القديمة، من «حارة الشمال» وشهادة الشهرستاني (1912) وما يكمّلها من معاجم عُمانية عامة.</p>
@@ -89,14 +98,14 @@ footer: true
       <div class="source-group">
         <h2 class="source-group-title">مصادر الأمثال</h2>
 
-        <div class="source-item" id="src-sablat-alarab" data-source-key="sablat-alarab">
+        <div class="source-item" id="src-sablat-alarab" data-cat="amthal" data-source-key="sablat-alarab">
           <h3 class="source-title"><a href="https://om.s-oman.net/showthread.php?t=128632" target="_blank" rel="noopener">أمثال شعبية عمانية — منتدى سبلة العرب</a></h3>
           <p class="source-meta">أعضاء منتدى سبلة العرب · الموضوع رقم 128632 · نسخة مؤرشفة 2017-10-29</p>
           <p class="source-desc">نصوص الأمثال. نُقّحت شكليًا دون تغيير نص المثل.</p>
           <p class="source-count"><span class="badge">{{ site.data.proverbs.entries | size }} مثلًا</span></p>
         </div>
 
-        <div class="source-item" id="src-sharh">
+        <div class="source-item" id="src-sharh" data-cat="amthal">
           <h3 class="source-title">شروح الأمثال</h3>
           <ul class="source-list">
             <li id="src-jayakar" data-source-key="jayakar"><strong>آي. إس. جي. جاياكا</strong>، <a href="https://ibadi-library.pages.dev" target="_blank" rel="noopener">«العمانيون حكمهم وأمثالهم الشعبية»</a>، ترجمة محمد أمين عبد الله، وزارة التراث القومي والثقافة، ط2، 1980 <span class="source-n">{{ n_jayakar }} مثلًا</span></li>

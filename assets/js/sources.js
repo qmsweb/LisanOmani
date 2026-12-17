@@ -22,9 +22,39 @@
     return document.querySelector(selector);
   }
 
+  /* ---------- التصنيفات ---------- */
+  var catButtons = Array.prototype.slice.call(document.querySelectorAll('.source-cats [data-cat]'));
+  var catItems = Array.prototype.slice.call(document.querySelectorAll('.sources-panel .source-item[data-cat]'));
+  var catGroups = Array.prototype.slice.call(document.querySelectorAll('.sources-panel .source-group'));
+
+  function applyCategory(cat) {
+    cat = cat || 'all';
+    catButtons.forEach(function (btn) {
+      var on = btn.getAttribute('data-cat') === cat;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    catItems.forEach(function (item) {
+      item.hidden = !(cat === 'all' || item.getAttribute('data-cat') === cat);
+    });
+    catGroups.forEach(function (group) {
+      var visible = group.querySelector('.source-item[data-cat]:not([hidden])');
+      group.hidden = !visible;
+    });
+  }
+
+  catButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyCategory(btn.getAttribute('data-cat'));
+    });
+  });
+
   function highlight(key, shouldScroll) {
     var target = findSource(key);
     if (!target) return;
+    /* إن كان المصدر المطلوب مخفيًا بتصنيف آخر فاعرض تصنيفه أولًا */
+    var item = target.closest ? target.closest('.source-item[data-cat]') : null;
+    if (item && item.hidden) applyCategory(item.getAttribute('data-cat'));
     if (current && current !== target) current.classList.remove('is-target');
     current = target;
     /* إعادة تشغيل وميض التحديد إن نُقر على المصدر نفسه مرتين */
