@@ -45,7 +45,12 @@
 
   catButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyCategory(btn.getAttribute('data-cat'));
+      /* النقر على التصنيف المفعّل مرة أخرى يعيد عرض كل المصادر */
+      if (btn.classList.contains('is-active')) {
+        applyCategory('all');
+      } else {
+        applyCategory(btn.getAttribute('data-cat'));
+      }
     });
   });
 
