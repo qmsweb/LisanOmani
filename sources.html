@@ -12,10 +12,6 @@ footer: true
 {%- assign n_mtwsf = site.data.proverbs.entries | where: "source", "mtwsf" | size -%}
 {%- assign n_foula = site.data.proverbs.entries | where: "source", "foula" | size -%}
 {%- assign n_fawry = site.data.proverbs.entries | where: "source", "fawry" | size -%}
-{%- assign acad_l = site.data.words | where: "source", "lombezzi" | size -%}
-{%- assign acad_g = site.data.words | where: "source", "grunbichler" | size -%}
-{%- assign acad_o = site.data.words | where: "source", "oman-speech" | size -%}
-{%- assign acad_total = acad_l | plus: acad_g | plus: acad_o -%}
 <section class="page-head">
   <div class="container">
     <nav class="breadcrumbs" aria-label="مسار التصفح">
@@ -59,17 +55,6 @@ footer: true
             <li id="src-dhofar-urban" data-source-key="dhofar-urban"><a href="https://www.dhofari.com/vb/archive/index.php/t-172546.html" target="_blank" rel="noopener">«أفعال وأسماء خاصة بلهجة الحضر في صلالة»</a>، ظفار المجد، 15 مارس 2012.</li>
           </ul>
           <p class="source-count"><span class="badge" id="sources-dhofar-count">123 مفردة</span></p>
-        </div>
-
-        <div class="source-item" id="src-academic-dialects">
-          <h3 class="source-title">لهجة الظاهرة والبريمي</h3>
-          <p class="source-meta">دراسات أكاديمية محكَّمة</p>
-          <ul class="source-list">
-            <li id="src-lombezzi" data-source-key="lombezzi"><a class="source-foreign" dir="ltr" lang="en" href="https://books.openedition.org/iremam/4536" target="_blank" rel="noopener">The Spoken Omani Arabic of ‘Ibrī: A “Crossing Point” in Gulf Dialects</a><span class="source-byline">Letizia Lombezzi · وقائع AIDA 12، مرسيليا 2017 · 2019</span></li>
-            <li id="src-grunbichler" data-source-key="grunbichler"><a class="source-foreign" dir="ltr" lang="en" href="https://www.academia.edu/22281997" target="_blank" rel="noopener">Linguistic Remarks on the Dialect of al-Buraymi, Oman</a><span class="source-byline">Elisabeth Grünbichler · وقائع AIDA 11، بوخارست 2015 · 2016</span></li>
-            <li id="src-oman-speech" data-source-key="oman-speech"><a class="source-foreign" dir="ltr" lang="en" href="https://aclanthology.org/2026.abjadnlp-1.31.pdf" target="_blank" rel="noopener">OMAN-SPEECH: A Multi-Layer Annotated Speech Corpus for Omani Arabic Dialects</a><span class="source-byline">Rayyan Al Khadhuri et al. · وقائع AbjadNLP 2026</span></li>
-          </ul>
-          <p class="source-count"><span class="badge">{{ acad_total }} مفردة</span></p>
         </div>
 
         <div class="source-item" id="src-samarrai" data-source-key="samarrai">
