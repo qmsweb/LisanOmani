@@ -13,9 +13,9 @@ regions:
   capital: مسقط
   lat: 23.588
   lng: 58.382
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: مفردات مسقط ومطرح ومسقط القديمة، من مصادر عربية (مقالات عُمانية ومنتديات ودراسة محكّمة وشهادة رحّالة).
+  source: muscat-harat
 - id: dhofar
   name: ظفار
   capital: صلالة

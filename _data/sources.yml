@@ -92,3 +92,76 @@ dhofar-urban:
   short: ظفار المجد، لهجة حضر صلالة
   url: 'https://www.dhofari.com/vb/archive/index.php/t-172546.html'
 
+
+muscat-harat:
+  title: حارة الشمال
+  author: محمد المرجبي
+  where: جريدة عُمان، 6 يوليو 2023
+  short: المرجبي، حارة الشمال (2023)
+  url: https://www.omandaily.om/print-article?articleId=1141007
+muscat-athir:
+  title: تفاصيل عن الحياة في مسقط يرويها عالِم عراقي زارها في عام 1912
+  author: د. محمد بن حمد العريمي
+  where: موقع أثير — نقلًا عن رحلة السيد هبة الدين الشهرستاني إلى مسقط (يناير 1912)
+  short: العريمي، أثير (1912)
+  url: https://www.atheer.om/archive/570127/
+muscat-lah:
+  title: ما معنى كلمة «لاه»؟
+  author: أعضاء منتدى سبلة عمان
+  where: سبلة عمان، الموضوع 1353498
+  short: سبلة عمان، «لاه»
+  url: https://avb.s-oman.net/showthread.php?t=1353498
+muscat-dilshad:
+  title: ظاهرة الازدواجية اللغوية بين الفصحى والعامية في رواية «دلشاد»
+  author: عبدالأحد غيبي
+  where: مجلة دراسات في اللغة العربية وآدابها، جامعة إصفهان
+  short: غيبي، دراسة «دلشاد»
+  url: https://rall.ui.ac.ir/article_28247.html
+muscat-sawgha:
+  title: "«الصوغة» هدايا العائد إلى حضن الوطن"
+  author: صحيفة البيان
+  where: البيان، 29 أغسطس 2009
+  short: البيان، الصوغة (2009)
+  url: https://www.albayan.ae/five-senses/2009-08-29-1.467126
+muscat-shangub:
+  title: عن رحيل «شنجوب» العُماني
+  author: العربي الجديد
+  where: العربي الجديد
+  short: العربي الجديد، شنجوب
+  url: https://www.alaraby.co.uk/opinion/عن-رحيل-شنجوب-العماني
+muscat-kalimatna:
+  title: كلماتنا الجميلة
+  author: أعضاء منتدى سبلة عمان
+  where: سبلة عمان، الموضوع 172809
+  short: سبلة عمان، كلماتنا الجميلة
+  url: https://om.s-oman.net/archive/index.php/t-172809.html
+muscat-mojam:
+  title: معجم اللهجات العمانية
+  author: أعضاء منتدى سبلة العرب
+  where: سبلة العرب، الموضوع 150961
+  short: سبلة العرب، معجم اللهجات
+  url: https://om.s-oman.net/archive/index.php/t-150961.html
+muscat-bilad:
+  title: على مسافة تحيّة
+  author: جريدة عُمان
+  where: جريدة عُمان، 13 ديسمبر 2026
+  short: جريدة عُمان، على مسافة تحيّة
+  url: https://www.omandaily.om/article/1216909
+muscat-bagh:
+  title: "«الباغ» لبشرى خلفان — تعريف الكلمة في الاستعمال المسقطي"
+  author: Goodreads
+  where: صفحة الرواية على Goodreads
+  short: رواية «الباغ» — Goodreads
+  url: https://www.goodreads.com/book/show/32730121
+muscat-fasaha:
+  title: قاموس الفصاحة العمانية
+  author: أعضاء منتدى سبلة عمان
+  where: سبلة عمان، الموضوع 1385976
+  short: سبلة عمان، قاموس الفصاحة
+  url: https://avb.s-oman.net/showthread.php?t=1385976
+muscat-ibnbattuta:
+  title: رحلة ابن بطوطة
+  author: ابن بطوطة
+  where: رحلة ابن بطوطة، ج2، ص136
+  short: رحلة ابن بطوطة
+  url: https://thaqalaynlibrary.com/read/5723?v=2&p=136
