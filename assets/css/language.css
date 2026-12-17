@@ -905,3 +905,22 @@ body.install-sheet-open { overflow: hidden; }
 /* الخلفية الزجاجية للوحة الأدوات تمتد إلى أسفل الصفحة القصيرة بدل أن تنقطع في منتصفها */
 main { display: flex; flex-direction: column; }
 .tool-shell { flex: 1 0 auto; }
+
+/* لوحة زجاجية ثابتة تغطي الموقع كله؛ الصفحات تُبنى فوقها */
+body::before { z-index: -2; }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: saturate(150%) blur(10px);
+  backdrop-filter: saturate(150%) blur(10px);
+}
+.tool-shell {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: transparent;
+}
