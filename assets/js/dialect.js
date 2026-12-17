@@ -7,7 +7,6 @@
   const input = document.getElementById('dialect-q');
   const regionSelect = document.getElementById('dialect-region');
   const originSelect = document.getElementById('dialect-origin');
-  const categorySelect = document.getElementById('dialect-category');
   const results = document.getElementById('dialect-results');
   const count = document.getElementById('dialect-count');
 
@@ -92,11 +91,9 @@
     const query = normalizeArabic(input.value);
     const region = regionSelect.value;
     const origin = originSelect.value;
-    const category = categorySelect ? categorySelect.value : '';
 
     filtered = entries.filter(function (entry) {
       if (region && entry.region !== region) return false;
-      if (category && entry.category !== category) return false;
       if (origin && entry.originLang !== origin) return false;
       if (!query) return true;
       const haystack = normalizeArabic(
@@ -144,20 +141,6 @@
       }).join('');
   }
 
-  function fillCategories() {
-    if (!categorySelect) return;
-    const order = ['اسم', 'فعل', 'حرف', 'ظرف', 'عبارة'];
-    const present = Array.from(new Set(entries.map(function (entry) { return entry.category; }))).filter(Boolean);
-    present.sort(function (a, b) {
-      const ia = order.indexOf(a); const ib = order.indexOf(b);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
-    categorySelect.innerHTML = '<option value="">كل الأنواع</option>' +
-      present.map(function (cat) {
-        return `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`;
-      }).join('');
-  }
-
   function init() {
     showSkeletons();
     fetchJSON(url('data/dialect.json')).then(function (data) {
@@ -167,16 +150,13 @@
       if (noteEl && note) noteEl.textContent = note;
       fillRegions();
       fillOrigins();
-      fillCategories();
 
       const q = getParam('q');
       const lang = getParam('origin');
       const region = getParam('region');
-      const category = getParam('category');
       if (q) input.value = q;
       if (lang) originSelect.value = lang;
       if (region) regionSelect.value = region;
-      if (category && categorySelect) categorySelect.value = category;
       render();
     }).catch(function (error) {
       results.innerHTML = '<div class="error-state">' + escapeHtml(error.message) + '</div>';
@@ -186,6 +166,5 @@
   input.addEventListener('input', debounce(function () { render(true); }, 120));
   regionSelect.addEventListener('change', function () { render(true); });
   originSelect.addEventListener('change', function () { render(true); });
-  if (categorySelect) categorySelect.addEventListener('change', function () { render(true); });
   init();
 })();
