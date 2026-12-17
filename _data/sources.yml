@@ -170,3 +170,76 @@ masirah:
   author: جاسم الفارسي، محكي عُمان
   where: استبانة إلكترونية لجمع مفردات لهجة مصيرة، ديسمبر 2026 — محافظة جنوب الشرقية
   short: جاسم الفارسي، محكي عُمان
+
+alroya-bir:
+  title: "حِسّ اللسان العربي وعراقة اللهجة العُمانية (16)"
+  author: جريدة الرؤية
+  where: الرؤية العُمانية، 2026
+  short: "الرؤية: حسّ اللسان العربي (16)"
+  url: https://alroya.om/post/399369
+alroya-may:
+  title: "حِسّ اللسان العربي وعراقة اللهجة العُمانية (15)"
+  author: جريدة الرؤية
+  where: الرؤية العُمانية، 2026
+  short: "الرؤية: حسّ اللسان العربي (15)"
+  url: https://alroya.om/post/399172
+alroya-jal:
+  title: "حِسّ اللسان العربي وعراقة اللهجة العُمانية (8)"
+  author: جريدة الرؤية
+  where: الرؤية العُمانية، 2026
+  short: "الرؤية: حسّ اللسان العربي (8)"
+  url: https://alroya.om/post/397871
+alroya-sabr:
+  title: "أقول لك: صبر"
+  author: عائشة بنت أحمد البلوشية
+  where: جريدة الرؤية، 8 أغسطس 2026
+  short: "الرؤية: أقول لك صبر"
+  url: https://alroya.om/post/392009
+atlas-dha:
+  title: "أطلس اللهجات العربية — مدخل (ذا)"
+  author: عبد العزيز العويد
+  where: atlasallhajaat.com
+  short: "أطلس اللهجات العربية: ذا"
+  url: https://www.atlasallhajaat.com/word/6898
+atlas-bas:
+  title: "أطلس اللهجات العربية — مدخل (بَس)"
+  author: عبد العزيز العويد
+  where: atlasallhajaat.com
+  short: "أطلس اللهجات العربية: بس"
+  url: https://www.atlasallhajaat.com/word/8440
+oman-glossary:
+  title: "المعجم العماني — «تعلم اللهجه العمانيه في يوم واحد»"
+  author: أعضاء الساحة العمانية
+  where: الساحة العمانية (om77.net)، الموضوع 108413
+  short: "الساحة العمانية: المعجم العماني"
+  url: https://om77.net/forums/thread/108413/
+om77-moo:
+  title: "لهجتنا المحلية العمانية"
+  author: أعضاء الساحة العمانية
+  where: الساحة العمانية (om77.net)، الموضوع 3070
+  short: "الساحة العمانية: لهجتنا المحلية"
+  url: https://om77.net/forums/thread/3070/
+lahajat-suwaiq:
+  title: "معجم اللهجات المحكية — لهجة السويق"
+  author: مدونة معجم اللهجات المحكية
+  where: lahajat.blogspot.com
+  short: "معجم اللهجات المحكية: لهجة السويق"
+  url: https://lahajat.blogspot.com/2014/12/blog-post_64.html
+buraimi-qamus:
+  title: "قاموس اللهجة العمانية"
+  author: أعضاء منتدى البريمي
+  where: منتدى البريمي، الموضوع 8153
+  short: "منتدى البريمي: قاموس اللهجة العمانية"
+  url: https://www.buraimi.net/vb/threads/8153/
+surcity-qamus:
+  title: "قاموس اللهجة الصورية"
+  author: صور، عُمان
+  where: surcity.net
+  short: "قاموس اللهجة الصورية، صور"
+  url: https://surcity.net/ar/citybook/dictionary-1
+omandaily-tayara:
+  title: "كلام فنون: يا صانع صنع لي طيارة"
+  author: جريدة عُمان
+  where: جريدة عُمان
+  short: "جريدة عُمان: يا صانع صنع لي طيارة"
+  url: "https://www.omandaily.om/أعمدة/na/كلام-فنون-يا-صانع-صنع-لي-طيارة"

@@ -28,6 +28,7 @@ footer: true
         <button type="button" class="chip is-active" data-cat="sur" aria-pressed="true">جنوب الشرقية</button>
         <button type="button" class="chip" data-cat="dhofar" aria-pressed="false">ظفار</button>
         <button type="button" class="chip" data-cat="muscat" aria-pressed="false">مسقط</button>
+        <button type="button" class="chip" data-cat="general" aria-pressed="false">عامة</button>
         <button type="button" class="chip" data-cat="amthal" aria-pressed="false">الأمثال</button>
     </nav>
 
@@ -99,6 +100,82 @@ footer: true
           <p class="source-desc">مفردات لهجة مصيرة في محافظة جنوب الشرقية، جمعت بياناتها باستبانة إلكترونية من متحدثي الجزيرة.</p>
           <p class="source-count"><span class="badge" id="sources-masirah-count">{{ site.data.words | where: "region", "مصيرة" | size }} مفردة</span></p>
         </div>
+
+      <div class="source-group">
+        <h2 class="source-group-title">مصادر عمانية عامة</h2>
+
+        <div class="source-item" id="src-alroya-bir" data-cat="general" data-source-key="alroya-bir">
+          <h3 class="source-title"><a href="https://alroya.om/post/399369" target="_blank" rel="noopener">حس اللسان العربي وعراقة اللهجة العمانية (16)</a></h3>
+          <p class="source-meta">جريدة الرؤية · 2026</p>
+          <p class="source-desc">توثيق قلب الهمزة في «بير» و«ماي» وقلب القاف جيمًا في لهجات عُمان.</p>
+        </div>
+
+        <div class="source-item" id="src-alroya-may" data-cat="general" data-source-key="alroya-may">
+          <h3 class="source-title"><a href="https://alroya.om/post/399172" target="_blank" rel="noopener">حس اللسان العربي وعراقة اللهجة العمانية (15)</a></h3>
+          <p class="source-meta">جريدة الرؤية · 2026</p>
+          <p class="source-desc">توثيق «الماي» بدلاً من الماء في النطق العماني.</p>
+        </div>
+
+        <div class="source-item" id="src-alroya-jal" data-cat="general" data-source-key="alroya-jal">
+          <h3 class="source-title"><a href="https://alroya.om/post/397871" target="_blank" rel="noopener">حس اللسان العربي وعراقة اللهجة العمانية (8)</a></h3>
+          <p class="source-meta">جريدة الرؤية · 2026</p>
+          <p class="source-desc">توثيق قلب القاف جيمًا في «جال» بمعنى قال.</p>
+        </div>
+
+        <div class="source-item" id="src-alroya-sabr" data-cat="general" data-source-key="alroya-sabr">
+          <h3 class="source-title"><a href="https://alroya.om/post/392009" target="_blank" rel="noopener">أقول لك: صبر</a></h3>
+          <p class="source-meta">عائشة بنت أحمد البلوشية · جريدة الرؤية · 8 أغسطس 2026</p>
+          <p class="source-desc">«صبر» بمعنى اصبر وانتظر في اللهجات العمانية.</p>
+        </div>
+
+        <div class="source-item" id="src-atlas-dha" data-cat="general" data-source-key="atlas-dha">
+          <h3 class="source-title"><a href="https://www.atlasallhajaat.com/word/6898" target="_blank" rel="noopener">أطلس اللهجات العربية — ذا وذي</a></h3>
+          <p class="source-meta">عبد العزيز العويد</p>
+          <p class="source-desc">أسماء الإشارة: ذا للمذكر وذي للمؤنث، مسموعة في عُمان.</p>
+        </div>
+
+        <div class="source-item" id="src-atlas-bas" data-cat="general" data-source-key="atlas-bas">
+          <h3 class="source-title"><a href="https://www.atlasallhajaat.com/word/8440" target="_blank" rel="noopener">أطلس اللهجات العربية — بَس</a></h3>
+          <p class="source-meta">عبد العزيز العويد</p>
+          <p class="source-desc">«بَس» بمعنى فقط، مسموعة في عُمان.</p>
+        </div>
+
+        <div class="source-item" id="src-oman-glossary" data-cat="general" data-source-key="oman-glossary">
+          <h3 class="source-title"><a href="https://om77.net/forums/thread/108413/" target="_blank" rel="noopener">المعجم العماني — تعلم اللهجة العمانية في يوم واحد</a></h3>
+          <p class="source-meta">الساحة العمانية، الموضوع 108413</p>
+          <p class="source-desc">معجم شعبي: موه (ماذا)، يوكل (يأكل)، السيح، سح (تمر)، جحه (بطيخة)، باغي (يريد).</p>
+        </div>
+
+        <div class="source-item" id="src-om77-moo" data-cat="general" data-source-key="om77-moo">
+          <h3 class="source-title"><a href="https://om77.net/forums/thread/3070/" target="_blank" rel="noopener">لهجتنا المحلية العمانية</a></h3>
+          <p class="source-meta">الساحة العمانية، الموضوع 3070</p>
+          <p class="source-desc">مو (ماذا)، نوبة (أيضًا)، وغيرها من ألفاظ اللهجة.</p>
+        </div>
+
+        <div class="source-item" id="src-lahajat-suwaiq" data-cat="general" data-source-key="lahajat-suwaiq">
+          <h3 class="source-title"><a href="https://lahajat.blogspot.com/2014/12/blog-post_64.html" target="_blank" rel="noopener">معجم اللهجات المحكية — لهجة السويق</a></h3>
+          <p class="source-meta">مدونة معجم اللهجات المحكية</p>
+          <p class="source-desc">ذيلاك (أولئك) وذيلا (أولاء) في لهجة السويق.</p>
+        </div>
+
+        <div class="source-item" id="src-buraimi-qamus" data-cat="general" data-source-key="buraimi-qamus">
+          <h3 class="source-title"><a href="https://www.buraimi.net/vb/threads/8153/" target="_blank" rel="noopener">قاموس اللهجة العمانية</a></h3>
+          <p class="source-meta">منتدى البريمي، الموضوع 8153</p>
+          <p class="source-desc">اروم بمعنى أقدر أو أستطيع، وألفاظ عمانية أخرى.</p>
+        </div>
+
+        <div class="source-item" id="src-surcity-qamus" data-cat="general" data-source-key="surcity-qamus">
+          <h3 class="source-title"><a href="https://surcity.net/ar/citybook/dictionary-1" target="_blank" rel="noopener">قاموس اللهجة الصورية</a></h3>
+          <p class="source-meta">صور، عُمان</p>
+          <p class="source-desc">شوية بمعنى قليل، ومفردات لهجة صور.</p>
+        </div>
+
+        <div class="source-item" id="src-omandaily-tayara" data-cat="general" data-source-key="omandaily-tayara">
+          <h3 class="source-title"><a href="https://www.omandaily.om/%D8%A3%D8%B9%D9%85%D8%AF%D8%A9/na/%D9%83%D9%84%D8%A7%D9%85-%D9%81%D9%86%D9%88%D9%86-%D9%8A%D8%A7-%D8%B5%D8%A7%D9%86%D8%B9-%D8%B5%D9%86%D8%B9-%D9%84%D9%8A-%D8%B7%D9%8A%D8%A7%D8%B1%D8%A9" target="_blank" rel="noopener">كلام فنون: يا صانع صنع لي طيارة</a></h3>
+          <p class="source-meta">جريدة عُمان</p>
+          <p class="source-desc">«بطيارة» بمعنى طائرة في أغنية شعبية عمانية.</p>
+        </div>
+      </div>
 
       <div class="source-group">
         <h2 class="source-group-title">مصادر الأمثال</h2>

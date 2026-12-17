@@ -2457,7 +2457,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: omandaily-tayara
 - id: '268'
   word: 'بير'
   meaning: 'بئر ماء'
@@ -2466,7 +2466,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: alroya-bir
 - id: '269'
   word: 'ماي'
   meaning: 'ماء'
@@ -2475,7 +2475,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: alroya-may
 - id: '270'
   word: 'برّة'
   meaning: 'إبرة'
@@ -2493,7 +2493,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: atlas-dha
 - id: '272'
   word: 'ذي'
   meaning: 'هذه'
@@ -2502,7 +2502,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: atlas-dha
 - id: '273'
   word: 'ذول'
   meaning: 'هؤلاء'
@@ -2538,7 +2538,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: lahajat-suwaiq
 - id: '277'
   word: 'گال'
   meaning: 'قال'
@@ -2547,7 +2547,7 @@
   type: لهجي
   region: الظاهرة
   note: 'تُلفظ القاف گافًا.'
-  source: lombezzi
+  source: alroya-jal
 - id: '278'
   word: 'گسم'
   meaning: 'قطعة'
@@ -2592,7 +2592,7 @@
   type: لهجي
   region: الظاهرة
   note: 'وهي (واجد/وايد) في لهجات الخليج، وتُلفظ الجيم گافًا.'
-  source: lombezzi
+  source: muscat-mojam
 - id: '283'
   word: 'گيّد'
   meaning: 'جيّد، طيّب'
@@ -2619,7 +2619,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: oman-glossary
 - id: '286'
   word: 'حموه'
   meaning: 'لماذا'
@@ -2646,7 +2646,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: oman-glossary
 - id: '289'
   word: 'المحل'
   meaning: 'الدكان، المتجر'
@@ -2673,7 +2673,7 @@
   type: لهجي
   region: الظاهرة
   note: 'مفردها نعل.'
-  source: lombezzi
+  source: muscat-mojam
 - id: '292'
   word: 'دومنا'
   meaning: 'دائمًا'
@@ -2700,7 +2700,7 @@
   type: لهجي
   region: الظاهرة
   note: 'بحسب السياق.'
-  source: lombezzi
+  source: atlas-bas
 - id: '295'
   word: 'نوعية'
   meaning: 'نوع، صنف'
@@ -2808,7 +2808,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: lombezzi
+  source: surcity-qamus
 - id: '307'
   word: 'صبر'
   meaning: 'انتظر'
@@ -2817,7 +2817,7 @@
   type: لهجي
   region: الظاهرة
   note: 'مثل: (صبري شويّة) أي انتظري قليلًا.'
-  source: lombezzi
+  source: alroya-sabr
 - id: '308'
   word: 'عاد'
   meaning: 'حرف توكيد بمعنى: فقد، بعد'
@@ -2844,7 +2844,7 @@
   type: لهجي
   region: الظاهرة
   note: 'يقال: (رام يروم).'
-  source: grunbichler
+  source: buraimi-qamus
 - id: '311'
   word: 'سيح'
   meaning: 'أرض واسعة مستوية حصوية'
@@ -2853,7 +2853,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: grunbichler
+  source: oman-glossary
 - id: '312'
   word: 'سِحّ'
   meaning: 'تمر'
@@ -2862,7 +2862,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: grunbichler
+  source: oman-glossary
 - id: '313'
   word: 'جِحّ'
   meaning: 'بطيخ'
@@ -2871,7 +2871,7 @@
   type: لهجي
   region: الظاهرة
   note: ''
-  source: grunbichler
+  source: oman-glossary
 - id: '314'
   word: 'بغى'
   meaning: 'أراد'
@@ -2880,7 +2880,7 @@
   type: لهجي
   region: الظاهرة
   note: 'يقال: (بغى يبغي).'
-  source: grunbichler
+  source: muscat-mojam
 - id: '315'
   word: 'اشتهى'
   meaning: 'رغب في، اشتهاه'
@@ -2916,7 +2916,7 @@
   type: لهجي
   region: الظاهرة
   note: 'مثل: (مو فصول؟) أي ماذا تُسمّى؟'
-  source: oman-speech
+  source: om77-moo
 - id: '319'
   word: 'قبل'
   meaning: 'سابقًا، في الماضي'
