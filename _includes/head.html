@@ -29,6 +29,28 @@
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:locale" content="{{ site.lang }}">
+<meta name="application-name" content="{{ site.title }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ site.title }}",
+  "alternateName": ["محكي عمان", "Mahki Oman"],
+  "url": "{{ '/' | absolute_url }}",
+  "description": "{{ site.description }}",
+  "inLanguage": "ar-OM",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ site.title }}",
+    "url": "{{ '/' | absolute_url }}"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ '/search/' | absolute_url }}?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.og_title | default: page_title }}">
 <meta name="twitter:description" content="{{ page_desc }}">
