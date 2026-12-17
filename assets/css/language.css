@@ -924,3 +924,10 @@ body::after {
   backdrop-filter: none;
   border-color: transparent;
 }
+
+
+/* صفحة عن المشروع: ضبط النص من اليمين إلى اليسار */
+body[data-nav="about"] main p {
+  text-align: justify;
+  text-justify: inter-word;
+}
