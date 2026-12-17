@@ -528,8 +528,51 @@
     return current[b.length] <= 1;
   }
 
-  function randomItem(list) {
-    return list[Math.floor(Math.random() * list.length)];
+  function hashSeed(text) {
+    var hash = 2166136261;
+    for (var i = 0; i < text.length; i += 1) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
+  // مولّد عشوائي ثابت البذرة: نفس اليوم يعطي الأسئلة نفسها حتى منتصف الليل
+  function seededRandom(seed) {
+    var state = seed >>> 0;
+    return function () {
+      state = (state + 0x6D2B79F5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function muscatDayKey(date) {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Muscat', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(date);
+    } catch (error) {
+      return date.toISOString().slice(0, 10);
+    }
+  }
+
+  function msUntilMuscatMidnight() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Muscat', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }).formatToParts(new Date());
+      var value = function (type) {
+        var part = parts.find(function (item) { return item.type === type; });
+        return part ? Number(part.value) : 0;
+      };
+      var hours = value('hour') % 24;
+      return ((23 - hours) * 3600 + (59 - value('minute')) * 60 + (60 - value('second'))) * 1000 + 250;
+    } catch (error) {
+      return 60 * 60 * 1000;
+    }
   }
 
   function refreshStarters() {
@@ -541,15 +584,22 @@
       });
       if (!words.length) return;
 
-      var questions = {};
+      var random = seededRandom(hashSeed('kesra:' + muscatDayKey(new Date())));
+      var pick = function (list) {
+        return list[Math.floor(random() * list.length)];
+      };
 
-      questions.meaning = 'ما معنى «' + randomItem(words).word + '»؟';
+      var cards = {};
+
+      var meaningWord = pick(words).word;
+      cards.meaning = { label: 'معنى ' + meaningWord, ask: 'ما معنى كلمة ' + meaningWord + '؟' };
 
       var loanWords = words.filter(function (entry) {
         return entry.originLang && entry.originLang !== 'فصيح' && entry.originLang !== 'عامة';
       });
       if (loanWords.length) {
-        questions.origin = 'من أي لغة جاءت كلمة «' + randomItem(loanWords).word + '»؟';
+        var originWord = pick(loanWords).word;
+        cards.origin = { label: 'أصل ' + originWord, ask: 'من أي لغة جاءت كلمة ' + originWord + '؟' };
       }
 
       var pairs = [];
@@ -564,8 +614,11 @@
         }
       }
       if (pairs.length) {
-        var pair = randomItem(pairs);
-        questions.compare = 'ما الفرق بين «' + pair[0] + '» و«' + pair[1] + '»؟';
+        var pair = pick(pairs);
+        cards.compare = {
+          label: 'الفرق بين ' + pair[0] + ' و' + pair[1],
+          ask: 'ما الفرق بين ' + pair[0] + ' و' + pair[1] + '؟'
+        };
       }
 
       var regions = [];
@@ -575,21 +628,30 @@
         }
       });
       if (regions.length) {
-        questions.region = 'أي المفردات وُثّقت في ' + randomItem(regions) + '؟';
+        var region = pick(regions);
+        cards.region = { label: 'مفردات ' + region, ask: 'أي المفردات وُثّقت في ' + region + '؟' };
       }
 
       Array.from(suggestions.querySelectorAll('.mk-suggestion')).forEach(function (btn) {
-        var question = questions[btn.getAttribute('data-kind')];
-        if (!question) return;
-        btn.setAttribute('data-ask', question);
-        btn.textContent = question;
+        var card = cards[btn.getAttribute('data-kind')];
+        if (!card) return;
+        btn.setAttribute('data-ask', card.ask);
+        btn.textContent = card.label;
       });
     }).catch(function () {
-      /* تبقى الأسئلة الافتراضية المكتوبة في الصفحة */
+      /* تبقى البطاقات الافتراضية المكتوبة في الصفحة */
     });
   }
 
   refreshStarters();
+
+  // تحديث البطاقات تلقائيًا عند منتصف الليل بتوقيت مسقط إن بقيت الصفحة مفتوحة
+  (function scheduleMidnightRefresh() {
+    setTimeout(function () {
+      refreshStarters();
+      scheduleMidnightRefresh();
+    }, msUntilMuscatMidnight());
+  })();
 
   if (suggestions) {
     suggestions.addEventListener('click', function (event) {
