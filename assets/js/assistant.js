@@ -578,8 +578,11 @@
   function showStarters() {
     if (!suggestions) return;
     suggestions.classList.remove('is-loading', 'is-ready');
+    var empty = suggestions.closest('.mk-empty');
+    if (empty) empty.classList.remove('is-ready');
     void suggestions.offsetWidth;
     suggestions.classList.add('is-ready');
+    if (empty) empty.classList.add('is-ready');
   }
 
   function refreshStarters() {

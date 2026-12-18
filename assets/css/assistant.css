@@ -120,6 +120,11 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
   font-size: clamp(1.25rem, 3vw, 1.5rem);
   font-weight: 600;
   line-height: 1.4;
+  visibility: hidden;
+}
+.mk-empty.is-ready .mk-empty-title {
+  visibility: visible;
+  animation: mk-starter-in .32s ease both;
 }
 
 .mk-suggestions {
@@ -136,10 +141,11 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
 }
 .mk-suggestions.is-ready .mk-suggestion {
   animation: mk-starter-in .32s ease both;
+  animation-delay: .06s;
 }
-.mk-suggestions.is-ready .mk-suggestion:nth-child(2) { animation-delay: .05s; }
-.mk-suggestions.is-ready .mk-suggestion:nth-child(3) { animation-delay: .1s; }
-.mk-suggestions.is-ready .mk-suggestion:nth-child(4) { animation-delay: .15s; }
+.mk-suggestions.is-ready .mk-suggestion:nth-child(2) { animation-delay: .11s; }
+.mk-suggestions.is-ready .mk-suggestion:nth-child(3) { animation-delay: .16s; }
+.mk-suggestions.is-ready .mk-suggestion:nth-child(4) { animation-delay: .21s; }
 @keyframes mk-starter-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
