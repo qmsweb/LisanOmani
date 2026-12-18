@@ -631,8 +631,8 @@
       if (pairs.length) {
         var pair = pick(pairs);
         cards.compare = {
-          label: 'الفرق بين ' + pair[0] + ' و' + pair[1],
-          ask: 'ما الفرق بين ' + pair[0] + ' و' + pair[1] + '؟'
+          label: 'الفرق بين ' + pair[0] + ' و ' + pair[1],
+          ask: 'ما الفرق بين ' + pair[0] + ' و ' + pair[1] + '؟'
         };
       }
 
