@@ -568,6 +568,7 @@ body::before {
     radial-gradient(34% 26% at 78% 55%, rgba(208, 170, 92, .30), transparent 72%),
     radial-gradient(44% 30% at 40% 78%, rgba(163, 58, 43, .06), transparent 72%),
     radial-gradient(60% 40% at 50% 108%, rgba(163, 58, 43, .09), transparent 70%);
+  filter: blur(34px);
   animation: ambient-drift 38s ease-in-out infinite alternate;
 }
 
