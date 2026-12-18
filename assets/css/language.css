@@ -563,9 +563,9 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(46% 34% at 90% -6%, rgba(163, 58, 43, .16), transparent 68%),
-    radial-gradient(40% 32% at 2% 6%, rgba(246, 222, 200, .9), transparent 70%),
+    radial-gradient(40% 32% at 2% 6%, rgba(248, 224, 178, .95), transparent 70%),
     radial-gradient(36% 28% at 18% 42%, rgba(163, 58, 43, .075), transparent 70%),
-    radial-gradient(34% 26% at 78% 55%, rgba(196, 160, 120, .18), transparent 72%),
+    radial-gradient(34% 26% at 78% 55%, rgba(208, 170, 92, .30), transparent 72%),
     radial-gradient(44% 30% at 40% 78%, rgba(163, 58, 43, .06), transparent 72%),
     radial-gradient(60% 40% at 50% 108%, rgba(163, 58, 43, .09), transparent 70%);
   animation: ambient-drift 38s ease-in-out infinite alternate;
@@ -604,7 +604,7 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(42% 62% at 76% 26%, rgba(163, 58, 43, .13), transparent 72%),
-    radial-gradient(38% 58% at 22% 12%, rgba(246, 219, 200, .7), transparent 74%);
+    radial-gradient(38% 58% at 22% 12%, rgba(248, 222, 172, .80), transparent 74%);
   filter: blur(6px);
 }
 
