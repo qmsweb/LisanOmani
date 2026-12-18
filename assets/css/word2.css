@@ -1,0 +1,287 @@
+/* صفحة المفردة — التصميم الجديد (word2) */
+
+.w2-shell {
+  padding: clamp(18px, 3.5vw, 34px) 0 clamp(40px, 7vw, 70px);
+}
+
+.w2-wrap {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* ---------- البطاقة ---------- */
+.w2-entry {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  overflow: clip;
+  box-shadow: 0 18px 40px -30px rgba(27, 29, 26, .35);
+}
+
+/* ---------- الرأس: المفردة ---------- */
+.w2-hero {
+  padding: clamp(22px, 4.5vw, 34px) clamp(18px, 5vw, 34px) clamp(20px, 4vw, 30px);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(163, 58, 43, .10), transparent 60%),
+    linear-gradient(180deg, #fbf8f3, #fff);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.w2-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.w2-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border: 1px solid rgba(163, 58, 43, .2);
+  border-radius: 999px;
+  background: rgba(163, 58, 43, .07);
+  color: var(--accent-ink);
+  font-size: .78rem;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.w2-tag-region {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.w2-tag-origin {
+  background: rgba(255, 255, 255, .7);
+}
+
+.w2-word {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- المعنى ---------- */
+.w2-def {
+  padding: clamp(20px, 4.5vw, 30px) clamp(18px, 5vw, 34px);
+}
+
+.w2-kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.w2-meaning {
+  margin: 0;
+  font-size: clamp(1.12rem, 3.6vw, 1.42rem);
+  font-weight: 500;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.w2-cat {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+/* ---------- الكتل الإضافية ---------- */
+.w2-aside {
+  margin: 0 clamp(18px, 5vw, 34px);
+  padding: 18px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.w2-aside-text {
+  margin: 0;
+  font-size: .98rem;
+  line-height: 1.95;
+}
+
+.w2-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(163, 58, 43, .16);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  font-size: 1rem;
+  line-height: 1.95;
+}
+
+/* ---------- المصدر ---------- */
+.w2-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.8;
+}
+
+.w2-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 58, 43, .35);
+  text-underline-offset: 3px;
+}
+
+.w2-source a:hover { color: var(--accent); }
+
+.w2-source .source-arrow { margin-inline-start: 2px; }
+
+.w2-source-main {
+  margin: 0;
+  padding: 18px clamp(18px, 5vw, 34px);
+  border-top: 1px solid var(--line-soft);
+  background: #fbfaf7;
+  font-size: .88rem;
+}
+
+/* ---------- الإجراءات ---------- */
+.w2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 18px clamp(18px, 5vw, 34px) clamp(20px, 4.5vw, 28px);
+}
+
+.w2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+.w2-btn:hover,
+.w2-btn:focus-visible {
+  border-color: #d7c9c4;
+  background: #fdf9f6;
+}
+
+.w2-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.w2-btn-primary {
+  flex: 1 1 200px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.w2-btn-primary:hover,
+.w2-btn-primary:focus-visible {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: #fff;
+}
+
+.w2-btn-primary img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.w2-status {
+  flex: 1 1 100%;
+  min-height: 1.2em;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* ---------- التنقل ---------- */
+.w2-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.w2-pager-link,
+.w2-pager-all {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.w2-pager-link:hover,
+.w2-pager-all:hover {
+  border-color: #d7c9c4;
+  background: #fff;
+}
+
+.w2-pager-label {
+  color: #9a9e94;
+  font-size: .72rem;
+}
+
+.w2-pager-word {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .98rem;
+  overflow-wrap: anywhere;
+}
+
+.w2-pager-link.w2-pager-next {
+  text-align: end;
+}
+
+.w2-pager-all {
+  align-items: center;
+  text-align: center;
+  font-size: .86rem;
+  color: var(--muted);
+  padding-inline: 18px;
+  white-space: nowrap;
+}
+
+.w2-pager-spacer { visibility: hidden; }
+
+@media (max-width: 620px) {
+  .w2-pager { grid-template-columns: 1fr 1fr; }
+  .w2-pager-link[rel="prev"] { grid-column: 1; grid-row: 1; }
+  .w2-pager-link[rel="next"] { grid-column: 2; grid-row: 1; }
+  .w2-pager-all { grid-column: 1 / -1; grid-row: 2; }
+  .w2-pager-spacer { display: none; }
+  .w2-btn-primary { flex-basis: 100%; }
+  .w2-btn:not(.w2-btn-primary) { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w2-btn, .w2-pager-link, .w2-pager-all { transition: none; }
+}
