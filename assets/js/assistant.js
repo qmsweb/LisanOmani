@@ -616,23 +616,32 @@
         cards.origin = { label: 'أصل ' + originWord, ask: 'من أي لغة جاءت كلمة ' + originWord + '؟' };
       }
 
+      // فضّل الصيغة المعرّفة بـ«ال» عند وجود صورتين لنفس الكلمة (البندر بدل بندر)
+      var byBase = {};
+      words.forEach(function (entry) {
+        var base = stripDiacritics(entry.word).replace(/^ال/, '');
+        if (!base) return;
+        if (!byBase[base] || (entry.word.indexOf('ال') === 0)) byBase[base] = entry;
+      });
+      var compareWords = Object.keys(byBase).map(function (k) { return byBase[k]; });
+
       var pairs = [];
-      for (var i = 0; i < words.length; i += 1) {
-        for (var j = i + 1; j < words.length; j += 1) {
-          if (words[i].meaning === words[j].meaning) continue;
-          var first = stripDiacritics(words[i].word);
-          var second = stripDiacritics(words[j].word);
+      for (var i = 0; i < compareWords.length; i += 1) {
+        for (var j = i + 1; j < compareWords.length; j += 1) {
+          if (compareWords[i].meaning === compareWords[j].meaning) continue;
+          var first = stripDiacritics(compareWords[i].word);
+          var second = stripDiacritics(compareWords[j].word);
           if (!first || !second || first === second) continue;
           if (first.length < 3 || second.length < 3) continue;
           if (first.replace(/^ال/, '') === second.replace(/^ال/, '')) continue;
-          if (isNearPair(first, second)) pairs.push([words[i].word, words[j].word]);
+          if (isNearPair(first, second)) pairs.push([compareWords[i].word, compareWords[j].word]);
         }
       }
       if (pairs.length) {
         var pair = pick(pairs);
         cards.compare = {
-          label: 'الفرق بين ' + pair[0] + ' و ' + pair[1],
-          ask: 'ما الفرق بين ' + pair[0] + ' و ' + pair[1] + '؟'
+          label: 'الفرق بين ' + pair[0] + ' و' + pair[1],
+          ask: 'الفرق بين ' + pair[0] + ' و' + pair[1] + '؟'
         };
       }
 
