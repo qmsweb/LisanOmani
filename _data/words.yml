@@ -6877,3 +6877,53 @@
   note: "النطاق: محوت، الدقم"
   source: ona-hudoor
   category: "اسم"
+- id: "730"
+  word: "موجد"
+  meaning: "مطبخ"
+  origin: ""
+  originLang: ""
+  type: لهجي
+  region: مصيرة
+  note: ""
+  source: masirah
+  category: اسم
+- id: "731"
+  word: "عز"
+  meaning: "ارفع"
+  origin: ""
+  originLang: ""
+  type: لهجي
+  region: مصيرة
+  note: ""
+  source: masirah
+  category: اسم
+- id: "732"
+  word: "حيل"
+  meaning: "حرّك"
+  origin: ""
+  originLang: ""
+  type: لهجي
+  region: مصيرة
+  note: ""
+  source: masirah
+  category: اسم
+- id: "733"
+  word: "حرش"
+  meaning: "خشن"
+  origin: ""
+  originLang: ""
+  type: لهجي
+  region: مصيرة
+  note: ""
+  source: masirah
+  category: اسم
+- id: "734"
+  word: "داسِرْ"
+  meaning: "مُعتاد عليك"
+  origin: ""
+  originLang: ""
+  type: لهجي
+  region: مصيرة
+  note: ""
+  source: masirah
+  category: اسم
