@@ -337,7 +337,7 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
     margin: 2px 0 12px;
   }
 
-  .mk-thead { display: none; }
+  .mk-thead { display: none !important; }
 
   .mk-tr {
     display: block;
@@ -370,6 +370,7 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
   }
 
   .mk-td::before {
+    content: attr(data-label);
     display: block;
     margin-bottom: 1px;
     color: var(--muted);
