@@ -10,6 +10,7 @@ regions:
   wilayas:
   - صور
   - مصيرة
+  - جعلان
   source: mukhaini
 - id: muscat
   name: مسقط
@@ -32,9 +33,14 @@ regions:
   capital: خصب
   lat: 26.179
   lng: 56.247
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: مفردات مقارنة من المعشني (2018) منسوبة إلى مسندم.
+  wilayas:
+  - خصب
+  - بخاء
+  - دبا
+  - مدحاء
+  source: maashani
 - id: buraimi
   name: البريمي
   capital: البريمي
@@ -65,17 +71,30 @@ regions:
   capital: صحار
   lat: 24.35
   lng: 56.73
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: مفردات مقارنة من المعشني (2018)؛ بعضها ورد باسم الباطنة دون تحديد المحافظة، وواحدة من قرية الردة بولاية صحم.
+  wilayas:
+  - صحار
+  - شناص
+  - لوى
+  - صحم
+  - الخابورة
+  - السويق
+  source: maashani
 - id: south-batinah
   name: جنوب الباطنة
   capital: الرستاق
   lat: 23.39
   lng: 57.42
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: مفردات مقارنة من المعشني (2018)، منها مفردة من ولاية بركاء.
+  wilayas:
+  - الرستاق
+  - العوابي
+  - نخل
+  - المصنعة
+  - بركاء
+  source: maashani
 - id: north-sharqiyah
   name: شمال الشرقية
   capital: إبراء

@@ -5421,3 +5421,1103 @@
   note: ""
   source: maashani
   category: "اسم إشارة"
+- id: '582'
+  word: "جفشة"
+  meaning: "ملعقة صغيرة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: "وردت في المصدر ضمن «مناطق أخرى»"
+  source: maashani
+  category: "اسم"
+- id: '583'
+  word: "حوشوجا"
+  meaning: "ملعقة صغيرة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '584'
+  word: "ملعقة"
+  meaning: "ملعقة صغيرة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '585'
+  word: "معيّجة"
+  meaning: "ملعقة صغيرة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '586'
+  word: "معلقة (بتاء مفتوحة)"
+  meaning: "ملعقة صغيرة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '587'
+  word: "كوه / جاك"
+  meaning: "ذاك"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "اسم إشارة"
+- id: '588'
+  word: "كو"
+  meaning: "ذاك"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "اسم إشارة"
+- id: '589'
+  word: "هودوك"
+  meaning: "ذاك"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم إشارة"
+- id: '590'
+  word: "هذّك"
+  meaning: "ذاك"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم إشارة"
+- id: '591'
+  word: "خارج"
+  meaning: "خارج"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '592'
+  word: "خنط / محبب"
+  meaning: "خارج"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '593'
+  word: "بابر"
+  meaning: "خارج"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '594'
+  word: "براطم / دعمة"
+  meaning: "الشفاة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '595'
+  word: "بوز"
+  meaning: "الشفاة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '596'
+  word: "جغابيل / جفابل"
+  meaning: "الشفاة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '597'
+  word: "مشيفّر"
+  meaning: "الشفاة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '598'
+  word: "شوة"
+  meaning: "ماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '599'
+  word: "أيش"
+  meaning: "ماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '600'
+  word: "هيشن / هاشن"
+  meaning: "ماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '601'
+  word: "إنه"
+  meaning: "ماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '602'
+  word: "موده"
+  meaning: "ماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '603'
+  word: "ويش"
+  meaning: "ماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '604'
+  word: "حموة / حالموة"
+  meaning: "لماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "اسم استفهام"
+- id: '605'
+  word: "حهيش / ليش"
+  meaning: "لماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "تستعمل في الشرقية وصلالة"
+  source: maashani
+  category: "اسم استفهام"
+- id: '606'
+  word: "حدوة"
+  meaning: "لماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '607'
+  word: "لامو / لومة"
+  meaning: "لماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '608'
+  word: "كوة"
+  meaning: "لماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '609'
+  word: "وراك / لويش"
+  meaning: "لماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم استفهام"
+- id: '610'
+  word: "مشّ"
+  meaning: "مسح (نظّف)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "تستعمل في الباطنة والشرقية والظاهرة"
+  source: maashani
+  category: "فعل"
+- id: '611'
+  word: "متّ"
+  meaning: "مسح (نظّف)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '612'
+  word: "محش"
+  meaning: "مسح (نظّف)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '613'
+  word: "ترميس"
+  meaning: "التحدّث"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "فعل"
+- id: '614'
+  word: "خروفة"
+  meaning: "التحدّث"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "فعل"
+- id: '615'
+  word: "رمسة"
+  meaning: "التحدّث"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '616'
+  word: "سوالف"
+  meaning: "التحدّث"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '617'
+  word: "تمثيل"
+  meaning: "التحدّث"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '618'
+  word: "غرو"
+  meaning: "التحدّث"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '619'
+  word: "ضبّة"
+  meaning: "التحدّث"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '620'
+  word: "شفطة"
+  meaning: "شرّبة (حسوة)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '621'
+  word: "شربة"
+  meaning: "شرّبة (حسوة)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '622'
+  word: "ممقا"
+  meaning: "شرّبة (حسوة)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '623'
+  word: "نشمّه"
+  meaning: "شرّبة (حسوة)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '624'
+  word: "نشفه"
+  meaning: "شرّبة (حسوة)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '625'
+  word: "يغرف"
+  meaning: "يغرف الطعام"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "تستعمل في الباطنة والظاهرة والشرقية"
+  source: maashani
+  category: "فعل"
+- id: '626'
+  word: "ينسف"
+  meaning: "يغرف الطعام"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '627'
+  word: "يجرح"
+  meaning: "يغرف الطعام"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '628'
+  word: "ذيجورح"
+  meaning: "يغرف الطعام"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '629'
+  word: "يبي"
+  meaning: "يريد"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "تستعمل في الباطنة والظاهرة"
+  source: maashani
+  category: "فعل"
+- id: '630'
+  word: "يبا"
+  meaning: "يريد"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "فعل"
+- id: '631'
+  word: "يحوم"
+  meaning: "يريد"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '632'
+  word: "يعجب / يفرح"
+  meaning: "يريد"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '633'
+  word: "يدّر / يبغي"
+  meaning: "يريد"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '634'
+  word: "بغا"
+  meaning: "يريد"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: "تستعمل في صلالة والكثيرية"
+  source: maashani
+  category: "فعل"
+- id: '635'
+  word: "يخبأ / يخبي"
+  meaning: "يخفي"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '636'
+  word: "يضيم"
+  meaning: "يخفي"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '637'
+  word: "يدهن"
+  meaning: "يخفي"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '638'
+  word: "يقر / يخفا"
+  meaning: "يخفي"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '639'
+  word: "ذيقِر"
+  meaning: "يخفي"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '640'
+  word: "يخبي"
+  meaning: "يخفي"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '641'
+  word: "يتريأ"
+  meaning: "ينتظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '642'
+  word: "يثري"
+  meaning: "ينتظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '643'
+  word: "يحجر"
+  meaning: "ينتظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '644'
+  word: "ذيحجور"
+  meaning: "ينتظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '645'
+  word: "يحج"
+  meaning: "ينتظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '646'
+  word: "يترجّب"
+  meaning: "ينتظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '647'
+  word: "وايد"
+  meaning: "كثير"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "تستعمل في الباطنة والظاهرة والشرقية"
+  source: maashani
+  category: "ظرف"
+- id: '648'
+  word: "عوم"
+  meaning: "كثير"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "ظرف"
+- id: '649'
+  word: "كثر"
+  meaning: "كثير"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "ظرف"
+- id: '650'
+  word: "مسيلة"
+  meaning: "رمل"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '651'
+  word: "بطحا"
+  meaning: "رمل"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "تستعمل في الباطنة والكثيرية"
+  source: maashani
+  category: "اسم"
+- id: '652'
+  word: "كتيب"
+  meaning: "رمل"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '653'
+  word: "سيفة"
+  meaning: "رمل"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '654'
+  word: "بطح / رملت"
+  meaning: "رمل"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '655'
+  word: "مجنع"
+  meaning: "الحجاب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '656'
+  word: "لوسي"
+  meaning: "الحجاب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '657'
+  word: "لوسو"
+  meaning: "الحجاب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '658'
+  word: "لحاف / شيلة"
+  meaning: "الحجاب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '659'
+  word: "غطاية"
+  meaning: "الحجاب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '660'
+  word: "عدّال"
+  meaning: "بجانب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "ظرف مكان"
+- id: '661'
+  word: "حذال"
+  meaning: "بجانب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '662'
+  word: "بيول"
+  meaning: "بجانب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '663'
+  word: "لحف"
+  meaning: "بجانب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '664'
+  word: "ذلحاف / بدقته"
+  meaning: "بجانب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '665'
+  word: "ينب"
+  meaning: "بجانب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '666'
+  word: "حذا"
+  meaning: "بجانب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "ظرف مكان"
+- id: '667'
+  word: "رشاش / تشاش / طشاش"
+  meaning: "بداية المطر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '668'
+  word: "نطيف"
+  meaning: "بداية المطر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '669'
+  word: "رشا"
+  meaning: "بداية المطر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '670'
+  word: "نطاف"
+  meaning: "بداية المطر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '671'
+  word: "طش"
+  meaning: "بداية المطر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: "تستعمل في صلالة والكثيرية"
+  source: maashani
+  category: "اسم"
+- id: '672'
+  word: "يحرص"
+  meaning: "ينظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '673'
+  word: "يحتيلن"
+  meaning: "ينظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '674'
+  word: "يقولق"
+  meaning: "ينظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '675'
+  word: "يصّت"
+  meaning: "ينظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '676'
+  word: "يتحالى / يحرّق"
+  meaning: "ينظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "فعل"
+- id: '677'
+  word: "تسل / تسحج"
+  meaning: "تمشّ (الشمر)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '678'
+  word: "تسرح"
+  meaning: "تمشّ (الشمر)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '679'
+  word: "يشحج"
+  meaning: "تمشّ (الشمر)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '680'
+  word: "تشرق"
+  meaning: "تمشّ (الشمر)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '681'
+  word: "ذيشورق"
+  meaning: "تمشّ (الشمر)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '682'
+  word: "تسقط"
+  meaning: "تمشّ (الشمر)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '683'
+  word: "تمشاط"
+  meaning: "تمشّ (الشمر)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: ""
+  source: maashani
+  category: "اسم"
+- id: '684'
+  word: "مشخ"
+  meaning: "خدش"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "تستعمل في الشرقية والبريمي"
+  source: maashani
+  category: "فعل"
+- id: '685'
+  word: "شخم"
+  meaning: "خدش"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: "تستعمل أيضًا في ولاية قريات"
+  source: maashani
+  category: "فعل"
+- id: '686'
+  word: "عمين"
+  meaning: "حتى"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسقط
+  note: "الولاية: قريات"
+  source: maashani
+  category: "حرف"
+- id: '687'
+  word: "ديرب"
+  meaning: "مشى"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: جنوب الشرقية
+  note: "الولاية: جعلان"
+  source: maashani
+  category: "فعل"
+- id: '688'
+  word: "هداهدا"
+  meaning: "جاء"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: شمال الباطنة
+  note: "الولاية: صحم (قرية الردة)"
+  source: maashani
+  category: "فعل"
+- id: '689'
+  word: "شبّ"
+  meaning: "اسكت"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: جنوب الباطنة
+  note: "الولاية: بركاء"
+  source: maashani
+  category: "فعل"
+- id: '690'
+  word: "سحّ"
+  meaning: "اسكت"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: "الولاية: عبري (العراقي)"
+  source: maashani
+  category: "فعل"
+- id: '691'
+  word: "درّج"
+  meaning: "جرى"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الظاهرة
+  note: "الولاية: عبري"
+  source: maashani
+  category: "فعل"
