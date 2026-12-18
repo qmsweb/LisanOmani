@@ -48,9 +48,18 @@ regions:
   capital: نزوى
   lat: 22.933
   lng: 57.533
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: مفردات اللهجة الحضرية في محافظة الداخلية من دراسة الكثيري والمانعي (2026)، ومادة مقارنة من المعشني (2018) منسوبة إلى الداخلية.
+  wilayas:
+  - نزوى
+  - بهلاء
+  - أدم
+  - إزكي
+  - منح
+  - الحمراء
+  - سمائل
+  - بدبد
+  source: kathiri-manai
 - id: north-batinah
   name: شمال الباطنة
   capital: صحار
