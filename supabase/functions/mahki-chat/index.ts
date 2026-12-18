@@ -530,7 +530,7 @@ const TYPE_HINTS: Array<[RegExp, string]> = [
 // بدايات الأسئلة التي تعتمد على سؤال سابق: (وأصلها؟) (ومنها؟).
 const FOLLOW_UP_RE = /^(?:و|ف|ثم)?\s*(?:اصلها|اصل|معناها|معناه|منها|منه|هي|هو|هذا|هذه|هاذي|نفسها|نفسه)/;
 
-const AR_STOP_EXTRA = new Set(["ايش", "وشو", "كيف", "ليش", "عنها", "عنه", "كذا", "عرف"]);
+const AR_STOP_EXTRA = new Set(["ايش", "وشو", "كيف", "ليش", "عنها", "عنه", "كذا", "عرف", "بين", "فرق", "الفرق", "قارن", "مقارنه", "مقارنة"]);
 
 // بدائل الحروف الشائعة في الكتابة اللهجية (گ/ق/ج) والصرف (ال، اللواحق)
 const LETTER_VARIANTS: Record<string, string[]> = {
@@ -542,7 +542,13 @@ const LETTER_VARIANTS: Record<string, string[]> = {
 
 function expandToken(token: string): string[] {
   const stems = new Set<string>([token]);
-  if (token.startsWith("ال") && token.length >= 4) stems.add(token.slice(2));
+  // نواسخ مسبوقة: و، ف (مثل «وبير» ← «بير»)، ثم «ال»
+  for (const clitic of ["و", "ف"]) {
+    if (token.length >= 4 && token.startsWith(clitic)) stems.add(token.slice(1));
+  }
+  for (const stem of [...stems]) {
+    if (stem.length >= 4 && stem.startsWith("ال")) stems.add(stem.slice(2));
+  }
   for (const stem of [...stems]) {
     if (stem.length < 5) continue;
     for (const suffix of ["ها", "هم", "نا", "ك", "ي", "ه", "ات", "ين", "ان"]) {
@@ -1139,6 +1145,7 @@ function buildSystemPrompt(
     lines.push("لا يوجد مرشّح مطابق: لا تخمّن. قدّم اعتذارًا قصيرًا واقترح أقرب ما في الإحصاءات (منطقة أو أصل مسجّل).");
   } else {
     lines.push("ما لم يكن الجواب داخل المرشّحات أعلاه فالمفردة ليست في المعجم؛ لا تخمّن ولا تُكمل من معرفتك.");
+    lines.push("المرشّحات أصدق من أي جواب سابق في المحادثة: إن ورد فيها مدخل يطابق مفردة السؤال فاعتمد معناه ومنطقته ومصدره ولو خالف ما قيل قبل ذلك، ولا تقل (لم أجد) ومفردة السؤال واردة في المرشّحات.");
   }
   return lines.join("\n");
 }
