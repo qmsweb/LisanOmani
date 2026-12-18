@@ -63,5 +63,35 @@
 <link rel="stylesheet" href="{{ css | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 {%- endfor %}
 <link rel="stylesheet" href="{{ '/assets/css/language.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+<script>
+  // إعادة تحميل أنماط الصفحة إن فشل تحميلها (تعذّر عرض الصفحة بلا تنسيق)
+  (function () {
+    function cssOk() {
+      try {
+        var n = 0;
+        for (var i = 0; i < document.styleSheets.length; i++) {
+          var h = document.styleSheets[i].href || '';
+          if (h.indexOf('/assets/css/') !== -1) n++;
+        }
+        return n >= 2;
+      } catch (e) { return true; }
+    }
+    function retry() {
+      if (document.documentElement.dataset.cssRetry) return;
+      document.documentElement.dataset.cssRetry = '1';
+      var links = document.querySelectorAll('link[rel="stylesheet"]');
+      links.forEach(function (l) {
+        if (l.href.indexOf('/assets/css/') === -1) return;
+        var n = l.cloneNode();
+        n.href = l.href + (l.href.indexOf('?') === -1 ? '?' : '&') + 'r=' + Date.now();
+        l.parentNode.insertBefore(n, l.nextSibling);
+      });
+    }
+    window.addEventListener('load', function () {
+      if (!cssOk()) retry();
+      setTimeout(function () { if (!cssOk()) retry(); }, 1500);
+    });
+  })();
+</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="{{ '/assets/fonts/readex/ReadexPro-var.woff2' | relative_url }}">
