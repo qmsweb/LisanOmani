@@ -2438,7 +2438,7 @@
   originLang: ''
   type: لهجي
   category: عبارة
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '266'
@@ -2448,7 +2448,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '267'
@@ -2458,7 +2458,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: omandaily-tayara
 - id: '268'
@@ -2468,7 +2468,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: alroya-bir
 - id: '269'
@@ -2478,7 +2478,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: alroya-may
 - id: '270'
@@ -2488,7 +2488,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'لفظها في عبري (بْرة) بحذف الهمزة.'
   source: lombezzi
 - id: '271'
@@ -2498,7 +2498,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: atlas-dha
 - id: '272'
@@ -2508,7 +2508,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: atlas-dha
 - id: '273'
@@ -2518,7 +2518,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '274'
@@ -2528,7 +2528,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '275'
@@ -2538,7 +2538,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '276'
@@ -2548,7 +2548,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lahajat-suwaiq
 - id: '277'
@@ -2558,7 +2558,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'تُلفظ القاف گافًا.'
   source: alroya-jal
 - id: '278'
@@ -2568,7 +2568,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'أصلها (قَسَم)، وتُلفظ القاف گافًا.'
   source: lombezzi
 - id: '279'
@@ -2578,7 +2578,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'تُلفظ القاف گافًا.'
   source: lombezzi
 - id: '280'
@@ -2588,7 +2588,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'تُلفظ الجيم گافًا.'
   source: lombezzi
 - id: '281'
@@ -2598,7 +2598,7 @@
   originLang: ''
   type: لهجي
   category: ظرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'تُلفظ القاف كافًا في الريف.'
   source: lombezzi
 - id: '282'
@@ -2608,7 +2608,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'وهي (واجد/وايد) في لهجات الخليج، وتُلفظ الجيم گافًا.'
   source: muscat-mojam
 - id: '283'
@@ -2618,7 +2618,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '284'
@@ -2628,7 +2628,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'وللمؤنثة (رابيه)، وللجمع (رابوه)، وللجمع المؤنث (رابنّه).'
   source: lombezzi
 - id: '285'
@@ -2638,7 +2638,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: oman-glossary
 - id: '286'
@@ -2648,7 +2648,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '287'
@@ -2658,7 +2658,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '288'
@@ -2668,7 +2668,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: oman-glossary
 - id: '289'
@@ -2678,7 +2678,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '290'
@@ -2688,7 +2688,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '291'
@@ -2698,7 +2698,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'مفردها نعل.'
   source: muscat-mojam
 - id: '292'
@@ -2708,7 +2708,7 @@
   originLang: ''
   type: لهجي
   category: ظرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '293'
@@ -2718,7 +2718,7 @@
   originLang: ''
   type: لهجي
   category: ظرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '294'
@@ -2728,7 +2728,7 @@
   originLang: ''
   type: لهجي
   category: حرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'بحسب السياق.'
   source: atlas-bas
 - id: '295'
@@ -2738,7 +2738,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '296'
@@ -2748,7 +2748,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '297'
@@ -2758,7 +2758,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '298'
@@ -2768,7 +2768,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'للتحفيز على البدء.'
   source: lombezzi
 - id: '299'
@@ -2778,7 +2778,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '300'
@@ -2788,7 +2788,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'للمؤنثة؛ ويقال للمذكر (باي) ونحوه.'
   source: lombezzi
 - id: '301'
@@ -2798,7 +2798,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '302'
@@ -2808,7 +2808,7 @@
   originLang: ''
   type: لهجي
   category: حرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'مثل: (حال عمتي) أي لعمتي.'
   source: lombezzi
 - id: '303'
@@ -2818,7 +2818,7 @@
   originLang: ''
   type: لهجي
   category: ظرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '304'
@@ -2828,7 +2828,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'الهاء في أول المضارع تدلّ على الاستقبال.'
   source: lombezzi
 - id: '305'
@@ -2838,7 +2838,7 @@
   originLang: ''
   type: لهجي
   category: حرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'مثل: (مال الملابس) أي قسم الملابس.'
   source: lombezzi
 - id: '306'
@@ -2848,7 +2848,7 @@
   originLang: ''
   type: لهجي
   category: ظرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: surcity-qamus
 - id: '307'
@@ -2858,7 +2858,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'مثل: (صبري شويّة) أي انتظري قليلًا.'
   source: alroya-sabr
 - id: '308'
@@ -2868,7 +2868,7 @@
   originLang: ''
   type: لهجي
   category: حرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'مثل: (عاد نص الليل) أي فقد انتصف الليل.'
   source: lombezzi
 - id: '309'
@@ -2878,7 +2878,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: lombezzi
 - id: '310'
@@ -2888,7 +2888,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'يقال: (رام يروم).'
   source: buraimi-qamus
 - id: '311'
@@ -2898,7 +2898,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: oman-glossary
 - id: '312'
@@ -2908,7 +2908,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: oman-glossary
 - id: '313'
@@ -2918,7 +2918,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: oman-glossary
 - id: '314'
@@ -2928,7 +2928,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'يقال: (بغى يبغي).'
   source: muscat-mojam
 - id: '315'
@@ -2938,7 +2938,7 @@
   originLang: ''
   type: لهجي
   category: فعل
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: grunbichler
 - id: '316'
@@ -2948,7 +2948,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'وردت في أطلس الواژهات، ولم يسمعها الباحث مستعملة في البريمي.'
   source: grunbichler
 - id: '317'
@@ -2958,7 +2958,7 @@
   originLang: ''
   type: لهجي
   category: حرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'مثل: (صاه ما عندهم ف غرفة قبل يدرسوا) أي أصلًا لم يكن عندهم غرفة يدرسون فيها سابقًا.'
   source: oman-speech
 - id: '318'
@@ -2968,7 +2968,7 @@
   originLang: ''
   type: لهجي
   category: اسم
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: 'مثل: (مو فصول؟) أي ماذا تُسمّى؟'
   source: om77-moo
 - id: '319'
@@ -2978,7 +2978,7 @@
   originLang: ''
   type: لهجي
   category: ظرف
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ''
   source: oman-speech
 
@@ -5447,7 +5447,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "اسم"
@@ -5487,7 +5487,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "اسم إشارة"
@@ -5517,7 +5517,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "ظرف مكان"
@@ -5587,7 +5587,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "اسم استفهام"
@@ -5667,7 +5667,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "اسم استفهام"
@@ -5767,7 +5767,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "فعل"
@@ -5817,7 +5817,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "اسم"
@@ -5957,7 +5957,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "فعل"
@@ -6017,7 +6017,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "فعل"
@@ -6157,7 +6157,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "اسم"
@@ -6217,7 +6217,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: ""
   source: maashani
   category: "ظرف مكان"
@@ -6507,7 +6507,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: "الولاية: عبري (العراقي)"
   source: maashani
   category: "فعل"
@@ -6517,7 +6517,7 @@
   origin: ''
   originLang: ''
   type: لهجي
-  region: الظاهرة
+  region: البريمي والظاهرة
   note: "الولاية: عبري"
   source: maashani
   category: "فعل"
