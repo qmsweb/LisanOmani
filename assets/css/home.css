@@ -214,56 +214,6 @@
   font-size: .92rem;
 }
 
-.home-suggest {
-  margin-top: 12px;
-  padding: 8px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-}
-
-.home-suggest-label {
-  margin: 2px 8px 6px;
-  color: var(--accent);
-  font-size: .76rem;
-  font-weight: 600;
-}
-
-.home-suggest-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.home-suggest-list a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 14px;
-  min-height: 44px;
-  padding: 9px 10px;
-  border-radius: 8px;
-  color: var(--ink);
-  text-decoration: none;
-  transition: background .15s ease;
-}
-
-.home-suggest-word {
-  font-size: .95rem;
-  font-weight: 500;
-}
-
-.home-suggest-meaning {
-  color: var(--muted);
-  font-size: .82rem;
-}
-
-@media (hover: hover) {
-  .home-suggest-list a:hover { background: var(--accent-soft); }
-}
-
 /* ---------- عناوين الأشرطة ---------- */
 
 .home-band-head {

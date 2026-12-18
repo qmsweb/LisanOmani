@@ -1,5 +1,5 @@
 /* ============================================================
-   الرئيسة — مفردة اليوم، مثل اليوم، واقتراحات البحث
+   الرئيسة — مفردة اليوم ومثل اليوم
    يعتمد على window.Lisan من site.js، ولا يعمل في الصفحات الأخرى.
    ============================================================ */
 
@@ -11,8 +11,6 @@
 
   const form = document.querySelector('.home-search');
   const input = document.getElementById('home-q');
-  const suggestBox = document.getElementById('home-suggest');
-  const suggestList = document.getElementById('home-suggest-list');
 
   const todaySection = document.getElementById('home-today');
   const todayGrid = document.querySelector('.home-today-grid');
@@ -146,58 +144,12 @@
     showToday();
   }
 
-  function hideSuggestions() {
-    if (!suggestBox) return;
-    suggestBox.hidden = true;
-    if (suggestList) suggestList.innerHTML = '';
-  }
-
-  function renderSuggestions() {
-    if (!input || !suggestBox || !suggestList) return;
-
-    const query = Lisan.normalizeArabic(input.value);
-    if (!query || !dialectEntries.length) {
-      hideSuggestions();
-      return;
-    }
-
-    const scored = [];
-    for (let i = 0; i < dialectEntries.length; i += 1) {
-      const entry = dialectEntries[i];
-      const word = Lisan.normalizeArabic(entry.word || '');
-      const haystack = Lisan.normalizeArabic(
-        [entry.word, entry.meaning, entry.example, entry.origin, entry.note].join(' ')
-      );
-      if (!haystack.includes(query)) continue;
-      // المطابقة من أول الكلمة تتقدّم على مطابقة المعنى.
-      scored.push({ entry: entry, rank: word.startsWith(query) ? 0 : (word.includes(query) ? 1 : 2) });
-    }
-
-    if (!scored.length) {
-      hideSuggestions();
-      return;
-    }
-
-    scored.sort(function (a, b) { return a.rank - b.rank; });
-    const matches = scored.slice(0, 5).map(function (item) { return item.entry; });
-
-    suggestList.innerHTML = matches.map(function (entry) {
-      return '<li><a href="' + Lisan.url('word/' + encodeURIComponent(entry.id) + '/') + '">' +
-        '<span class="home-suggest-word">' + Lisan.escapeHtml(entry.word) + '</span>' +
-        '<span class="home-suggest-meaning">' + Lisan.escapeHtml(entry.meaning) + '</span>' +
-        '</a></li>';
-    }).join('');
-
-    suggestBox.hidden = false;
-  }
-
   function initWord() {
     Lisan.fetchJSON(Lisan.url('data/dialect.json')).then(function (data) {
       dialectEntries = data.entries || [];
       fillWord(pickOfDay(dialectEntries, 0));
       clearSkeleton('home-word-skeleton');
       updateToday();
-      renderSuggestions();
     }).catch(function () {
       if (wordBlock) wordBlock.hidden = true;
       clearSkeleton('home-word-skeleton');
@@ -222,12 +174,6 @@
       event.preventDefault();
       const value = input.value.trim();
       window.location.href = Lisan.url('search/') + (value ? '?q=' + encodeURIComponent(value) : '');
-    });
-
-    input.addEventListener('input', Lisan.debounce(renderSuggestions, 120));
-
-    input.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') hideSuggestions();
     });
   }
 
