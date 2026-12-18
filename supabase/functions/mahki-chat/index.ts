@@ -489,10 +489,12 @@ function entryRow(entry: LexiconEntry, data: LexiconData): Row | null {
 
 // بحث محلي احتياطي إن تعذّر الوصول إلى الجدول.
 function localRows(question: string, data: LexiconData): Row[] {
-  const tokens = norm(question).split(/[^\p{L}\p{N}]+/u).filter((t) => t.length >= 3 && !AR_STOP.has(t));
+  const tokens = norm(question).split(/[^\p{L}\p{N}]+/u).filter((t) => t.length >= 2 && !AR_STOP.has(t) && !AR_STOP_EXTRA.has(t));
   const hits = data.entries.filter((entry) => {
     const word = norm(entry.word ?? "");
-    return tokens.some((token) => word.includes(token) || token.includes(word));
+    return tokens.some((token) =>
+      token.length >= 3 ? (word.includes(token) || token.includes(word)) : word === token
+    );
   });
   return hits.slice(0, 8).map((entry) => entryRow(entry, data))
     .filter((row): row is Row => Boolean(row));
@@ -565,7 +567,7 @@ function analyzeQuestion(question: string, previous: string, data: LexiconData):
   const base = norm(question);
   const tokensOf = (value: string) =>
     value.split(/[^\p{L}\p{N}]+/u)
-      .filter((token) => token.length >= 3 && !AR_STOP.has(token) && !AR_STOP_EXTRA.has(token));
+      .filter((token) => token.length >= 2 && !AR_STOP.has(token) && !AR_STOP_EXTRA.has(token));
   const ownTokens = tokensOf(base);
   const compact = base.replace(/\s+/g, "");
   const followUp = ownTokens.length <= 1 || compact.length < 16 || FOLLOW_UP_RE.test(base);
@@ -839,6 +841,7 @@ async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> 
 
     for (const token of intent.tokens) {
       if (seen.size >= 10) break;
+      if (token.length < 3) continue; // الكلمات القصيرة تُطابق حرفيًا فقط (من exact أعلاه)
       const { data: rows, error } = await admin.rpc("mahki_search_lexicon", {
         p_query: token, p_limit: 5,
       });
@@ -972,11 +975,11 @@ function buildSystemPrompt(
     "في الأمثال يجوز لك توضيح الصورة اللغوية والمفردات اللهجية بمعرفة عامة، بشرط ألا تُنسب إلى المصادر وأن تُقدَّم كتوضيح لا كشرح موثّق.",
     "",
     "اختر شكل الجواب المناسب للسؤال (ولا تفرض الجدول على كل سؤال):",
-    "- مفردة واحدة: جملة تعريف واضحة، ثم سطر (مثال توضيحي: …) بجملة قصيرة سليمة تستعمل المفردة كما هي، ثم إن وُجد في المرشّحات شرح إضافي أو معلومة ثقافية فاذكرها في جملة موجزة، ثم سطر (الأصل: …) إن وُجد وسطر (المنطقة: …)، ثم سطر (المصدر: …) بالمرجع كما ورد حرفيًا في المرشّح، ثم التنبيه: (**المثال من صياغتي وليس شاهدًا موثقًا**). بلا جدول. إن كان في المعنى تفصيل مفيد فاشرحه في جملة ثانية قبل المثال. إن لم يرد الأصل في المرشّحات فاحذف سطر الأصل كليًا، ولا تكتب بدله (لهجية) ولا (غير محدد) ولا تخترع أصلًا.",
+    "- مفردة واحدة: إن تكرّرت المفردة نفسها في المرشّحات بمدخلين أو أكثر مختلفين معنىً أو منطقةً فاذكرها كلها في جواب واحد (نقاط أو جدول صغير) لكل مدخلٍ معناه ومنطقته ومصدره ورابطه، ولا تكتفِ بمدخل واحد ولا تُسقط الآخر. وإلا (مدخل واحد) فأجب: جملة تعريف واضحة، ثم سطر (مثال توضيحي: …) بجملة قصيرة سليمة تستعمل المفردة كما هي، ثم إن وُجد في المرشّحات شرح إضافي أو معلومة ثقافية فاذكرها في جملة موجزة، ثم سطر (الأصل: …) إن وُجد وسطر (المنطقة: …)، ثم سطر (المصدر: …) بالمرجع كما ورد حرفيًا في المرشّح، ثم التنبيه: (**المثال من صياغتي وليس شاهدًا موثقًا**). بلا جدول. إن كان في المعنى تفصيل مفيد فاشرحه في جملة ثانية قبل المثال. إن لم يرد الأصل في المرشّحات فاحذف سطر الأصل كليًا، ولا تكتب بدله (لهجية) ولا (غير محدد) ولا تخترع أصلًا.",
     "- أكثر من مفردة، أو مقارنة، أو طلب أمثلة: جملة تمهيدية واحدة يذكر فيها أن الأمثلة من صياغته، ثم جدول Markdown: المفردة | المعنى | مثال توضيحي | الأصل | المنطقة (وخامس للمصدر إن طُلب)، بحد أربعة صفوف، ولكل مفردة مثال قصير سليم. إن لم يرد الأصل في المرشّحات فاحذف عمود الأصل من الجدول، ولا تخترع أصلًا.",
     "- إحصاء: الجواب في جملة واحدة بالرقم الجاهز. سؤال عن عدد أصل واحد يُجاب بجملة واحدة بلا جدول (واذكر عدد المركّبة إن اختلف). أضف جدول توزيع (بحد ستة صفوف ثم صف (أخرى)) فقط إذا طُلب التوزيع أو كانت المقارنة بين أكثر من أصل.",
     "- استكشاف منطقة أو أصل أو نوع: جملة واحدة عن العدد، ثم ثلاثة إلى خمسة أمثلة في جدول.",
-    "- مفردة غير موجودة: (لم أجد (X) في معجم محكي عُمان.) ثم إن وُجدت مرشّحات قريبة فاسأل: (هل تقصد …؟) بجدول صغير، وإلا اكتفِ بالجملة.",
+    "- اختلاف التشكيل أو الشدّة أو الهمزة ليس اختلاف مفردة: إن وُجد في المرشّحات ما يطابق المفردة بلا تشكيل فاعرِض معناها مباشرة ولا تقل (لم أجد).\n- مفردة غير موجودة فعلًا: (لم أجد (X) في معجم محكي عُمان.) ثم إن وُجدت مرشّحات قريبة فاسأل: (هل تقصد …؟) بجدول صغير، وإلا اكتفِ بالجملة.",
     "- سؤال عن مثل مذكور في المرشّحات: اذكر نصه كما هو، ثم افتح معناه العام في جملتين أو ثلاث بلغتك الخاصة، ثم فسّر صورته (المفردات اللهجية والاستعارة) ومتى يُضرب إن ورد في الشرح، ثم اختم بسطر (المصدر: …). بلا جدول.",
     "- إن طلب السائل (اشرح) أو (وسّع) أو (بالتفصيل): أعطِ شرحًا موسّعًا في ثلاث فقرات قصيرة ضمن حدود نمط القوة أدناه: (1) المعنى العام بلغتك، (2) شرح الصورة والمفردات اللهجية، (3) سياق الاستعمال والمقابل العربي إن وُجد، ثم المصدر في سطر منفصل. لا تكرر المعنى بصيغتين، ولا تعتذر عن التوسّع.",
     "- طلب أمثلة عن موضوع (الجار، البخل، الصبر…): جملة تمهيدية، ثم من ثلاثة إلى خمسة أمثال من المرشّحات في قائمة، مع شرح لكل مثل في سطر أو سطرين ومصدره، ويمكن إضافة سطر ختامي يجمع الجامع بينها. بلا جدول إن كانت الشروح أطول من سطر.",
@@ -1026,6 +1029,23 @@ function buildSystemPrompt(
   lines.push(...stats);
   lines.push("");
   lines.push(...rowsBlock(rows, data.entries.length));
+  {
+    const seenWords = new Map<string, { word: string; regions: string[] }>();
+    for (const row of rows) {
+      const key = norm(row.word);
+      const item = seenWords.get(key) ?? { word: row.word, regions: [] };
+      const region = (row.region || "غير محددة").trim();
+      if (!item.regions.includes(region)) item.regions.push(region);
+      seenWords.set(key, item);
+    }
+    const repeated = [...seenWords.values()].filter((item) => rows.filter((row) => norm(row.word) === norm(item.word)).length > 1);
+    if (repeated.length) {
+      lines.push(
+        "- تنبيه التكرار: المفردة (" + repeated.map((item) => item.word).join("، ") +
+        ") لها أكثر من مدخل في المرشّحات (تختلف المنطقة أو المعنى). اذكر جميع مدخلاتها في الجواب نفسه، لكل مدخل معناه ومنطقته ومصدره ورابطه، ولا تكتفِ بمدخل واحد."
+      );
+    }
+  }
   lines.push("");
   lines.push(...proverbsBlock(proverbs, proverbTotal));
   lines.push("");

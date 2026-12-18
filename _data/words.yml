@@ -6611,3 +6611,219 @@
   note: "تستعمل في الشرقية والظاهرة"
   source: maashani
   category: "فعل"
+- id: '701'
+  word: 'تخميس'
+  meaning: 'المشاركة في الترويح والهرج والمزاح (تسمية متداولة في سبلة ترويح القلوب)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '702'
+  word: 'الترويح'
+  meaning: 'الترفيه والمزاح وخفّة النفس'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '703'
+  word: 'الدخاترة'
+  meaning: 'الأطباء؛ مفردها (دختر) أي طبيب'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '704'
+  word: 'ما حال الدخاترة'
+  meaning: 'ليس من شأن الأطباء ولا من طريقتهم، يقال على سبيل المزاح'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '705'
+  word: 'بسك'
+  meaning: 'كفاك، ألم يكفك'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '706'
+  word: 'هيه'
+  meaning: 'نعم، للتصديق والإثبات'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '707'
+  word: 'نته'
+  meaning: 'أنتَ، للمخاطب المذكر'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '708'
+  word: 'نتيه'
+  meaning: 'أنتِ، للمخاطبة المؤنثة'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '709'
+  word: 'تراه'
+  meaning: 'أداة تنبيه وتوكيد بمعنى: فإنّه، اعلم أنّ (وتُختصر: ترا)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '710'
+  word: 'نزين'
+  meaning: 'حسنًا، طيّب'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '711'
+  word: 'مالك'
+  meaning: 'ما بك؟ لماذا؟'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '712'
+  word: 'الحووله'
+  meaning: 'نداء تعجّب بمعنى: يا للهول، يا للعجب (يقال: لا حووله)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '713'
+  word: 'شخباركم'
+  meaning: 'كيف حالكم؟'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '714'
+  word: 'طفرت'
+  meaning: 'مللت وضقت ذرعًا'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '715'
+  word: 'بو'
+  meaning: 'الذي، صاحب (اسم موصول أو وصف)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '716'
+  word: 'ثمك'
+  meaning: 'فمك'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '717'
+  word: 'حشى'
+  meaning: 'تعبير استنكار وتعجّب'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '718'
+  word: 'باغية'
+  meaning: 'أريد، للمؤنث؛ ومذكرها: باغي'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '719'
+  word: 'حالي'
+  meaning: 'خالٍ، فارغ (يقال: مكان حالي)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '720'
+  word: 'على فوادي'
+  meaning: 'على هوى نفسي؛ يقال: ما جا على فوادي، أي لم يعجبني'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '721'
+  word: 'بايخة'
+  meaning: 'رديئة، غير مُرضية'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '722'
+  word: 'الراشن'
+  meaning: 'الحصة التموينية، التموين (لفظ دخيل)'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '723'
+  word: 'غواته'
+  meaning: 'يا له من اسم! تعبير تعجّب من الاسم'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
+- id: '724'
+  word: 'بو يفح ما يلدغ'
+  meaning: 'مَثَل: الذي ينفخ على الشيء لا يلسعه'
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: عامة
+  note: ''
+  source: sablah-2359077
