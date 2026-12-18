@@ -29,6 +29,7 @@ footer: true
         <button type="button" class="chip" data-cat="north" aria-pressed="false">شمال الشرقية</button>
         <button type="button" class="chip" data-cat="dhofar" aria-pressed="false">ظفار</button>
         <button type="button" class="chip" data-cat="dakh" aria-pressed="false">الداخلية</button>
+        <button type="button" class="chip" data-cat="wusta" aria-pressed="false">الوسطى</button>
         <button type="button" class="chip" data-cat="other" aria-pressed="false">محافظات أخرى</button>
         <button type="button" class="chip" data-cat="muscat" aria-pressed="false">مسقط</button>
         <button type="button" class="chip" data-cat="amthal" aria-pressed="false">الأمثال</button>
@@ -120,6 +121,16 @@ footer: true
           </ul>
           <p class="source-desc">مفردات منسوبة إلى مسندم والباطنة والشرقية والظاهرة وظفار (الشحرية والمهرية والكثيرية وصلالة) وقريات وجعلان وصحم وبركاء وعبري.</p>
           <p class="source-count"><span class="badge">{{ site.data.words | where: "source", "maashani" | size }} مفردة</span></p>
+        </div>
+
+        <div class="source-item" id="src-wusta" data-cat="wusta">
+          <h3 class="source-title">لهجة محافظة الوسطى</h3>
+          <p class="source-meta">وكالة الأنباء العُمانية · جريدة عُمان · 2021</p>
+          <ul class="source-list">
+            <li data-source-key="ona-rahas"><a href="https://www.omandaily.om/article/1010584" target="_blank" rel="noopener">شواطئ محافظة الوسطى تزخر بالكثير من «الرحس» على الصخور الساحلية</a>، وكالة الأنباء العُمانية، جريدة عُمان، 14 نوفمبر 2021.</li>
+            <li data-source-key="ona-hudoor"><a href="https://www.omandaily.om/%D8%B9%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85/na/%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1-%D9%81%D9%8A-%D9%85%D8%AC%D8%AA%D9%85%D8%B9-%D8%A7%D9%84%D8%A8%D8%AF%D9%88-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%86%D9%8A-%D8%AA%D9%82%D9%84%D9%8A%D8%AF-%D8%B9%D8%AA%D9%8A%D9%82-%D8%AA%D8%AA%D9%88%D8%A7%D8%B1%D8%AB%D9%87-%D8%A7%D9%84%D8%A3%D8%AC%D9%8A%D8%A7%D9%84" target="_blank" rel="noopener">موسم الحضور في مجتمع البدو العماني.. تقليد عتيق تتوارثه الأجيال</a>، جريدة عُمان، 18 يونيو 2021.</li>
+          </ul>
+          <p class="source-count"><span class="badge">{{ site.data.words | where: "region", "الوسطى" | size }} مفردة</span></p>
         </div>
 
       <div class="source-group">

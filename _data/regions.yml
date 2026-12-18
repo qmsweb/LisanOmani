@@ -124,6 +124,11 @@ regions:
   capital: هيما
   lat: 19.95
   lng: 56.28
-  coverage: pending
-  note: بلا بيانات.
-  source: ''
+  coverage: documented
+  note: مادة أولية من أسماء محلية ساحلية وموسمية وردت في تقارير وكالة الأنباء العُمانية عبر جريدة عُمان (2021).
+  wilayas:
+  - هيما
+  - محوت
+  - الدقم
+  - الجازر
+  source: ona-rahas

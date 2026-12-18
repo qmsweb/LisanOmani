@@ -6837,3 +6837,43 @@
   note: ''
   source: masirah
   category: اسم
+- id: '726'
+  word: "الفَاذَك"
+  meaning: "نوع من الرحس"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الوسطى
+  note: "النطاق: المناطق الساحلية بالوسطى"
+  source: ona-rahas
+  category: "اسم"
+- id: '727'
+  word: "الشَّخْرِير"
+  meaning: "نوع من الرحس"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الوسطى
+  note: "النطاق: المناطق الساحلية بالوسطى"
+  source: ona-rahas
+  category: "اسم"
+- id: '728'
+  word: "الحُضُور"
+  meaning: "موسم الهجرة الصيفية لبدو محوت والدقم إلى أدم وسناو (يونيو–أغسطس)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الوسطى
+  note: "النطاق: محوت، الدقم"
+  source: ona-hudoor
+  category: "اسم"
+- id: '729'
+  word: "الحُضَّار"
+  meaning: "القادمون في موسم الحضور إلى المدن"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الوسطى
+  note: "النطاق: محوت، الدقم"
+  source: ona-hudoor
+  category: "اسم"
