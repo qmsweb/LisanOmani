@@ -364,6 +364,10 @@ async function loadProverbs(): Promise<ProverbData | null> {
 function norm(value: string): string {
   return (value || "")
     .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[گڨ]/g, "ق")
+    .replace(/چ/g, "ج")
+    .replace(/پ/g, "ب")
+    .replace(/ڤ/g, "ف")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ة/g, "ه")
     .replace(/ى/g, "ي")
@@ -422,7 +426,7 @@ let syncedHash = "";
 // نحفظ نسخة قابلة للاستعلام في Postgres عند تغيّر ملف المعجم، ونحذف ما أُزيل منه.
 async function syncLexicon(data: LexiconData): Promise<void> {
   if (!admin) return;
-  const hash = `${data.entries.length}:` + data.entries
+  const hash = `v2:${data.entries.length}:` + data.entries
     .map((entry) => [entry.id, entry.word, entry.meaning, entry.origin, entry.region, entry.type, entry.source, ...(entry.also ?? []), entry.page, entry.note, entry.sharh, entry.sharhSource].join("~"))
     .join("|");
   if (hash === syncedHash) return;
@@ -508,6 +512,7 @@ type Intent = {
   text: string;
   norm: string;
   tokens: string[];
+  queries: string[];
   origin: string | null;
   region: string | null;
   type: string | null;
@@ -526,6 +531,54 @@ const TYPE_HINTS: Array<[RegExp, string]> = [
 const FOLLOW_UP_RE = /^(?:و|ف|ثم)?\s*(?:اصلها|اصل|معناها|معناه|منها|منه|هي|هو|هذا|هذه|هاذي|نفسها|نفسه)/;
 
 const AR_STOP_EXTRA = new Set(["ايش", "وشو", "كيف", "ليش", "عنها", "عنه", "كذا", "عرف"]);
+
+// بدائل الحروف الشائعة في الكتابة اللهجية (گ/ق/ج) والصرف (ال، اللواحق)
+const LETTER_VARIANTS: Record<string, string[]> = {
+  "ق": ["گ", "ج", "ك"],
+  "ج": ["گ", "ق"],
+  "ك": ["گ"],
+  "گ": ["ق", "ج"],
+};
+
+function expandToken(token: string): string[] {
+  const stems = new Set<string>([token]);
+  if (token.startsWith("ال") && token.length >= 4) stems.add(token.slice(2));
+  for (const stem of [...stems]) {
+    if (stem.length < 5) continue;
+    for (const suffix of ["ها", "هم", "نا", "ك", "ي", "ه", "ات", "ين", "ان"]) {
+      if (stem.endsWith(suffix) && stem.length - suffix.length >= 3) stems.add(stem.slice(0, -suffix.length));
+    }
+  }
+  const out = new Set<string>(stems);
+  for (const stem of stems) {
+    const chars = [...stem];
+    for (let i = 0; i < chars.length; i += 1) {
+      const alts = LETTER_VARIANTS[chars[i]];
+      if (!alts) continue;
+      for (const alt of alts) {
+        const next = [...chars];
+        next[i] = alt;
+        out.add(next.join(""));
+      }
+    }
+  }
+  return [...out];
+}
+
+function expandTokens(tokens: string[], cap = 16): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const token of tokens) {
+    const variants = token.length >= 2 ? expandToken(token) : [token];
+    for (const variant of variants) {
+      if (!variant || seen.has(variant) || variant.length < 2) continue;
+      seen.add(variant);
+      out.push(variant);
+      if (out.length >= cap) return out;
+    }
+  }
+  return out;
+}
 
 function originNames(data: LexiconData): string[] {
   const names = new Set<string>();
@@ -572,9 +625,10 @@ function analyzeQuestion(question: string, previous: string, data: LexiconData):
   const compact = base.replace(/\s+/g, "");
   const followUp = ownTokens.length <= 1 || compact.length < 16 || FOLLOW_UP_RE.test(base);
   const contextKind = `${base} ${followUp && previous ? norm(previous) : ""}`;
-  const tokens = followUp && previous
+  const rawTokens = followUp && previous
     ? [...new Set([...ownTokens, ...tokensOf(norm(previous))])].slice(0, 6)
     : ownTokens.slice(0, 6);
+  const tokens = expandTokens(rawTokens);
 
   const matchedRegion = regionNames(data).find((name) => contextKind.includes(norm(name))) ?? null;
 
@@ -582,6 +636,7 @@ function analyzeQuestion(question: string, previous: string, data: LexiconData):
     text: question,
     norm: base,
     tokens,
+    queries: rawTokens.slice(0, 4),
     origin: originNames(data)
       .sort((a, b) => b.length - a.length)
       .find((name) => contextKind.includes(norm(name))) ?? null,
@@ -801,7 +856,7 @@ function isArticleOnlyCompare(question: string): boolean {
 
 async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> {
   const exact = matchRows(data, intent.tokens);
-  if (!admin) return dedupeRows([...exact, ...localRows(intent.text, data)]).slice(0, 10);
+  if (!admin) return rankRows(dedupeRows([...exact, ...localRows(intent.text, data)]), intent, 10);
 
   const seen = new Map<string, Row>();
   const add = (raw: Record<string, unknown>) => {
@@ -839,21 +894,49 @@ async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> 
       }
     }
 
-    for (const token of intent.tokens) {
-      if (seen.size >= 10) break;
+    for (const token of intent.queries) {
+      if (seen.size >= 16) break;
       if (token.length < 3) continue; // الكلمات القصيرة تُطابق حرفيًا فقط (من exact أعلاه)
       const { data: rows, error } = await admin.rpc("mahki_search_lexicon", {
-        p_query: token, p_limit: 5,
+        p_query: token, p_limit: 8,
       });
       if (error) throw error;
       (rows ?? []).forEach(add);
     }
   } catch (error) {
     console.error("mahki retrieval failed, using local index", error);
-    return dedupeRows([...exact, ...localRows(intent.text, data)]).slice(0, 10);
+    return rankRows(dedupeRows([...exact, ...localRows(intent.text, data)]), intent, 10);
   }
 
-  return [...seen.values()].slice(0, 10);
+  return rankRows([...seen.values()], intent, 10);
+}
+
+// ترتيب المرشّحات: المطابقة التامة للكلمة أولًا، ثم البداية/الاحتواء، ثم مطابقة المعنى؛ وتُقدَّم منطقة السؤال.
+function scoreRow(row: Row, intent: Intent): number {
+  const word = norm(row.word);
+  const meaning = norm(row.meaning || "");
+  let best = 0;
+  for (const token of intent.tokens) {
+    if (!token) continue;
+    let score = 0;
+    if (word === token) score = 100;
+    else if (token.length >= 3 && word.startsWith(token)) score = 55;
+    else if (word.length >= 3 && token.startsWith(word)) score = 50;
+    else if (token.length >= 3 && word.includes(token)) score = 32;
+    else if (token.length >= 3 && meaning.includes(token)) score = 7;
+    if (score > best) best = score;
+  }
+  if (intent.region && norm(row.region || "") === norm(intent.region)) best += 35;
+  if (intent.origin && norm(row.origin || "").includes(norm(intent.origin))) best += 12;
+  return best;
+}
+
+function rankRows(rows: Row[], intent: Intent, limit: number): Row[] {
+  return [...rows]
+    .map((row, index) => ({ row, index, score: scoreRow(row, intent) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, limit)
+    .map((item) => item.row);
 }
 
 async function statsLines(data: LexiconData): Promise<string[]> {
