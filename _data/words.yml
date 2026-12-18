@@ -6521,3 +6521,93 @@
   note: "الولاية: عبري"
   source: maashani
   category: "فعل"
+- id: '692'
+  word: "خاشوجة"
+  meaning: "ملعقة"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "اسم"
+- id: '693'
+  word: "ذي"
+  meaning: "ذاك (اسم إشارة)"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: "الكثيرية"
+  source: maashani
+  category: "اسم إشارة"
+- id: '694'
+  word: "برا"
+  meaning: "خارج"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: "لهجة صلالة"
+  source: maashani
+  category: "ظرف مكان"
+- id: '695'
+  word: "هيش"
+  meaning: "ماذا"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "وردت في المصدر باسم الشرقية دون تحديد المحافظة"
+  source: maashani
+  category: "اسم استفهام"
+- id: '696'
+  word: "كود"
+  meaning: "كثير"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: مسندم
+  note: ""
+  source: maashani
+  category: "ظرف"
+- id: '697'
+  word: "واجد"
+  meaning: "كثير"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: ظفار
+  note: "لهجة صلالة"
+  source: maashani
+  category: "ظرف"
+- id: '698'
+  word: "ليسو"
+  meaning: "الحجاب"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "تستعمل في الباطنة والظاهرة والشرقية"
+  source: maashani
+  category: "اسم"
+- id: '699'
+  word: "يحتر"
+  meaning: "ينظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الباطنة
+  note: "وردت في المصدر باسم الباطنة دون تحديد المحافظة"
+  source: maashani
+  category: "فعل"
+- id: '700'
+  word: "يرابي"
+  meaning: "ينظر"
+  origin: ''
+  originLang: ''
+  type: لهجي
+  region: الشرقية
+  note: "تستعمل في الشرقية والظاهرة"
+  source: maashani
+  category: "فعل"
