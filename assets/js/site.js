@@ -162,6 +162,27 @@
     initMenu();
   }
 
+
+  // البحث المتقدم: نقل نص مربع البحث الحالي تلقائيًا عند النقر
+  function syncAdvancedSearch() {
+    document.querySelectorAll('.toolbar-advanced').forEach(function (link) {
+      var panel = link.closest('.panel') || document;
+      var input = panel.querySelector('input[type="search"]');
+      if (!input) return;
+      if (!link.dataset.base) link.dataset.base = link.href.split('?')[0];
+      var q = input.value.trim();
+      link.href = q ? link.dataset.base + '?q=' + encodeURIComponent(q) : link.dataset.base;
+    });
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.type === 'search') syncAdvancedSearch();
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncAdvancedSearch);
+  } else {
+    syncAdvancedSearch();
+  }
+
   // حفظ ملفات الخط في المتصفح عبر Service Worker (مرة واحدة فقط)
   const swAllowed = location.protocol === 'https:' ||
     location.hostname === 'localhost' || location.hostname === '127.0.0.1';
