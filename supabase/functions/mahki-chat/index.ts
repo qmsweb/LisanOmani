@@ -382,6 +382,9 @@ const AR_STOP = new Set([
   "كلمات", "مفردات", "مفرده", "اصل", "اصول", "وش", "واش", "هي", "هو", "عن", "الي",
   "ثم", "ومعنى", "بالعماني", "عماني", "عمانيه", "اللهجه", "المعجم",
   "اشرح", "فسر", "تفسير", "شرح", "قصه", "قصة", "يضرب", "تضرب", "يستعمل", "تستعمل",
+  "هيش", "ايش", "ايش", "ويش", "وشو", "موه", "مو", "وش", "شو", "كيف", "كيفش", "كيفكم",
+  "منوين", "وين", "ليش", "ليه", "علام", "متي", "متى", "هل", "ابغى", "ابي", "ابا", "اريد",
+  "ابي", "يعني", "المقصود", "تقصد", "نقول", "يقولون", "يقول", "تسمي", "يسمي", "اسم",
 ]);
 
 const LANG_HINTS: Array<[RegExp, string]> = [
@@ -1233,6 +1236,86 @@ function cleanFollowUps(raw: unknown[], fallback: string[]): string[] {
 }
 
 // طلب قصير منفصل بعد الجواب: يقترح 3 أسئلة متابعة مبنية على آخر رد.
+// ============================================================
+// فهم السؤال اللهجي: تحويل السؤال إلى كلمات بحث فصيحة/مرادفة
+// ============================================================
+async function rewriteQuery(
+  question: string,
+  previous: string,
+): Promise<{ keywords: string[]; promptTokens: number; completionTokens: number }> {
+  const none = { keywords: [], promptTokens: 0, completionTokens: 0 };
+  const q = question.trim().slice(0, 800);
+  if (!q) return none;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(DEEPSEEK_API_URL, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: MODES.fast.model,
+        max_tokens: 220,
+        temperature: 0,
+        messages: [
+          {
+            role: "system",
+            content: [
+              "أنت خبير في اللهجة العمانية ومفرداتها وأساليبها، تساعد في فهم سؤال زائر لمعجم لهجات عماني.",
+              "مهمتك ليست الإجابة، بل استخراج كلمات البحث التي قد ترد بها المفردة أو معناها في المعجم.",
+              "حوّل صيغة السؤال اللهجية (مثل: هيش، وش، موه، واجد، الحين، تو، منوين، كيفش) إلى ما يقابلها بالفصحى أو بمرادفاتها الشائعة.",
+              "استخرج الكلمات المحورية فقط (المفردة المسؤول عنها، أو كلمات معناها)، وأضف مرادفات فصيحة محتملة للمعنى والدلالة.",
+              "مثال: «هيش يعني عقب؟» ← [«بعد»، «خلف»، «وراء»، «مؤخر»]. و«كيف نقول للكثير بالعماني؟» ← [«كثير»، «واجد»، «وايد»].",
+              "تجاهل كلمات السؤال الوظيفية (ما، معنى، كلمة، كيف، يقولون، عماني).",
+              "أعد JSON فقط بالشكل: {\"keywords\":[\"كلمة\",\"كلمة\"]} وبين 1 و5 كلمات.",
+            ].join("\n"),
+          },
+          {
+            role: "user",
+            content: previous.trim()
+              ? `السؤال السابق: ${previous.trim().slice(0, 400)}\nالسؤال الحالي: ${q}`
+              : `السؤال: ${q}`,
+          },
+        ],
+      }),
+    });
+    if (!response.ok) return none;
+    const payload = await response.json() as {
+      choices?: Array<{ message?: { content?: string } }>;
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+    };
+    const usage = {
+      promptTokens: Number(payload.usage?.prompt_tokens) || 0,
+      completionTokens: Number(payload.usage?.completion_tokens) || 0,
+    };
+    const content = payload.choices?.[0]?.message?.content ?? "";
+    let parsed: { keywords?: unknown } = {};
+    try {
+      parsed = JSON.parse(content.match(/\{[\s\S]*\}/)?.[0] ?? content);
+    } catch {
+      return { keywords: [], ...usage };
+    }
+    const raw = Array.isArray(parsed.keywords) ? parsed.keywords : [];
+    const keywords: string[] = [];
+    for (const item of raw) {
+      if (typeof item !== "string") continue;
+      const token = norm(item).replace(/[^\p{L}\p{N} ]/gu, "").trim();
+      if (token.length < 2 || token.length > 40) continue;
+      if (keywords.includes(token)) continue;
+      keywords.push(token);
+      if (keywords.length >= 6) break;
+    }
+    return { keywords, ...usage };
+  } catch {
+    return none;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function generateFollowUps(
   question: string,
   answer: string,
@@ -1500,7 +1583,16 @@ Deno.serve(async (request: Request) => {
       await syncLexicon(data);
       const userTurns = messages.filter((m) => m.role === "user");
       const prevUser = userTurns.at(-2)?.content ?? "";
-      intent = analyzeQuestion(lastUser, prevUser, data);
+      // توسيع السؤال بكلمات فصيحة/مرادفة يفهمها البحث (لهجات وأساليب غير مكتوبة في المعجم)
+      const rewrite = await rewriteQuery(lastUser, prevUser);
+      if (rewrite.promptTokens || rewrite.completionTokens) {
+        await recordUsage(rewrite.promptTokens, rewrite.completionTokens);
+      }
+      const searchQuestion = rewrite.keywords.length
+        ? `${lastUser} ${rewrite.keywords.join(" ")}`
+        : lastUser;
+      intent = analyzeQuestion(searchQuestion, prevUser, data);
+      intent.text = lastUser;
       rows = await candidateRows(intent, data);
       proverbs = pickProverbs(proverbsData, lastUser, prevUser);
       proverbs = proverbsForRows(proverbsData, rows, proverbs);
