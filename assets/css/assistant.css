@@ -304,6 +304,7 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
 .mk-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: auto;
   font-size: .84rem;
   line-height: 1.65;
   color: var(--ink);
@@ -315,7 +316,14 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
   border: 1px solid #ddd8ce;
   text-align: right;
   vertical-align: top;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.mk-table th:first-child,
+.mk-table td:first-child {
+  white-space: nowrap;
+  width: 1%;
 }
 
 .mk-table th {
