@@ -93,20 +93,19 @@
           rows.push(cells(lines[i]));
           i += 1;
         }
-        // شبكة div بدل <table> حتى لا تفرض عرضًا أدنى يتجاوز الشاشة.
-        const headRow = '<div class="mk-tr mk-thead" role="row">' +
+        // جدول HTML عادي (قابل للتمرير أفقيًا على الهاتف)
+        const headRow = '<thead><tr>' +
           head.map(function (c) {
-            return '<span class="mk-th" role="columnheader">' + inline(c) + '</span>';
-          }).join('') + '</div>';
+            return '<th>' + inline(c) + '</th>';
+          }).join('') + '</tr></thead>';
 
-        const bodyRows = rows.map(function (r) {
-          return '<div class="mk-tr" role="row">' + r.map(function (c, idx) {
-            const label = (head[idx] || '').replace(/"/g, '');
-            return '<span class="mk-td" role="cell" data-label="' + label + '">' + inline(c) + '</span>';
-          }).join('') + '</div>';
-        }).join('');
+        const bodyRows = '<tbody>' + rows.map(function (r) {
+          return '<tr>' + r.map(function (c) {
+            return '<td>' + inline(c) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody>';
 
-        out.push('<div class="mk-table-wrap" role="table">' + headRow + bodyRows + '</div>');
+        out.push('<div class="mk-table-scroll"><table class="mk-table">' + headRow + bodyRows + '</table></div>');
         continue;
       }
 
