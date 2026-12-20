@@ -6927,3 +6927,23 @@
   note: ""
   source: masirah
   category: اسم
+- id: "735"
+  word: "يخاري"
+  meaning: "يسدد دينه"
+  origin: ""
+  originLang: ""
+  type: لهجي
+  region: مصيرة
+  note: ""
+  source: jassim-masirah
+  category: فعل
+- id: "736"
+  word: "بيت جِعْد"
+  meaning: "بيت إيجار"
+  origin: ""
+  originLang: ""
+  type: لهجي
+  region: مصيرة
+  note: ""
+  source: jassim-masirah
+  category: اسم
