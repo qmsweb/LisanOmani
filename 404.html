@@ -1,88 +1,74 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-  <meta name="googlebot" content="noindex, nofollow">
-  <title>الصفحة غير موجودة — محكي عُمان</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <meta name="theme-color" content="#f7f6f2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
-  <style>
-    :root { --bg:#f7f6f2; --card:#fff; --ink:#1b1d1a; --muted:#6f746a; --accent:#a33a2b; --accent-soft:#fbeeeb; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 28px 18px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif;
-      line-height: 1.9;
-    }
-    .box {
-      width: min(440px, 100%);
-      background: var(--card);
-      border: 1px solid rgba(25,28,24,.04);
-      border-radius: 18px;
-      box-shadow: 0 6px 24px rgba(25,28,24,.06);
-      padding: 40px 28px;
-      text-align: center;
-    }
-    .mark {
-      width: 52px; height: 52px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid; place-items: center;
-      font-size: 1.5rem; font-weight: 600;
-    }
-    h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 6px; }
-    p { color: var(--muted); font-size: .92rem; margin: 0 0 24px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-    .btn {
-      display: inline-flex; align-items: center;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-size: .9rem;
-      font-weight: 500;
-    }
-    .btn:hover { background: #7d2b20; border-color: #7d2b20; }
-    .btn-ghost { background: #fff; border-color: #e6e4dc; color: var(--ink); }
-    .btn-ghost:hover { background: var(--bg); color: var(--ink); }
-    .note { margin-top: 24px; font-size: .8rem; color: #9a9e94; }
-  </style>
-</head>
-<body>
-  <main class="box">
-    <div class="mark" aria-hidden="true">م</div>
-    <h1>هذه الصفحة غير موجودة</h1>
-    <p>الرابط غير صحيح أو أن الصفحة نُقلت.</p>
+---
+layout: default
+nav: home
+main_class: notfound-page
+title: "الصفحة غير موجودة — محكي عُمان"
+description: "الصفحة التي تبحث عنها غير موجودة في محكي عُمان."
+robots: "noindex, nofollow, noarchive, nosnippet, noimageindex"
+permalink: /404.html
+footer: false
+---
 
-    <div class="actions">
-      <a class="btn" href="/" data-home>العودة إلى الرئيسة</a>
-      <a class="btn btn-ghost" href="/" data-search>البحث الشامل</a>
+<section class="nf-shell">
+  <div class="container">
+    <div class="panel nf-card">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>لم نجد هذه الصفحة</h1>
+      <p class="nf-lead">الرابط غير صحيح، أو أن الصفحة نُقلت أو حُذفت. جرّب البحث في المعجم أو اختر وجهة من الأسفل.</p>
+
+      <form class="nf-search" action="{{ '/search/' | relative_url }}" method="get" role="search">
+        <label class="sr-only" for="nf-q">ابحث في المعجم</label>
+        <input id="nf-q" name="q" type="search" placeholder="ابحث عن مفردة أو معنى…" autocomplete="off" enterkeyhint="search">
+        <button class="btn" type="submit">ابحث</button>
+      </form>
+
+      <div class="nf-actions">
+        <a class="btn" href="{{ '/' | relative_url }}">العودة إلى الرئيسة</a>
+        <a class="btn btn-ghost" href="{{ '/dialect/' | relative_url }}">المعجم</a>
+        <a class="btn btn-ghost" href="{{ '/ai/' | relative_url }}">المساعد الذكي</a>
+        <a class="btn btn-ghost" href="{{ '/map/' | relative_url }}">الخريطة</a>
+        <a class="btn btn-ghost" href="{{ '/proverbs/' | relative_url }}">الأمثال</a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <p class="note">محكي عُمان</p>
-  </main>
-
-  <script>
-    (function () {
-      var base = '/';
-      document.querySelectorAll('[data-home]').forEach(function (link) { link.href = base; });
-      document.querySelectorAll('[data-search]').forEach(function (link) { link.href = base + 'search/'; });
-    })();
-  </script>
-</body>
-</html>
+<style>
+  .notfound-page { min-height: 60vh; display: flex; align-items: center; padding: 22px 0 34px; }
+  .notfound-page .nf-shell { width: 100%; }
+  .nf-card { max-width: 620px; margin-inline: auto; padding: 34px 26px 30px; text-align: center; }
+  .nf-code {
+    margin: 0 0 4px;
+    font-size: clamp(3rem, 12vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .02em;
+    color: var(--accent);
+    opacity: .92;
+  }
+  .nf-card h1 { font-size: clamp(1.15rem, 4.2vw, 1.5rem); margin: 0 0 8px; }
+  .nf-lead { color: var(--muted); font-size: .95rem; margin: 0 auto 20px; max-width: 46ch; }
+  .nf-search { display: flex; gap: 8px; margin: 0 auto 16px; max-width: 460px; }
+  .nf-search input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--line, #e6e4dc);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+  }
+  .nf-search input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .nf-search .btn { flex: none; min-height: 46px; padding-inline: 20px; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .nf-actions .btn { min-height: 42px; }
+  @media (max-width: 520px) {
+    .notfound-page { padding: 14px 0 24px; }
+    .nf-card { padding: 26px 16px 22px; border-radius: 16px; }
+    .nf-search { flex-direction: column; }
+    .nf-search .btn { width: 100%; }
+    .nf-actions .btn { flex: 1 1 calc(50% - 8px); justify-content: center; }
+  }
+</style>
