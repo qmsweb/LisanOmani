@@ -197,13 +197,14 @@
 
   // هل ينتهي الرد بسؤال جوابه نعم/لا؟ (مثل: هل تريد أن نتعرف على مفردات أخرى؟)
   function asksYesNo(text) {
-    const clean = String(text || '').replace(/\*\*/g, '').trim();
-    if (!clean) return false;
-    const parts = clean.split(/(?=\n)|(?<=[؟?!.])/).map(function (x) { return x.trim(); }).filter(Boolean);
-    for (let i = parts.length - 1; i >= 0; i -= 1) {
-      const sentence = parts[i];
-      if (sentence.indexOf('؟') === -1 && sentence.indexOf('?') === -1) continue;
-      return /(^|[\s«"'(])هل(\s|$)|^(?:أ|ا)(?:تريد|تحب|تود|ود|حب|ريد)(\s|$)/.test(sentence);
+    const lines = String(text || '').replace(/[*][*]/g, '').trim().split(String.fromCharCode(10));
+    for (let i = lines.length - 1; i >= 0; i -= 1) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      if (line.slice(-1) !== '؟' && line.slice(-1) !== '?') continue;
+      if (line.indexOf('هل') !== -1) return true;
+      if (/^(?:أ|ا)(?:تريد|تحب|تود)/.test(line)) return true;
+      return false;
     }
     return false;
   }
