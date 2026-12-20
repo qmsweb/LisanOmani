@@ -30,3 +30,18 @@ description: "سياسة خصوصية المساعد الذكي في محكي ع
     </div>
   </div>
 </section>
+
+<style>
+  /* إلغاء تأثيرات الحركة في صفحة سياسة الخصوصية وحدها */
+  .policy-panel,
+  .policy-panel *,
+  .policy-panel *::before,
+  .policy-panel *::after,
+  .page-head,
+  .page-head *,
+  body::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+</style>
