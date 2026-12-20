@@ -522,7 +522,7 @@ button.mk-icon-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
   display: grid; place-items: center;
   width: 42px; height: 42px; padding: 0;
   border: 1px solid var(--mk-mist);
-  border-radius: 50%;
+  border-radius: 12px;
   background: transparent;
   color: var(--mk-graphite);
   cursor: pointer;
