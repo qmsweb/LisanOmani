@@ -534,7 +534,7 @@ const TYPE_HINTS: Array<[RegExp, string]> = [
 // بدايات الأسئلة التي تعتمد على سؤال سابق: (وأصلها؟) (ومنها؟).
 const FOLLOW_UP_RE = /^(?:و|ف|ثم)?\s*(?:اصلها|اصل|معناها|معناه|منها|منه|هي|هو|هذا|هذه|هاذي|نفسها|نفسه)/;
 
-const AR_STOP_EXTRA = new Set(["ايش", "وشو", "كيف", "ليش", "عنها", "عنه", "كذا", "عرف", "بين", "فرق", "الفرق", "قارن", "مقارنه", "مقارنة"]);
+const AR_STOP_EXTRA = new Set(["ايش", "وشو", "كيف", "ليش", "عنها", "عنه", "كذا", "عرف", "بين", "فرق", "الفرق", "قارن", "مقارنه", "مقارنة", "نعم", "ايوه", "اكيد", "طيب", "زين", "تمام", "حسنا", "بلي", "منطقه", "اخري", "مزيد", "المزيد", "غيرها", "اخري", "كذلك", "ايضا"]);
 
 // بدائل الحروف الشائعة في الكتابة اللهجية (گ/ق/ج) والصرف (ال، اللواحق)
 const LETTER_VARIANTS: Record<string, string[]> = {
@@ -637,13 +637,21 @@ function analyzeQuestion(question: string, previous: string, data: LexiconData):
   const ownTokens = tokensOf(base);
   const compact = base.replace(/\s+/g, "");
   const followUp = ownTokens.length <= 1 || compact.length < 16 || FOLLOW_UP_RE.test(base);
-  const contextKind = `${base} ${followUp && previous ? norm(previous) : ""}`;
-  const rawTokens = followUp && previous
-    ? [...new Set([...ownTokens, ...tokensOf(norm(previous))])].slice(0, 6)
-    : ownTokens.slice(0, 6);
+  const prevNorm = followUp && previous ? norm(previous) : "";
+  const contextKind = `${base} ${prevNorm}`;
+  // المتابعة القصيرة («نعم»، «المزيد»…) لا تُورَّث كلمات السؤال السابق كرموز بحث؛ تُورَّث المنطقة والأصل والنوع فقط.
+  const bareFollowUp = followUp && ownTokens.length === 0;
+  const rawTokens = bareFollowUp
+    ? []
+    : (followUp && previous
+      ? [...new Set([...ownTokens, ...tokensOf(prevNorm)])].slice(0, 6)
+      : ownTokens.slice(0, 6));
   const tokens = expandTokens(rawTokens);
 
-  const matchedRegion = regionNames(data).find((name) => contextKind.includes(norm(name))) ?? null;
+  // منطقة السؤال الحالي أولى من منطقة سياق المتابعة.
+  const matchedRegion = regionNames(data).find((name) => base.includes(norm(name)))
+    ?? regionNames(data).find((name) => contextKind.includes(norm(name)))
+    ?? null;
 
   return {
     text: question,
@@ -657,7 +665,7 @@ function analyzeQuestion(question: string, previous: string, data: LexiconData):
     type: TYPE_HINTS.find(([pattern]) => pattern.test(contextKind))?.[1] ?? null,
     wantsStats: /كم|عدد|احصا|إحصا|توزيع|مجموع|نسبه|نسبة/.test(contextKind),
     wantsCompare: /الفرق|قارن|مقارنه|مقارنة|ولا /.test(contextKind),
-    wantsList: /اذكر|اعطني|أعطني|امثله|أمثله|أمثلة|مفردات|كلمات|قائمه|قائمة/.test(contextKind),
+    wantsList: bareFollowUp || /اذكر|اعطني|أعطني|امثله|أمثله|أمثلة|مفردات|كلمات|قائمه|قائمة/.test(contextKind),
     followUp,
   };
 }
@@ -867,9 +875,19 @@ function isArticleOnlyCompare(question: string): boolean {
   return first.length > 0 && first === second;
 }
 
+// سؤال «مفردات من منطقة X»: لا تُعرض إلا مداخل تلك المنطقة إن وُجدت.
+function finalizeRows(rows: Row[], intent: Intent): Row[] {
+  if (intent.region && intent.wantsList) {
+    const target = norm(intent.region);
+    const inRegion = rows.filter((row) => norm(row.region || "") === target);
+    if (inRegion.length) return rankRows(inRegion, intent, 10);
+  }
+  return rankRows(rows, intent, 10);
+}
+
 async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> {
   const exact = matchRows(data, intent.tokens);
-  if (!admin) return rankRows(dedupeRows([...exact, ...localRows(intent.text, data)]), intent, 10);
+  if (!admin) return finalizeRows(dedupeRows([...exact, ...localRows(intent.text, data)]), intent);
 
   const seen = new Map<string, Row>();
   const add = (raw: Record<string, unknown>) => {
@@ -918,10 +936,10 @@ async function candidateRows(intent: Intent, data: LexiconData): Promise<Row[]> 
     }
   } catch (error) {
     console.error("mahki retrieval failed, using local index", error);
-    return rankRows(dedupeRows([...exact, ...localRows(intent.text, data)]), intent, 10);
+    return finalizeRows(dedupeRows([...exact, ...localRows(intent.text, data)]), intent);
   }
 
-  return rankRows([...seen.values()], intent, 10);
+  return finalizeRows([...seen.values()], intent);
 }
 
 // ترتيب قواعد بيانات محكي عُمان: المطابقة التامة للكلمة أولًا، ثم البداية/الاحتواء، ثم مطابقة المعنى؛ وتُقدَّم منطقة السؤال.
@@ -1090,7 +1108,8 @@ function buildSystemPrompt(
     "- يمكنك تنظيم الشرح في فقرتين قصيرتين أو قائمة من ثلاث نقاط بلا عناوين Markdown، واذكر المقابل العربي أو المصري للمثل إن ورد في الشرح المنشور فقط.",
     "- اكتب المفردة والبيانات كما هي حرفيًا، وإن كتبها السائل بتهجئة مختلفة فلا تُصحّحها.",
     "- اذكر المصدر في كل جواب عن مفردة أو مثل، واكتبه كما ورد حرفيًا في قواعد بيانات محكي عُمان (المصدر: …)؛ لا تنسب المفردة إلى شخص ولا تستبدل اسم المصدر بوصف عام.",
-    "- لا تكتب سطر (الأصل: …) إطلاقًا إذا لم يكن للمدخل أصل مسجّل؛ ممنوع كتابة (الأصل: لم يرد…) أو (الأصل: غير محدد) أو (الأصل: —)؛ احذف السطر كليًا واكتفِ بسطر المنطقة ثم المصدر.",
+        "- مطابقة المنطقة: لا تذكر مفردة على أنها من منطقة إلا إذا كان حقل (المنطقة) في مدخلها هو تلك المنطقة نفسها؛ عند طلب (مفردات من منطقة X) اذكر فقط المداخل التي منطقتها X، وإن لم تكفِ فقل إن المتاح من X هو ما ورد فقط، ولا تُدرج مفردة من منطقة أخرى ولا تعيد تسمية منطقة أي مفردة.",
+"- لا تكتب سطر (الأصل: …) إطلاقًا إذا لم يكن للمدخل أصل مسجّل؛ ممنوع كتابة (الأصل: لم يرد…) أو (الأصل: غير محدد) أو (الأصل: —)؛ احذف السطر كليًا واكتفِ بسطر المنطقة ثم المصدر.",
     "- لا تنسب شواهد استعمال إلى المعجم ولا إلى المصادر؛ المعجم لا يحتوي شواهد.",
     "- في الأمثال: انقل نص المثل حرفيًا، واشرحه بأمانة من قواعد بيانات محكي عُمان (يجوز توسيع العبارة وإعادة صياغتها بلا زيادة معنى ولا نسبة جديدة)، واذكر المصدر كما هو مكتوب. ما زاد على الشرح المنشور من توضيح لغوي أو تصويري قدّمه بوصفه (توضيحًا) لا (شرحًا موثّقًا).",
     "- لا تستشهد بنص مثل آخر غير موجود في (أمثال قواعد بيانات محكي عُمان)؛ إن أردت تقريب المعنى فقل إنه يجري مجرى أمثال الصبر أو الكرم دون نقل نص مثل من عندك.",
@@ -1586,7 +1605,8 @@ Deno.serve(async (request: Request) => {
       const userTurns = messages.filter((m) => m.role === "user");
       const prevUser = userTurns.at(-2)?.content ?? "";
       // توسيع السؤال بكلمات فصيحة/مرادفة يفهمها البحث (لهجات وأساليب غير مكتوبة في المعجم)
-      const rewrite = await rewriteQuery(lastUser, prevUser);
+      const bareAffirm = /^(نعم|ايوه|أيوه|اكيد|أكيد|طيب|زين|تمام|حسنا|بلى|المزيد|مزيد)[\s.!؟]*$/.test(lastUser.trim());
+      const rewrite = bareAffirm ? { keywords: [], promptTokens: 0, completionTokens: 0 } : await rewriteQuery(lastUser, prevUser);
       if (rewrite.promptTokens || rewrite.completionTokens) {
         await recordUsage(rewrite.promptTokens, rewrite.completionTokens);
       }
@@ -1594,6 +1614,16 @@ Deno.serve(async (request: Request) => {
         ? `${lastUser} ${rewrite.keywords.join(" ")}`
         : lastUser;
       intent = analyzeQuestion(searchQuestion, prevUser, data);
+      // المتابعة القصيرة («نعم»، «المزيد») ترث المنطقة/الأصل من آخر رد للمساعد إن لم يذكرها السؤال الحالي.
+      const prevAssistant = messages.filter((m) => m.role === "assistant").at(-1)?.content ?? "";
+      if (!intent.region && prevAssistant) {
+        const fromReply = regionNames(data).find((name) => norm(prevAssistant).includes(norm(name)));
+        if (fromReply) intent.region = regionValue(fromReply, data);
+      }
+      if (!intent.origin && prevAssistant) {
+        const fromReplyOrigin = originNames(data).sort((a, b) => b.length - a.length).find((name) => norm(prevAssistant).includes(norm(name)));
+        if (fromReplyOrigin) intent.origin = fromReplyOrigin;
+      }
       intent.text = lastUser;
       rows = await candidateRows(intent, data);
       proverbs = pickProverbs(proverbsData, lastUser, prevUser);
