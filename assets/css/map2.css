@@ -1,0 +1,219 @@
+/* ============================================================
+   الخريطة التفاعلية 2 — حدود المحافظات، الجولة، الروابط العميقة
+   ============================================================ */
+
+.map-stage { position: relative; }
+
+.m2-canvas #map {
+  height: 600px;
+  background: #eceee9;
+  border-radius: 16px;
+  border: 1px solid var(--line-soft);
+  z-index: 0;
+}
+
+/* تركات باهتة منزوعة اللون لتتناغم مع هوية الموقع */
+.leaflet-tile-pane .m2-tiles {
+  filter: grayscale(1) sepia(.22) brightness(1.04) contrast(.9) saturate(.7);
+  opacity: .62;
+}
+
+.leaflet-container { font-family: inherit; background: #eceee9; }
+
+/* ---------- أقاليم الخريطة ---------- */
+.leaflet-overlay-pane path.m2-region {
+  cursor: pointer;
+  transition: fill-opacity .25s ease, stroke-width .2s ease, stroke .2s ease;
+  outline: none;
+}
+
+/* ---------- تلميح المحافظة ---------- */
+.leaflet-tooltip.m2-tip {
+  direction: rtl;
+  font-family: inherit;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  padding: 6px 10px;
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.leaflet-tooltip.m2-tip b { font-weight: 600; }
+.leaflet-tooltip.m2-tip span { color: var(--muted); font-size: .74rem; margin-inline-start: 6px; }
+.leaflet-tooltip-top.m2-tip::before { border-top-color: #ffffff; }
+.leaflet-tooltip-bottom.m2-tip::before { border-bottom-color: #ffffff; }
+
+/* ---------- أسماء المحافظات على الخريطة ---------- */
+.leaflet-marker-pane .m2-label {
+  background: transparent;
+  border: none;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none;
+}
+.leaflet-marker-pane .m2-label-in {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid rgba(163, 58, 43, .16);
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-size: .72rem;
+  font-weight: 500;
+  color: #4a4a44;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+/* ---------- تلميح التكبير ---------- */
+.m2-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 500;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: inherit;
+  font-size: .78rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: opacity .25s ease;
+}
+.m2-hint:hover { color: var(--accent); border-color: var(--accent); }
+.m2-hint[hidden] { display: none; }
+
+/* ---------- شريط الجولة ---------- */
+.m2-tourbar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  backdrop-filter: saturate(1.6) blur(16px);
+  font-size: .84rem;
+  white-space: nowrap;
+}
+.m2-tourbar[hidden] { display: none; }
+.m2-tour-step { color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.m2-tour-name { font-weight: 600; color: var(--ink); }
+.m2-tour-btns { display: inline-flex; gap: 6px; }
+
+/* ---------- الأزرار ---------- */
+.m2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .8rem;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.m2-btn:hover { border-color: var(--accent); color: var(--accent); }
+.m2-btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.m2-btn-primary:hover { background: #7d2b20; border-color: #7d2b20; color: #ffffff; }
+.m2-btn-small { padding: 5px 10px; font-size: .76rem; }
+
+.m2-tour-start {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--accent-ink, var(--accent));
+  font-family: inherit;
+  font-size: .76rem;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.m2-tour-start:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- اللوحة الجانبية ---------- */
+.m2-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.m2-side-head .map-side-title { margin: 0; }
+
+.m2-side .region-btn.active { border-color: rgba(163, 58, 43, .22); }
+
+.m2-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.m2-stat {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fbfaf6;
+  color: var(--muted);
+  font-size: .74rem;
+}
+.m2-stat b { color: var(--ink); font-weight: 600; }
+
+.m2-featured { display: grid; gap: 8px; margin-top: 12px; }
+.m2-feat {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.m2-feat:hover { border-color: var(--accent); background: #fdfbf8; }
+.m2-feat-word { display: block; font-weight: 600; font-size: .95rem; color: var(--accent-ink, var(--accent)); }
+.m2-feat-meaning {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.7;
+}
+
+.m2-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.m2-intro p { margin: 0 0 10px; color: var(--muted); font-size: .88rem; line-height: 1.85; }
+.m2-intro .m2-btn { margin-top: 2px; }
+
+/* ---------- الهاتف ---------- */
+@media (max-width: 899.98px) {
+  .m2-canvas #map { height: 400px; border-radius: 14px; }
+  .m2-tourbar { gap: 6px; padding: 6px 9px; font-size: .78rem; bottom: 10px; }
+  .m2-tour-step { display: none; }
+  .m2-tour-name { max-width: 28vw; overflow: hidden; text-overflow: ellipsis; }
+  .m2-hint { top: 10px; right: 10px; font-size: .72rem; padding: 6px 10px; max-width: calc(100% - 80px); white-space: normal; text-align: right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-overlay-pane path.m2-region,
+  .m2-hint,
+  .m2-btn,
+  .m2-feat,
+  .m2-tour-start { transition: none; }
+}

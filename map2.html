@@ -1,0 +1,50 @@
+---
+layout: default
+nav: map
+title: "الخريطة — محكي عُمان"
+description: "خريطة تفاعلية لمناطق اللهجات العمانية وتوصيف موجز لكل منطقة."
+extra_css:
+  - /assets/css/map2.css
+scripts:
+  - /assets/js/map2.js
+leaflet: true
+---
+<section class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار التصفح">
+          <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><span>الخريطة</span>
+        </nav>
+        <h1>الخريطة</h1>
+      </div>
+    </section>
+
+    <section class="tool-shell">
+      <div class="container">
+        <div class="map-layout m2-layout">
+          <aside class="map-side panel m2-side">
+            <div class="m2-side-head">
+              <h2 class="map-side-title">المناطق</h2>
+              <button type="button" id="tour-start" class="m2-tour-start">جولة في المحافظات</button>
+            </div>
+            <div id="region-list" class="region-list"></div>
+            <div id="region-detail" class="region-detail"></div>
+          </aside>
+
+          <div class="map-canvas m2-canvas">
+            <div class="map-stage">
+              <div id="map" role="application" aria-label="خريطة مناطق عُمان"></div>
+              <button type="button" id="map-hint" class="m2-hint">اضغط على الخريطة لتفعيل التكبير والتصغير</button>
+              <div id="tour-bar" class="m2-tourbar" hidden>
+                <span class="m2-tour-step" id="tour-step"></span>
+                <strong class="m2-tour-name" id="tour-name"></strong>
+                <span class="m2-tour-btns">
+                  <button type="button" class="m2-btn m2-btn-small" id="tour-prev">السابق</button>
+                  <button type="button" class="m2-btn m2-btn-small m2-btn-primary" id="tour-next">التالي</button>
+                  <button type="button" class="m2-btn m2-btn-small" id="tour-exit">إنهاء</button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
