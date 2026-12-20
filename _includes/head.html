@@ -64,32 +64,35 @@
 {%- endfor %}
 <link rel="stylesheet" href="{{ '/assets/css/language.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <script>
-  // إعادة تحميل أنماط الصفحة إن فشل تحميلها (تعذّر عرض الصفحة بلا تنسيق)
+  // إعادة تحميل أي ملف أنماط فشل تحميله (تعذّر عرض الصفحة بلا تنسيق)
   (function () {
-    function cssOk() {
-      try {
-        var n = 0;
-        for (var i = 0; i < document.styleSheets.length; i++) {
-          var h = document.styleSheets[i].href || '';
-          if (h.indexOf('/assets/css/') !== -1) n++;
-        }
-        return n >= 2;
-      } catch (e) { return true; }
+    function cssLinks() {
+      return Array.prototype.slice.call(
+        document.querySelectorAll('link[rel="stylesheet"][href*="/assets/css/"]')
+      );
+    }
+    function missingLinks() {
+      var loaded = {};
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        var h = document.styleSheets[i].href || '';
+        if (h) loaded[h] = 1;
+      }
+      return cssLinks().filter(function (l) { return !loaded[l.href]; });
     }
     function retry() {
       if (document.documentElement.dataset.cssRetry) return;
+      var missing = missingLinks();
+      if (!missing.length) return;
       document.documentElement.dataset.cssRetry = '1';
-      var links = document.querySelectorAll('link[rel="stylesheet"]');
-      links.forEach(function (l) {
-        if (l.href.indexOf('/assets/css/') === -1) return;
+      missing.forEach(function (l) {
         var n = l.cloneNode();
         n.href = l.href + (l.href.indexOf('?') === -1 ? '?' : '&') + 'r=' + Date.now();
         l.parentNode.insertBefore(n, l.nextSibling);
       });
     }
     window.addEventListener('load', function () {
-      if (!cssOk()) retry();
-      setTimeout(function () { if (!cssOk()) retry(); }, 1500);
+      if (missingLinks().length) retry();
+      setTimeout(function () { if (missingLinks().length) retry(); }, 1500);
     });
   })();
 </script>
