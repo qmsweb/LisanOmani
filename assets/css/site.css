@@ -2152,6 +2152,8 @@ tbody tr:last-child td { border-bottom: 0; }
   margin-top: 18px;
 }
 
+.about-people .panel + .panel { margin-top: 0; }
+
 .about-people h2 { margin: 0 0 8px; font-size: 1.2rem; }
 
 .person-role {
