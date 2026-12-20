@@ -190,12 +190,27 @@
   }
 
   function updateMessage(node, text, streaming) {
+    node.answerText = text;
     node.content.innerHTML = render(text);
     atBottom();
   }
 
+  // هل ينتهي الرد بسؤال جوابه نعم/لا؟ (مثل: هل تريد أن نتعرف على مفردات أخرى؟)
+  function asksYesNo(text) {
+    const clean = String(text || '').replace(/\*\*/g, '').trim();
+    if (!clean) return false;
+    const parts = clean.split(/(?=\n)|(?<=[؟?!.])/).map(function (x) { return x.trim(); }).filter(Boolean);
+    for (let i = parts.length - 1; i >= 0; i -= 1) {
+      const sentence = parts[i];
+      if (sentence.indexOf('؟') === -1 && sentence.indexOf('?') === -1) continue;
+      return /(^|[\s«"'(])هل(\s|$)|^(?:أ|ا)(?:تريد|تحب|تود|ود|حب|ريد)(\s|$)/.test(sentence);
+    }
+    return false;
+  }
+
   // اقتراحات متابعة تحت الجواب، تأتي محسوبة من الخادم من بيانات المعجم.
   function addFollowUps(node, list) {
+    if (asksYesNo(node.answerText)) list = ['نعم', 'لا'];
     if (!Array.isArray(list) || !list.length) return;
     const wrap = document.createElement('div');
     wrap.className = 'mk-followups';
@@ -213,6 +228,7 @@
 
   // استبدال الاقتراحات إن وصلت نسخة سياقية أحدث من الخادم بعد ظهور الأولى.
   function setFollowUps(node, list) {
+    if (asksYesNo(node.answerText)) list = ['نعم', 'لا'];
     if (!Array.isArray(list) || !list.length) return;
     const body = node.el.querySelector('.mk-msg-body');
     if (!body) return;
