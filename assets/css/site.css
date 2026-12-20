@@ -1151,6 +1151,12 @@ textarea { min-height: 140px; resize: vertical; }
    ============================================================ */
 
 .prose { max-width: 70ch; }
+/* سياسة الخصوصية: ضبط الأسطر من الجانبين */
+.policy-panel p, .policy-panel li {
+  text-align: justify;
+  text-align-last: right;
+  text-justify: inter-word;
+}
 .prose h2 { margin-top: 32px; }
 .prose h2:first-child { margin-top: 0; }
 .prose h3 { margin-top: 22px; }
