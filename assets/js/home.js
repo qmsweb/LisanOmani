@@ -40,6 +40,28 @@
     return list[index];
   }
 
+  // استثناءات يومية لمثل الغلاف: التاريخ المحلي (YYYY-MM-DD) ← نص المثل.
+  const PROVERB_DAY_OVERRIDES = {
+    '2026-12-21': 'إذا ما طاعك الدهر طيعه حتى تكون ربيعه'
+  };
+
+  function localDateKey() {
+    const now = new Date();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return now.getFullYear() + '-' + m + '-' + d;
+  }
+
+  function pickProverbOfDay(list, offset) {
+    if (!list.length) return null;
+    const text = PROVERB_DAY_OVERRIDES[localDateKey()];
+    if (text) {
+      const hit = list.find(function (e) { return e.text === text; });
+      if (hit) return hit;
+    }
+    return pickOfDay(list, offset);
+  }
+
   function showToday() {
     updateToday();
   }
@@ -159,7 +181,7 @@
 
   function initProverb() {
     Lisan.fetchJSON(Lisan.url('data/proverbs.json')).then(function (data) {
-      fillProverb(pickOfDay(data.entries || [], 3));
+      fillProverb(pickProverbOfDay(data.entries || [], 3));
       clearSkeleton('home-proverb-skeleton');
       updateToday();
     }).catch(function () {

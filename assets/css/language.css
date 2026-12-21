@@ -898,6 +898,160 @@ a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 body.install-sheet-open { overflow: hidden; }
 
+/* ---------- نافذة تعريفية عن المساعد الذكي (ابن فارس) ---------- */
+
+.ai-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+@media (min-width: 720px) {
+  .ai-intro { align-items: center; padding: 24px; }
+}
+
+.ai-intro[hidden] { display: none; }
+
+.ai-intro-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 29, 26, .34);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.ai-intro-panel {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+  animation: install-rise .26s var(--ease-out) both;
+}
+
+.ai-intro-close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.ai-intro-close:hover { background: rgba(0, 0, 0, .05); color: var(--ink); }
+.ai-intro-close svg { width: 18px; height: 18px; }
+
+.ai-intro-logo {
+  display: block;
+  height: 84px;
+  width: auto;
+  margin: 2px auto 12px;
+}
+
+.ai-intro-title {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.ai-intro-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.8;
+}
+
+.ai-intro-points {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: #fbfaf6;
+  text-align: start;
+}
+.ai-intro-points li {
+  position: relative;
+  padding-inline-start: 16px;
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.7;
+}
+.ai-intro-points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ai-intro-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.ai-intro-open,
+.ai-intro-never {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.ai-intro-open {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.ai-intro-open:hover { background: #7d2b20; border-color: #7d2b20; }
+
+.ai-intro-never {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: .84rem;
+}
+.ai-intro-never:hover { color: var(--ink); background: rgba(0, 0, 0, .04); }
+
+.ai-intro-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.7;
+}
+
+body.ai-intro-open { overflow: hidden; }
+
 @media (prefers-reduced-motion: reduce) {
   .install-sheet-panel { animation: none; }
   .install-btn:active { transform: none; }
