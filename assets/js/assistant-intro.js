@@ -49,7 +49,7 @@
         '<button type="button" class="ai-intro-close" data-ai-intro-close aria-label="إغلاق">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
         '</button>' +
-        '<img class="ai-intro-logo" src="' + logoUrl() + '" alt="شعار ابن فارس" width="397" height="506" decoding="async">' +
+        '<img class="ai-intro-logo" src="' + logoUrl() + '" alt="شعار ابن فارس" width="320" height="408" decoding="async">' +
         '<h2 class="ai-intro-title" id="ai-intro-title">ابن فارس · المساعد الذكي</h2>' +
         '<p class="ai-intro-lead">مساعد لغوي يجيب عن أسئلة اللهجة العمانية، مستندًا إلى معجم محكي عُمان وأمثاله الموثّقة.</p>' +
         '<ul class="ai-intro-points">' +
@@ -104,7 +104,7 @@
     var openLink = sheet.querySelector('[data-ai-intro-open]');
     if (openLink) openLink.setAttribute('href', href);
     sheet.hidden = false;
-    document.body.classList.add('ai-intro-open');
+    document.body.classList.add('ai-intro-lock');
     document.addEventListener('keydown', onKeydown);
     var closeBtn = sheet.querySelector('.ai-intro-close');
     if (closeBtn) closeBtn.focus();
@@ -113,7 +113,7 @@
   function closeSheet() {
     if (!sheet) return;
     sheet.hidden = true;
-    document.body.classList.remove('ai-intro-open');
+    document.body.classList.remove('ai-intro-lock');
     document.removeEventListener('keydown', onKeydown);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus = null;

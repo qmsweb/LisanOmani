@@ -1050,7 +1050,7 @@ body.install-sheet-open { overflow: hidden; }
   line-height: 1.7;
 }
 
-body.ai-intro-open { overflow: hidden; }
+body.ai-intro-lock { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .install-sheet-panel { animation: none; }
