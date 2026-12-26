@@ -1,0 +1,45 @@
+---
+layout: default
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="مسار التصفح">
+      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span>
+      <a href="{{ '/dialect/' | relative_url }}">المعجم</a><span>›</span>
+      {%- if page.letter %}
+      <a href="{{ '/dialect/letters/' | relative_url }}">فهرس المفردات</a><span>›</span>
+      <span aria-current="page">حرف {{ page.letter_name }}</span>
+      {%- else %}
+      <span aria-current="page">فهرس المفردات</span>
+      {%- endif %}
+    </nav>
+    <h1>{% if page.letter %}مفردات حرف {{ page.letter_name }}{% else %}فهرس المفردات أبجديًا{% endif %}</h1>
+  </div>
+</section>
+
+<section class="tool-shell">
+  <div class="container">
+    <div class="panel">
+      <nav class="letter-nav" aria-label="الحروف">
+        {%- for l in page.letter_links %}
+        <a class="chip{% if l.current %} is-active{% endif %}" href="{{ '/dialect/letters/' | append: l.slug | append: '/' | relative_url }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.ch }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
+
+    {%- if page.entries and page.entries.size > 0 %}
+    <div class="entry-grid">
+      {%- for e in page.entries %}
+      <article class="entry">
+        <a class="entry-cover" href="{{ '/word/' | append: e.id | append: '/' | relative_url }}" tabindex="-1" aria-hidden="true"></a>
+        <div class="entry-top">
+          <h2 class="entry-word"><a href="{{ '/word/' | append: e.id | append: '/' | relative_url }}">{{ e.word }}</a></h2>
+          {%- if e.region and e.region != '' %}<span class="badge badge-soft">{{ e.region }}</span>{%- endif %}
+        </div>
+        <p class="entry-meaning">{{ e.meaning }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

@@ -1086,3 +1086,22 @@ body[data-nav="about"] main p {
   text-align: justify;
   text-justify: inter-word;
 }
+
+/* فهرس المفردات الأبجدي */
+.letter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.letter-nav .chip {
+  min-width: 34px;
+  text-align: center;
+  text-decoration: none;
+}
+.letter-nav .chip.is-active,
+.letter-nav .chip.is-active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}

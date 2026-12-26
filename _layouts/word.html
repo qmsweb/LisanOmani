@@ -8,7 +8,7 @@ layout: default
 <section class="page-head">
   <div class="container">
     <nav class="breadcrumbs" aria-label="مسار التصفح">
-      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><a href="{{ '/dialect/' | relative_url }}">المعجم</a><span>›</span><span aria-current="page">{{ w.word }}</span>
+      <a href="{{ '/' | relative_url }}">الرئيسة</a><span>›</span><a href="{{ '/dialect/' | relative_url }}">المعجم</a><span>›</span>{%- if page.letter_slug %}<a href="{{ '/dialect/letters/' | append: page.letter_slug | append: '/' | relative_url }}">حرف {{ page.letter_name }}</a><span>›</span>{%- endif %}<span aria-current="page">{{ w.word }}</span>
     </nav>
   </div>
 </section>
