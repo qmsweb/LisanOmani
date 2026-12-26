@@ -58,6 +58,27 @@ layout: default
       <p class="word-source">المصدر: {{ source_text }}{% include source-arrow.html key=page.source_key %}</p>
       {%- endif %}
 
+      {%- if page.proverbs and page.proverbs.size > 0 %}
+      <div class="word-block">
+        <h2 class="word-label">أمثال وردت فيها «{{ w.word }}»</h2>
+        <ul class="word-proverbs">
+          {%- for pv in page.proverbs %}
+          <li><a href="{{ '/proverb/' | append: pv.id | append: '/' | relative_url }}">{{ pv.text }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- if page.related and page.related.size > 0 and w.region and w.region != '' %}
+      <div class="word-block">
+        <h2 class="word-label">مفردات من {{ w.region }}</h2>
+        <div class="word-related">
+          {%- for r in page.related %}
+          <a class="chip" href="{{ '/word/' | append: r.id | append: '/' | relative_url }}">{{ r.word }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endif %}
+
       <div class="word-share" aria-label="مشاركة المفردة">
         <button type="button" class="btn btn-ghost word-share-btn" data-share-link>مشاركة</button>
         <a class="btn word-share-btn share-icon share-assist" href="{{ '/ai/' | relative_url }}?ask={{ 'عرّفني بالمفردة (' | append: w.word | append: ') في اللهجة العمانية شرحًا مختصرًا.' | url_encode }}" aria-label="اسأل المساعد الذكي" title="اسأل المساعد الذكي">

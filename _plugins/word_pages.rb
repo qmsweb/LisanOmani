@@ -1,10 +1,12 @@
-# يولّد صفحة مستقلة لكل مفردة في _data/words.yml على المسار /word/<id>/
+# مولّد صفحات المفردات: لكل مفردة صفحة على /word/<id>/ بعنوان ووصف مهيّأين للبحث،
+# مع أمثال وردت فيها المفردة ومفردات من المنطقة نفسها (روابط داخلية ومحتوى أعمق).
+require 'digest'
+
 module MahkiOman
   class WordPages < Jekyll::Generator
     safe true
     priority :low
 
-    # ترتيب الحروف العربية القياسي + أسماء الصوامت اللاتينية لروابط فهرس الحروف.
     LETTERS = {
       'ا' => ['alef', 'الألف'], 'ب' => ['ba', 'الباء'], 'ت' => ['ta', 'التاء'], 'ث' => ['tha', 'الثاء'],
       'ج' => ['jim', 'الجيم'], 'ح' => ['ha', 'الحاء'], 'خ' => ['kha', 'الخاء'], 'د' => ['dal', 'الدال'],
@@ -14,6 +16,19 @@ module MahkiOman
       'ق' => ['qaf', 'القاف'], 'ك' => ['kaf', 'الكاف'], 'ل' => ['lam', 'اللام'], 'م' => ['mim', 'الميم'],
       'ن' => ['nun', 'النون'], 'ه' => ['ha2', 'الهاء'], 'و' => ['waw', 'الواو'], 'ي' => ['ya', 'الياء']
     }.freeze
+
+    MAX_PROVERBS = 6
+    MAX_RELATED = 8
+
+    def self.norm_text(text)
+      map = { 'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', 'ٱ' => 'ا', 'ؤ' => 'و', 'ئ' => 'ي', 'ى' => 'ي', 'ة' => 'ه', 'گ' => 'ق', 'چ' => 'ج', 'پ' => 'ب', 'ڤ' => 'ف' }
+      s = text.to_s.gsub(/[\u064B-\u0652\u0670\u0640]/, '')
+      s.each_char.map { |c| map[c] || c }.join
+    end
+
+    def self.tokens(text)
+      norm_text(text).scan(/[\u0621-\u064A]+/).map { |t| t.start_with?('ال') && t.length > 3 ? t[2..] : t }
+    end
 
     def self.letter_of(word)
       map = { 'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', 'ٱ' => 'ا', 'ء' => 'ا', 'ؤ' => 'و', 'ئ' => 'ي', 'ى' => 'ي', 'ة' => 'ه' }
@@ -26,10 +41,20 @@ module MahkiOman
     def generate(site)
       words = site.data['words'] || []
       sources = site.data['sources'] || {}
+      proverbs = (site.data['proverbs'] || {})['entries'] || []
       base = site.config['url'].to_s.chomp('/')
 
       counts = Hash.new(0)
       words.each { |w| counts[w['word'].to_s] += 1 }
+
+      # فهرس الأمثال: معرّف كل مثل ورموزه (بعد التطبيع وحذف «ال»).
+      proverb_index = proverbs.map do |entry|
+        text = entry['text'].to_s
+        { 'id' => Digest::MD5.hexdigest(text)[0, 8], 'text' => text, 'tokens' => self.class.tokens(text).uniq }
+      end
+
+      by_region = Hash.new { |h, k| h[k] = [] }
+      words.each { |w| by_region[w['region'].to_s] << w }
 
       words.each_with_index do |word, index|
         id = word['id'].to_s
@@ -40,7 +65,6 @@ module MahkiOman
         meaning = word['meaning'].to_s.strip
         origin = word['origin'].to_s.strip
 
-        # عناوين مكررة: إذا تكرر الاسم لمدخلين أضف المنطقة للتمييز.
         label = counts[name] > 1 && !region.empty? ? "#{name} (#{region})" : name
         page.data['title'] = "معنى كلمة #{label} باللهجة العمانية | #{site.config['title']}"
 
@@ -70,6 +94,23 @@ module MahkiOman
         if ch
           page.data['letter_slug'] = LETTERS[ch][0]
           page.data['letter_name'] = LETTERS[ch][1]
+        end
+
+        # أمثال وردت فيها المفردة
+        wtokens = self.class.tokens(name)
+        matched = []
+        unless wtokens.empty?
+          proverb_index.each do |p|
+            break if matched.size >= MAX_PROVERBS
+            matched << { 'id' => p['id'], 'text' => p['text'] } if (p['tokens'] & wtokens).any?
+          end
+        end
+        page.data['proverbs'] = matched
+
+        # مفردات من المنطقة نفسها (بترتيب ثابت، بلا نفس المدخل)
+        related = (by_region[region] || []).reject { |w| w['id'].to_s == id }[0, MAX_RELATED]
+        page.data['related'] = related.map do |w|
+          { 'id' => w['id'].to_s, 'word' => w['word'].to_s, 'meaning' => w['meaning'].to_s }
         end
 
         site.pages << page
